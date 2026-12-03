@@ -1,0 +1,54 @@
+{
+  "timeout_seconds": 25,
+  "max_download_bytes": 5000000,
+  "min_sources_ok": 2,
+  "min_entries": 30,
+  "exclude_patterns": [
+    "🔞",
+    "18禁",
+    "十八禁", 
+    "18\\s*[+＋]",
+    "[+＋][\\s_-]*18",
+    "18plus",
+    "plus[ _-]*18",
+    "成人",
+    "色情",
+    "情色",
+    "毛片",
+    "黄片",
+    "黃色片",
+    "三级电影",
+    "三级片",
+    "三級片",
+    "无码",
+    "無碼",
+    "AV视频",
+    "AV[-_ ]?(资源|資源|源|接口|采集)",
+    "\\bAV[-_ ]",
+    "\\badult\\b",
+    "\\bporn\\b",
+    "\\berotic\\b",
+    "\\bhentai\\b",
+    "\\bxxx\\b"
+  ],
+  "exclude_keys": [],
+  "exclude_apis": [],
+  "sources": [
+    {
+      "name": "LunaTV jin18 普通内容订阅",
+      "url": "https://raw.githubusercontent.com/hafrey1/LunaTV-config/refs/heads/main/jin18.txt"
+    },
+    {
+      "name": "MoonTV-config jin18 普通内容订阅",
+      "url": "https://raw.githubusercontent.com/heardic/MoonTV-config/main/jin18.txt"
+    },
+    {
+      "name": "MoonTV 聚合 full",
+      "url": "https://raw.githubusercontent.com/smallmain/moontv-aggr-config/main/full.txt"
+    },
+    {
+      "name": "MoonTV 合并订阅（运行成人源过滤）",
+      "url": "https://raw.githubusercontent.com/DaLongZhuaZi/moontv-config/main/sub.txt"
+    }
+  ]
+}
