@@ -25,6 +25,15 @@
    https://raw.githubusercontent.com/<你的用户名>/<你的仓库>/main/config.json
    ```
 
+## 独立 TVBox 配置
+
+`tvbox/` 是与 MoonTV 订阅分开的子系统，单独生成两份可直接用于 TVBox 的 JSON，不合并为总仓，也不生成成人配置：
+
+- 影视配置：`https://raw.githubusercontent.com/fokeyou/moontv-aggregate-actions/main/tvbox/tvbox-video.json`
+- 直播配置：`https://raw.githubusercontent.com/fokeyou/moontv-aggregate-actions/main/tvbox/tvbox-live.json`
+
+GitHub Actions 中的 **Update TVBox configs** 每周运行一次，也支持手动触发；其 TLS 校验、成人源排除、测试和门槛说明见 [`tvbox/README.md`](tvbox/README.md)。MoonTV 的 `full.txt` / `config.json` 仍只由原有 MoonTV 工作流管理。
+
 ## 输入来源与优先级
 
 `sources.json` 中 `sources` 数组的顺序就是优先级顺序：较前的来源胜出并保留其整条配置记录。默认配置依次拉取 hafrey1 的普通 `jin18`、heardic 的普通 `jin18`、smallmain 的完整 `full`、DaLongZhuaZi 的合并订阅。后两个虽然可能包含成人条目，但会经过过滤器。若地址失效，可以在 `sources.json` 删除或替换；建议让可信、已检查的普通源排在前面。

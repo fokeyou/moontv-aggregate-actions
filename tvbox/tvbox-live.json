@@ -1,0 +1,79 @@
+{
+ "name": "直播仓·0站/11直播源",
+ "sites": [],
+ "lives": [
+  {
+   "name": "Guovin",
+   "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+   "type": 0
+  },
+  {
+   "name": "LIVE",
+   "url": "https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
+   "type": 0,
+   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+   "logo": "https://live.fanmingming.com/tv/{name}.png",
+   "playerType": 1
+  },
+  {
+   "name": "gambiarras",
+   "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
+   "type": 0
+  },
+  {
+   "name": "live",
+   "url": "https://epg.pw/test_channels.m3u",
+   "type": 0,
+   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
+   "logo": "https://logo.wyfc.qzz.io/{name}.png",
+   "ua": "okhttp/3.8.1",
+   "timeout": 20,
+   "playerType": 1
+  },
+  {
+   "name": "live",
+   "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
+   "type": 0,
+   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
+   "logo": "https://live.fanmingming.com/tv/{name}.png",
+   "playerType": 2
+  },
+  {
+   "name": "mlzlzj",
+   "url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
+   "type": 0
+  },
+  {
+   "name": "suxuang",
+   "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+   "type": 0,
+   "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
+   "logo": "https://epg.112114.xyz/logo/{name}.png"
+  },
+  {
+   "name": "②备用·国内加速镜像",
+   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+   "type": 0,
+   "playerType": 1
+  },
+  {
+   "name": "直播M3U",
+   "url": "https://live.hacks.tools/tv/iptv4.m3u",
+   "type": 0
+  },
+  {
+   "name": "自动更新",
+   "url": "https://z.szyyds.cn/iptv",
+   "type": 0,
+   "timeout": 10,
+   "playerType": 2
+  },
+  {
+   "name": "自动聚合直播",
+   "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
+   "type": 0,
+   "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml",
+   "logo": "https://live.fanmingming.com/tv/"
+  }
+ ]
+}
