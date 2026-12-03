@@ -29,8 +29,8 @@
 
 `tvbox/` 是与 MoonTV 订阅分开的子系统，单独生成两份可直接用于 TVBox 的 JSON，不合并为总仓，也不生成成人配置：
 
-- 影视配置：`https://raw.githubusercontent.com/fokeyou/moontv-aggregate-actions/main/tvbox/tvbox-video.json`
-- 直播配置：`https://raw.githubusercontent.com/fokeyou/moontv-aggregate-actions/main/tvbox/tvbox-live.json`
+- 影视配置（CDN 直连）：`https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-video.json`
+- 直播配置（CDN 直连）：`https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-live.json`
 
 GitHub Actions 中的 **Update TVBox configs** 每周运行一次，也支持手动触发；其 TLS 校验、成人源排除、测试和门槛说明见 [`tvbox/README.md`](tvbox/README.md)。MoonTV 的 `full.txt` / `config.json` 仍只由原有 MoonTV 工作流管理。
 
