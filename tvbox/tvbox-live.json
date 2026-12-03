@@ -1,5 +1,5 @@
 {
- "name": "直播仓·0站/11直播源",
+ "name": "直播仓·3站/11直播源",
  "sites": [],
  "lives": [
   {
@@ -57,16 +57,19 @@
    "playerType": 1
   },
   {
+   "name": "江苏移动",
+   "url": "https://gitee.com/fuleishu/fulei/raw/master/zhiboceshi/ceshi1.txt",
+   "type": 0,
+   "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
+   "logo": "https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
+   "ua": "okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0",
+   "timeout": 10,
+   "playerType": 2
+  },
+  {
    "name": "直播M3U",
    "url": "https://live.hacks.tools/tv/iptv4.m3u",
    "type": 0
-  },
-  {
-   "name": "自动更新",
-   "url": "https://z.szyyds.cn/iptv",
-   "type": 0,
-   "timeout": 10,
-   "playerType": 2
   },
   {
    "name": "自动聚合直播",

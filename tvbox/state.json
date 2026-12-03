@@ -1,0 +1,14 @@
+{
+ "time": "2026-12-03T16:52:02",
+ "entries": 131,
+ "adult_sources_excluded": 0,
+ "adult_sites_blocked": 49,
+ "adult_lives_blocked": 8,
+ "sites": 98,
+ "video": 45,
+ "live": [
+  0,
+  11
+ ],
+ "live_sources": 11
+}
