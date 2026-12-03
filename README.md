@@ -13,16 +13,16 @@
 3. 打开 **Actions**，允许此仓库的 GitHub Actions 执行工作流；如 GitHub 要求，启用 workflow 写入仓库的权限。
 4. 到 Actions 运行 **Update MoonTV config**，选择 **Run workflow** 做首次聚合。
 5. 之后每日 UTC 03:17 自动更新（北京时间 11:17）。工作流仅在生成文件发生变化时提交。
-6. MoonTV 后台“配置订阅”填入：
+6. MoonTV 后台“配置订阅”填入 jsDelivr CDN 地址：
 
    ```text
-   https://raw.githubusercontent.com/<你的用户名>/<你的仓库>/main/full.txt
+   https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/full.txt
    ```
 
    可读 JSON：
 
    ```text
-   https://raw.githubusercontent.com/<你的用户名>/<你的仓库>/main/config.json
+   https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/config.json
    ```
 
 ## 独立 TVBox 配置
