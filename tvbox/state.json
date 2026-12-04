@@ -1,18 +1,17 @@
 {
- "time": "2026-12-04T06:16:28",
+ "time": "2026-12-04T15:52:37",
  "entries": 131,
  "cloud_sources_excluded": 0,
- "cloud_sites_blocked": 342,
+ "cloud_sites_blocked": 345,
  "cloud_lives_blocked": 0,
- "sites": 4361,
+ "sites": 4306,
  "categories": {
-  "video": 3843,
-  "live": 167,
-  "audio": 229,
-  "yellow": 3,
-  "adult": 119
+  "video": 3187,
+  "live": 144,
+  "audio": 206,
+  "adult": 769
  },
- "live_sources": 21,
+ "live_sources": 23,
  "multi_repo": "tvbox-multi-repo.json",
  "fallback": "tvbox-all.json"
 }

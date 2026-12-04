@@ -1,8 +1,8 @@
 {
- "name": "听书音频仓·229站",
+ "name": "听书音频仓·206站",
  "sites": [
   {
-   "key": "Biliychxxxxx",
+   "key": "Biliychxxxx",
    "name": "Bili歌曲",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -13,17 +13,6 @@
    },
    "jar": "https://raw.githubusercontent.com/xiaolong69/tv/main/spider/19/fan.txt;md5;fa149671d3bfb3a718b98c77f47cef45",
    "filterable": 1
-  },
-  {
-   "key": "COKEMV",
-   "name": "COKEMV",
-   "type": 3,
-   "api": "csp_XBPQ",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "ext": "https://raw.githubusercontent.com/yw88075/tvbox/main/XBPQ/COKEMV.json",
-   "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
    "key": "csp_Hiker_DJ呦呦音乐网",
@@ -652,26 +641,6 @@
    "ext": "https://raw.githubusercontent.com/maoystv/6/refs/heads/main/JS/%E6%88%91%E7%9A%84%E5%93%94%E5%93%A9.js?type=url&params=%20https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/JS/%E5%88%86%E4%BA%AB%E6%AD%8C%E6%9B%B2MV.json"
   },
   {
-   "key": "py_爱听",
-   "name": "分享爱听",
-   "type": 3,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/%E7%88%B1%E5%90%AC%E9%9F%B3%E4%B9%90.py",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 0,
-   "timeout": 60
-  },
-  {
-   "key": "py_爱听x",
-   "name": "分享爱听49a0",
-   "type": 3,
-   "api": "https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/%E7%88%B1%E5%90%AC%E9%9F%B3%E4%B9%90.py",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 0,
-   "timeout": 60
-  },
-  {
    "key": "py_网易云音乐",
    "name": "分享网易",
    "type": 3,
@@ -800,26 +769,6 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_喜马拉雅x",
-   "name": "听书|喜马拉雅[js]",
-   "type": 3,
-   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
-   "ext": "https://ysys.lic10.cn/ys/config/js/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "drpy_js_有声小说",
-   "name": "听书|有声小说[js]",
-   "type": 3,
-   "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
-   "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "drpy_js_海洋听书",
    "name": "听书|海洋听书[js]",
    "type": 3,
@@ -886,26 +835,6 @@
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/lib/drpy2.min.js",
    "ext": "https://qist.wyfc.qzz.io/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "drpy_js_有声小说x",
-   "name": "听书•有声小说",
-   "type": 3,
-   "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
-   "ext": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "drpy_js_有声小说xx",
-   "name": "听书•有声小说93cf",
-   "type": 3,
-   "api": "https://qist.wyfc.qzz.io/lib/drpy2.min.js",
-   "ext": "https://qist.wyfc.qzz.io/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -981,16 +910,6 @@
    "jar": "https://qn.fqcdn.cn/666666666666666666666666/20261202163146565643-vip.png;md5;937e99a2f8e58d94dd5302fc2fbe7f83"
   },
   {
-   "key": "有声小说js",
-   "name": "听书┃有声小说[js]",
-   "type": 3,
-   "api": "https://tv.203511.xyz/lib/drpy2.min.js",
-   "searchable": 0,
-   "quickSearch": 0,
-   "ext": "https://tv.203511.xyz/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
-   "filterable": 1
-  },
-  {
    "key": "drpy_js_爱上你听书网xxx",
    "name": "听书┃爱上你听书[js]",
    "type": 3,
@@ -1061,7 +980,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxx",
+   "key": "Biliychxxxxx",
    "name": "哔哔┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -1072,7 +991,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxxx",
+   "key": "Biliychxxxxxx",
    "name": "哔哔┃歌曲0aab",
    "type": 3,
    "api": "csp_Bili",
@@ -1083,7 +1002,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxxxx",
+   "key": "Biliychxxxxxxx",
    "name": "哔哔┃歌曲5d68",
    "type": 3,
    "api": "csp_Bili",
@@ -1315,17 +1234,6 @@
     "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt"
    },
    "jar": "https://oss4liview.moji.com/thd_file/2026/12/03/7261b9feb04150d583764fcbcfa82438.jpg;md5;8a3dc5169479659aff3d1ed391fff549"
-  },
-  {
-   "key": "Biliychxxxxxxxxx",
-   "name": "哔哩哔哩┃歌曲",
-   "type": 3,
-   "api": "csp_Bili",
-   "searchable": 1,
-   "quickSearch": 0,
-   "ext": "https://ysys.lic10.cn/ys/config/js/biliych.json",
-   "jar": "https://ysys.lic10.cn/ys/config/jar/jar/260831.jar",
-   "filterable": 1
   },
   {
    "key": "哔哩哔哩听书xxxxxx",
@@ -1687,24 +1595,12 @@
    "searchable": 1,
    "quickSearch": 1,
    "ext": "rfOb1uAWbkRHp7hdxprG9un3+SPC3Nbv1SI/b5LtAUhbYkFU/DFvsLBvd/oV3cA4uGiCZNFRz3ln6nh5Q+AgDZiM5KrCAiO7S7SVzv31EG78jVB4JEMNrMPzTgWqRZdMTdR1smBWWwru",
-   "jar": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
-   "timeout": 10,
-   "filterable": 1
-  },
-  {
-   "key": "播客x",
-   "name": "播客┃多线103a",
-   "type": 3,
-   "api": "csp_AppSxGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "rfOb1uAWbkRHp7hdxprG9un3+SPC3Nbv1SI/b5LtAUhbYkFU/DFvsLBvd/oV3cA4uGiCZNFRz3ln6nh5Q+AgDZiM5KrCAiO7S7SVzv31EG78jVB4JEMNrMPzTgWqRZdMTdR1smBWWwru",
    "jar": "https://jinenge.us.kg/app/tvbox/jinenge.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
    "timeout": 10,
    "filterable": 1
   },
   {
-   "key": "播客xx",
+   "key": "播客x",
    "name": "播客┃多线9a37",
    "type": 3,
    "api": "csp_AppSxGuard",
@@ -1730,19 +1626,6 @@
   },
   {
    "key": "MTVxxxxx",
-   "name": "明星┃MV3f0e",
-   "type": 3,
-   "api": "csp_BiliGuard",
-   "searchable": 0,
-   "quickSearch": 0,
-   "ext": {
-    "json": "https://szyyds.cn/tv/jx/mingxing.txt"
-   },
-   "jar": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
-   "filterable": 1
-  },
-  {
-   "key": "MTVxxxxxx",
    "name": "明星┃MV5ec5",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -1755,7 +1638,7 @@
    "filterable": 1
   },
   {
-   "key": "MTVxxxxxxx",
+   "key": "MTVxxxxxx",
    "name": "明星┃MV94dc",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -1814,67 +1697,17 @@
    "api": "csp_MusicGuard",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
-   "filterable": 1
-  },
-  {
-   "key": "MTV1xxxx",
-   "name": "易听音乐┃带歌词e4f1",
-   "type": 3,
-   "api": "csp_MusicGuard",
-   "searchable": 1,
-   "quickSearch": 0,
    "jar": "https://jinenge.us.kg/app/tvbox/jinenge.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
    "filterable": 1
   },
   {
-   "key": "有声小说jsx",
-   "name": "有声┃小说",
-   "type": 3,
-   "api": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/drpy2.min.js",
-   "searchable": 0,
-   "quickSearch": 0,
-   "ext": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
-   "filterable": 1
-  },
-  {
-   "key": "有声小说jsxx",
-   "name": "有声┃小说1b41",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/libs/js/drpy2.min.js",
-   "searchable": 0,
-   "quickSearch": 0,
-   "ext": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/libs/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
-   "filterable": 1
-  },
-  {
    "key": "有声小说",
-   "name": "有声┃小说4318",
+   "name": "有声┃小说",
    "type": 3,
    "api": "csp_YueTingGuard",
    "searchable": 0,
    "quickSearch": 0,
    "jar": "https://ztha.top/TVBox/ztha.jar;md5;fa149671d3bfb3a718b98c77f47cef45",
-   "filterable": 1
-  },
-  {
-   "key": "有声小说jsxxx",
-   "name": "有声┃小说848a",
-   "type": 3,
-   "api": "https://raw.liucn.cc/box/libs/js/drpy2.min.js",
-   "searchable": 0,
-   "quickSearch": 0,
-   "ext": "https://raw.liucn.cc/box/libs/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
-   "filterable": 1
-  },
-  {
-   "key": "有声小说jsxxxx",
-   "name": "有声┃小说86f8",
-   "type": 3,
-   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
-   "searchable": 0,
-   "quickSearch": 0,
-   "ext": "https://ysys.lic10.cn/ys/config/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
    "filterable": 1
   },
   {
@@ -1901,16 +1734,6 @@
     "播放数组": "<div class=\"play-list\" id=\"playlist\">&&</div>"
    },
    "jar": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/jar/xyqxbpq.jar",
-   "searchable": 1,
-   "filterable": 1
-  },
-  {
-   "key": "drpy_js_有声小说xxx",
-   "name": "有声小说[js]",
-   "type": 3,
-   "api": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/lib/drpy2.min.js",
-   "quickSearch": 0,
-   "ext": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4.js",
    "searchable": 1,
    "filterable": 1
   },
@@ -1970,31 +1793,12 @@
    "quickSearch": 1
   },
   {
-   "key": "XMVideoxx",
-   "name": "熊猫视频7480",
-   "type": 3,
-   "api": "csp_XMVideo",
-   "searchable": 1,
-   "filterable": 1,
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
-   "quickSearch": 1
-  },
-  {
    "key": "BookAi23TingShu",
    "name": "爱上┃听书",
    "type": 3,
    "api": "csp_BookAi23TingShuGuard",
    "searchable": 1,
    "jar": "https://oss4liview.moji.com/thd_file/2026/12/03/7261b9feb04150d583764fcbcfa82438.jpg;md5;8a3dc5169479659aff3d1ed391fff549",
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "爱听音乐",
-   "name": "爱听丨音乐",
-   "type": 3,
-   "api": "https://mpimg.cn/down.php/b3284feb00815ddd5d7e71e1468d9cf1.py",
-   "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2402,36 +2206,6 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_DJ音乐x",
-   "name": "音频•DJ音乐",
-   "type": 3,
-   "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
-   "ext": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/js/DJ%E9%9F%B3%E4%B9%90.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "drpy_js_DJ音乐xx",
-   "name": "音频•DJ音乐ffc7",
-   "type": 3,
-   "api": "https://qist.wyfc.qzz.io/lib/drpy2.min.js",
-   "ext": "https://qist.wyfc.qzz.io/js/DJ%E9%9F%B3%E4%B9%90.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "drpy_js_DJ音乐xxx",
-   "name": "音频┃DJ音乐[js]",
-   "type": 3,
-   "api": "https://tv.203511.xyz/lib/drpy2.min.js",
-   "ext": "https://tv.203511.xyz/js/DJ%E9%9F%B3%E4%B9%90.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "MV点播",
    "name": "顺MV欣赏",
    "type": 3,
@@ -2502,15 +2276,6 @@
    "jar": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar",
    "searchable": 1,
    "quickSearch": 1
-  },
-  {
-   "key": "爱听音乐py",
-   "name": "｜爱听｜音乐",
-   "type": 3,
-   "api": "https://chigua.eu.org/py/%E7%88%B1%E5%90%AC%E9%9F%B3%E4%B9%90.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "蜻蜓FMxxxxxxxx",

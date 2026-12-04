@@ -1,23 +1,19 @@
 {
  "urls": [
   {
-   "name": "影视仓·3843站",
+   "name": "影视仓·3187站",
    "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-video.json"
   },
   {
-   "name": "直播仓·167站/9直播源",
+   "name": "直播仓·144站/10直播源",
    "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-live.json"
   },
   {
-   "name": "听书音频仓·229站",
+   "name": "听书音频仓·206站",
    "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-audio.json"
   },
   {
-   "name": "黄色资源仓·3站",
-   "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-yellow.json"
-  },
-  {
-   "name": "成人资源仓·119站/12直播源",
+   "name": "成人资源仓·769站/13直播源",
    "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-adult.json"
   }
  ]
