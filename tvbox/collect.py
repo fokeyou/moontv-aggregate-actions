@@ -2,7 +2,7 @@
 Standalone TVBox collector for this repository.
 Expands public multi-repository sources, verifies video sites and live
 playlists, and emits category catalogs plus a combined fallback configuration.
-Cloud-drive resources are filtered before publication.
+Adult and cloud-drive resources are rejected during collection and before publication.
 """
 import argparse
 import concurrent.futures as cf
@@ -44,6 +44,21 @@ ADULT_WORD_RE = re.compile(
     r"(?<![a-z0-9])(?:adult|porn|porno|sex|hentai|jav|nsfw|r18|18\+)(?![a-z0-9])|\bxxx\b",
     re.IGNORECASE,
 )
+# Previously inspected adult/mixed APIs remain excluded even under neutral labels.
+ADULT_HOSTS = (
+    "ckzy.me", "naixxzy.com", "aosikazy.com", "madouse.la", "hhzyapi.com", "155api.com",
+    "souavzy.vip", "jkunzyapi.com", "lbapi9.com", "fhapi9.com", "slapibf.com", "ddapi.cc",
+    "apidanaizi.com", "apilsbzy1.com", "vnzyz.com", "apilj.com", "jingpinx.com", "huosuapi.cc",
+)
+ADULT_HOST_RE = re.compile(
+    r"(?<![a-z0-9-])(?:" + "|".join(re.escape(host) for host in ADULT_HOSTS) + r")(?![a-z0-9.-])",
+    re.IGNORECASE,
+)
+# Exact, previously inspected rules; do not block ambiguous brand words globally.
+ADULT_RULE_PATHS = ("/lib/apiv1743黑料.py", "/lib/apiv1795香蕉.py",
+                    "/piaoyoulangzi/wuliao/main/nvyou.json")
+DENYLIST_FILENAME = "excluded-adult-fingerprints.json"
+
 CLOUD_TOKENS = ["网盘", "云盘", "盘搜", "盘搜索", "盤搜", "盤搜索", "百度盘", "百度网盘", "阿里云盘", "夸克网盘",
                 "天翼云盘", "115网盘", "迅雷云盘", "123云盘", "蓝奏云", "pikpak", "网盘搜索", "云盘搜索",
                 "云搜", "雲搜", "网盘链接", "云盘链接", "提取码", "转存", "Google Drive", "OneDrive",
@@ -83,6 +98,11 @@ def normalize_url(u):
     if m and m.group(3) in ("master", "gh-pages"):
         u = f"https://{m.group(1)}/{m.group(3)}/main/{m.group(4)}"
     return enc_url(u).rstrip("/")
+
+
+def canonical_resource_url(url):
+    """Identify the HTTP resource without its client-only fragment; keep queries."""
+    return normalize_url(urllib.parse.urldefrag(str(url or "").strip())[0])
 
 
 def resolve_url_reference(value, base_url):
@@ -243,7 +263,7 @@ def check_jar(jar, timeout=10):
     try:
         req = urllib.request.Request(enc_url(jar_url), headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-            if r.status != 200:
+            if r.status != 200 or is_adult_text(r.geturl()):
                 return False
             head = r.read(2048)
             return b"PK" in head[:4] or len(head) > 100
@@ -260,6 +280,8 @@ def check_resource(url, timeout=8):
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as response:
             if response.status != 200:
                 return False, "http%d" % response.status
+            if is_adult_text(response.geturl()):
+                return False, "adult-content"
             head = response.read(8192).lstrip().lower()
             if not head:
                 return False, "empty-resource"
@@ -279,7 +301,11 @@ def probe_http_site(site, timeout=8):
     except (TypeError, ValueError):
         site_type = 0
     if site_type == 3:
-        return check_resource(api, timeout)
+        result = check_resource(api, timeout)
+        if result[1] == "adult-content":
+            site["__content_adult"] = True
+            site["__adult_rule_urls"] = [canonical_resource_url(api)]
+        return result
     ok, reason, _titles = check_site(api, timeout)
     if api in SITE_ADULT:
         site["__content_adult"] = True
@@ -307,6 +333,9 @@ def check_site(api, timeout=8):
             with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
                 if r.status != 200:
                     continue
+                if is_adult_text(r.geturl()):
+                    SITE_ADULT.add(api)
+                    return False, "adult-content", []
                 raw = r.read(120000)
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -323,13 +352,14 @@ def check_site(api, timeout=8):
             rows = obj.get("list") if isinstance(obj, dict) else obj
             if isinstance(rows, dict):
                 rows = rows.get("list") or rows.get("data")
+            if response_is_adult(obj, rows if isinstance(rows, list) else []):
+                SITE_ADULT.add(api)
+                return False, "adult-content", []
             if isinstance(rows, list) and rows:
                 titles = [str(x.get("name") or x.get("title") or x.get("vod_name") or "")
                           for x in rows[:60] if isinstance(x, dict)]
                 titles = [t for t in titles if t]
                 SITE_INFO[api] = titles
-                if response_is_adult(obj, rows):
-                    SITE_ADULT.add(api)
                 return True, "ok", titles
         except Exception:
             continue
@@ -337,9 +367,7 @@ def check_site(api, timeout=8):
 
 
 def check_live(url, timeout=8):
-    """直播源探测：必须返回频道列表（m3u #EXTINF 或频道数组）且频道 >= 20，
-    且包含 >= 8 个「电视类」频道（CCTV/央视/卫视/新闻/综合/地方台/频道）。
-    返回 (ok, names)。"""
+    """Read a playlist without executing it; reject the whole list on adult evidence."""
     if not url.startswith(("http://", "https://")):
         return False, []
     try:
@@ -347,10 +375,18 @@ def check_live(url, timeout=8):
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
             if r.status != 200:
                 return False, []
+            final_url = r.geturl()
+            if is_adult_text(final_url):
+                LIVE_ADULT.add(url)
+                return False, []
             raw = r.read(2_000_000)
     except Exception:
         return False, []
     body = raw.decode("utf-8", "ignore")
+    # Check group labels and stream URLs as well as channel display names.
+    if is_adult_text(body):
+        LIVE_ADULT.add(url)
+        return False, []
     if b"404" in raw[:200] or b"Not Found" in raw[:200]:
         return False, []
     names = []
@@ -371,55 +407,11 @@ def check_live(url, timeout=8):
             obj = json.loads(strip_jsonc(body))
         except Exception:
             obj = None
-        arr = obj if isinstance(obj, list) else (
-            obj.get("list") or obj.get("data") or obj.get("lives")
-            if isinstance(obj, dict) else [])
-        if isinstance(arr, list):
-            for it in arr:
-                if isinstance(it, dict):
-                    nm = str(it.get("name") or it.get("title") or "").strip()
-                    if nm:
-                        names.append(nm)
-    if len(names) < 20:
-        return False, []
-    tv = sum(1 for n in names if re.search(r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰", n, re.I))
-    return (tv >= 30), names
-
-
-def check_live(url, timeout=8):
-    """直播源探测：必须返回频道列表（m3u #EXTINF 或频道数组）且频道 >= 20。
-    返回 (ok, names)。"""
-    if not url.startswith(("http://", "https://")):
-        return False, []
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-            if r.status != 200:
-                return False, []
-            raw = r.read(2_000_000)
-    except Exception:
-        return False, []
-    body = raw.decode("utf-8", "ignore")
-    if b"404" in raw[:200] or b"Not Found" in raw[:200]:
-        return False, []
-    names = []
-    if "#EXTINF" in body:
-        for line in body.splitlines():
-            if not line.startswith("#EXTINF"):
-                continue
-            seg = line.split(",")
-            nm = seg[-1].strip() if len(seg) > 1 else ""
-            m = re.search(r'tvg-name="([^"]+)"', line)
-            if m and m.group(1):
-                nm = m.group(1)
-            if nm:
-                names.append(nm)
-    else:
-        obj = None
-        try:
-            obj = json.loads(strip_jsonc(body))
-        except Exception:
-            obj = None
+        # JSON escapes can hide group names and stream URLs from the raw-text
+        # scan; inspect the decoded object before extracting display names.
+        if is_adult_text(obj):
+            LIVE_ADULT.add(url)
+            return False, []
         arr = obj if isinstance(obj, list) else (
             obj.get("list") or obj.get("data") or obj.get("lives")
             if isinstance(obj, dict) else [])
@@ -454,6 +446,7 @@ def clean_live_fields(e):
 
 SITE_INFO = {}
 SITE_ADULT = set()
+LIVE_ADULT = set()
 RULE_ADULT = {}
 RULE_LOCK = threading.Lock()
 
@@ -488,7 +481,107 @@ def is_adult_text(value):
         if decoded == text:
             break
         text = decoded
-    return any(normalize_text(token) in text for token in ADULT_TOKENS) or bool(ADULT_WORD_RE.search(text))
+    return (any(normalize_text(token) in text for token in ADULT_TOKENS) or
+            bool(ADULT_WORD_RE.search(text)) or bool(ADULT_HOST_RE.search(text)) or
+            any(normalize_text(path) in text for path in ADULT_RULE_PATHS))
+
+
+def source_exclusion_reason(name, url=""):
+    if is_adult_text(name) or is_adult_text(clean_name(str(name))) or is_adult_text(url):
+        return "adult"
+    if is_cloud_text(name) or is_cloud_text(url) or is_cloud_url(url):
+        return "cloud"
+    return ""
+
+
+def fingerprint_value(value):
+    if isinstance(value, dict):
+        return {k: fingerprint_value(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [fingerprint_value(v) for v in value]
+    if isinstance(value, str) and value.startswith(("http://", "https://")):
+        return canonical_resource_url(value.split(";md5;", 1)[0])
+    return value
+
+
+def fingerprint(payload):
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def site_fingerprint(site):
+    api = str(site.get("api") or "").strip()
+    if api.startswith(("http://", "https://")):
+        api = canonical_resource_url(api)
+    try:
+        site_type = int(site.get("type") or 0)
+    except (TypeError, ValueError):
+        site_type = 0
+    if api.startswith(("http://", "https://")) and site_type != 3:
+        return fingerprint(["api", api])
+    if api and not api.startswith(("http://", "https://")):
+        site_type = 3   # Match the CSP type normalization used in exported JSON.
+    # A renamed source or a different JAR wrapper must not reintroduce the same
+    # engine/rule resource. Deliberately exclude labels, keys, and JAR wrappers.
+    return fingerprint(["rule", api, site_type, fingerprint_value(site.get("ext"))])
+
+
+def site_has_blocked_fingerprint(site, fingerprints):
+    if not fingerprints:
+        return False
+    if site_fingerprint(site) in fingerprints:
+        return True
+    api = str(site.get("api") or "").strip()
+    # A known adult HTTP API stays rejected if relabeled as a type-3 resource.
+    # Only non-type-3 evidence creates this broad API hash; separate rules on
+    # an otherwise shared type-3 engine retain their own resource identities.
+    if (api.startswith(("http://", "https://")) and
+            fingerprint(["api", canonical_resource_url(api)]) in fingerprints):
+        return True
+    # Only independently confirmed rule URLs receive this hash. An adult site
+    # label alone must not blacklist other rules using the same shared engine.
+    return any(url_fingerprint(url, "rule") in fingerprints for url in site_rule_urls(site))
+
+
+def url_fingerprint(url, kind="config"):
+    return fingerprint([kind, canonical_resource_url(url)])
+
+
+def load_adult_denylist(outdir):
+    blocked = {kind: set() for kind in ("sites", "lives", "configs")}
+    path = os.path.join(outdir, DENYLIST_FILENAME)
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict) or data.get("version") != 1:
+                raise ValueError("unsupported fingerprint format")
+            for kind in blocked:
+                values = data[kind]
+                if (not isinstance(values, list) or
+                        any(not isinstance(v, str) or not re.fullmatch(r"[0-9a-f]{64}", v) for v in values)):
+                    raise ValueError(f"invalid {kind} fingerprints")
+                blocked[kind].update(values)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise SystemExit(f"Refusing to replace TVBox outputs: invalid adult denylist: {exc}") from exc
+    # One-time migration keeps positive evidence when obsolete catalogs vanish.
+    # Persist only irreversible identifiers, never a replacement adult catalog.
+    legacy = os.path.join(outdir, "tvbox-adult.json")
+    if os.path.exists(legacy):
+        try:
+            with open(legacy, encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                raise ValueError("legacy catalog is not an object")
+            for site in data.get("sites", []):
+                if isinstance(site, dict) and site.get("api"):
+                    blocked["sites"].add(site_fingerprint(site))
+            for live in data.get("lives", []):
+                if isinstance(live, dict) and live.get("url"):
+                    blocked["lives"].add(url_fingerprint(live["url"], "live"))
+        except (OSError, ValueError, TypeError) as exc:
+            raise SystemExit(f"Refusing to replace TVBox outputs: invalid legacy adult catalog: {exc}") from exc
+    return blocked
 
 
 def is_adult_category(value):
@@ -549,7 +642,8 @@ def rule_is_adult(url, timeout=8):
             req = urllib.request.Request(enc_url(url), headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as response:
                 if response.status == 200:
-                    result = rule_content_is_adult(response.read(400_000))
+                    result = (is_adult_text(response.geturl()) or
+                              rule_content_is_adult(response.read(400_000)))
         except Exception:
             pass
         future.set_result(result)
@@ -571,15 +665,26 @@ def ext_rule_urls(value):
                 yield url.split(";md5;", 1)[0]
 
 
+def site_rule_urls(site):
+    urls = list(ext_rule_urls(site.get("ext")))
+    api = str(site.get("api") or "")
+    try:
+        site_type = int(site.get("type") or 0)
+    except (TypeError, ValueError):
+        site_type = 0
+    if site_type == 3 and api.startswith(("http://", "https://")):
+        urls.append(api)
+    return list(dict.fromkeys(canonical_resource_url(url) for url in urls))
+
+
 def inspect_site_rules(site, timeout=8):
     if classify(site) == "adult":
         return
-    urls = list(ext_rule_urls(site.get("ext")))
-    api = str(site.get("api") or "")
-    if str(site.get("type")) == "3" and api.startswith(("http://", "https://")):
-        urls.append(api)
-    if any(rule_is_adult(url, timeout) for url in dict.fromkeys(urls)):
-        site["__content_adult"] = True
+    for url in site_rule_urls(site):
+        if rule_is_adult(url, timeout):
+            site["__content_adult"] = True
+            site["__adult_rule_urls"] = [url]
+            return
 
 
 def is_cloud_text(value):
@@ -639,7 +744,7 @@ def is_cloud_live(live):
 
 
 def category_rank(category):
-    return {"video": 0, "live": 1, "audio": 2, "adult": 3}.get(category, -1)
+    return {"video": 0, "live": 1, "audio": 2}.get(category, -1)
 
 
 def site_identity(api, site):
@@ -648,14 +753,18 @@ def site_identity(api, site):
     except (TypeError, ValueError):
         site_type = 0
     is_http = api.startswith(("http://", "https://"))
+    if is_http:
+        api = canonical_resource_url(api)
     if is_http and site_type != 3:
         return api
-    payload = json.dumps([site_type, site.get("ext"), site.get("__jar") or site.get("jar")],
+    payload = json.dumps([site_type, fingerprint_value(site.get("ext")),
+                          fingerprint_value(site.get("__jar") or site.get("jar"))],
                          ensure_ascii=False, sort_keys=True, default=str)
     return f"{api}@@{hashlib.sha256(payload.encode('utf-8')).hexdigest()[:16]}"
 
 
-def add_site_record(sites, blocked_apis, site, jar="", source_context="", source_url=""):
+def add_site_record(sites, blocked_apis, site, jar="", source_context="", source_url="",
+                    adult_fingerprints=None, adult_blocked=None):
     api = resolve_api_reference(str(site.get("api") or ""), source_url)
     if not api:
         return
@@ -677,12 +786,23 @@ def add_site_record(sites, blocked_apis, site, jar="", source_context="", source
     if effective_jar and (explicit_jar or not is_http or site_type == 3):
         item["__jar"] = effective_jar
     identity = site_identity(api, item)
-    if is_cloud_site(item):
+    digest = site_fingerprint(item)
+    adult = is_adult_site(item) or site_has_blocked_fingerprint(item, adult_fingerprints)
+    if adult or is_cloud_site(item):
         blocked_apis.add(identity)
         sites.pop(identity, None)
+        if adult:
+            if adult_fingerprints is not None:
+                adult_fingerprints.add(digest)
+            if adult_blocked is not None:
+                adult_blocked.add(identity)
         return
     if identity in blocked_apis:
         return
+    # Classify the original URL first: #adult is evidence even though fragments
+    # never change the resource requested by the client.
+    if is_http:
+        item["api"] = canonical_resource_url(api)
     if not item.get("key"):
         item["key"] = hashlib.md5(identity.encode()).hexdigest()[:8]
     old = sites.get(identity)
@@ -690,24 +810,34 @@ def add_site_record(sites, blocked_apis, site, jar="", source_context="", source
         sites[identity] = item
 
 
-def add_live_record(lives, blocked_urls, live, source_context="", source_url=""):
+def add_live_record(lives, blocked_urls, live, source_context="", source_url="",
+                    adult_fingerprints=None, adult_blocked=None):
     if not isinstance(live, dict) or not live.get("url"):
         return
-    url = resolve_url_reference(str(live["url"]), source_url)
-    if not url:
+    original_url = resolve_url_reference(str(live["url"]), source_url)
+    if not original_url:
         return
+    url = canonical_resource_url(original_url)
     item = dict(live)
-    item["url"] = url
+    item["url"] = original_url
     for field in ("epg", "logo", "pic"):
         if isinstance(item.get(field), str):
             item[field] = resolve_url_reference(item[field], source_url)
     item["__source"] = source_context
-    if is_cloud_live(item):
+    digest = url_fingerprint(url, "live")
+    adult = is_adult_live(item) or (adult_fingerprints is not None and digest in adult_fingerprints)
+    if adult or is_cloud_live(item):
         blocked_urls.add(url)
         lives.pop(url, None)
+        if adult:
+            if adult_fingerprints is not None:
+                adult_fingerprints.add(digest)
+            if adult_blocked is not None:
+                adult_blocked.add(url)
         return
     if url in blocked_urls:
         return
+    item["url"] = url
     old = lives.get(url)
     if old is None or category_rank(classify(item, live=True)) > category_rank(classify(old, live=True)):
         lives[url] = item
@@ -716,7 +846,7 @@ def add_live_record(lives, blocked_urls, live, source_context="", source_url="")
 def classify(site, live=False):
     local_fields = ("name", "url", "epg", "logo") if live else ("key", "name", "title", "api")
     category_fields = local_fields + ("ext", "jar", "__jar", "playUrl", "playerUrl", "pic",
-                                      "categories", "__source", "__raw_name")
+                                      "header", "headers", "categories", "__source", "__raw_name")
     local_blob = text_blob(site, local_fields)
     # Display-name cleanup must not reveal a marker only after bucketing.
     label_adult = any(is_adult_text(clean_name(str(site.get(k) or ""))) for k in ("name", "__raw_name"))
@@ -741,6 +871,8 @@ def classify_live_channels(live, channel_names):
 
 
 def deduplicate_live_candidates(candidates, threshold=0.8):
+    candidates = [item for item in candidates
+                  if item.get("__category") != "adult" and not is_adult_live(item)]
     kept, seen_by_category = [], {}
     for candidate in candidates:
         category = candidate.get("__category") or "live"
@@ -760,6 +892,8 @@ def deduplicate_site_candidates(alive, site_info):
     order = sorted(alive.keys(), key=lambda api: -len(site_info.get(api, [])))
     for api in order:
         site = alive[api]
+        if is_adult_site(site):
+            continue
         category = classify(site)
         name = clean_name(str(site.get("name") or site.get("key") or ""))
         keyname = (category, (name or "").casefold())
@@ -803,8 +937,8 @@ def extract_sites(cfg):
     return [s for s in sites if isinstance(s, dict)] if isinstance(sites, list) else []
 
 
-def extract_multi(raw, base_url=""):
-    """urls / storeHouse 格式 → 清洁的 (name, url) 子仓；普通配置 → None"""
+def extract_multi(raw, base_url="", excluded=None, blocked_urls=None, reject_all=False):
+    """urls / storeHouse → ordinary child links; reject adult/cloud links before fetching."""
     try:
         cfg = parse_json(raw)
     except Exception:
@@ -822,8 +956,22 @@ def extract_multi(raw, base_url=""):
             return None
         resolved = [(str(name).strip(), resolve_url_reference(url, base_url))
                     for name, url in items]
-        return [(name, url) for name, url in resolved
-                if not is_cloud_text(name) and not is_cloud_text(url) and not is_cloud_url(url)]
+        blocked_urls = blocked_urls if blocked_urls is not None else set()
+        children = []
+        for name, original_url in resolved:
+            url = canonical_resource_url(original_url)
+            reason = "adult" if reject_all or url in blocked_urls else source_exclusion_reason(name, original_url)
+            if reason:
+                if reason == "adult":
+                    blocked_urls.add(url)
+                if excluded is not None:
+                    excluded[reason] += 1
+            else:
+                children.append((name, url))
+        # A sensitive label overrides an earlier ordinary label for the same URL.
+        if excluded is not None:
+            excluded["adult"] += sum(url in blocked_urls for _, url in children)
+        return [(name, url) for name, url in children if url not in blocked_urls]
     return None
 
 
@@ -843,17 +991,21 @@ def tvbox_flag(value, default=1):
     return default
 
 
-def validate_adult_isolation(bucket, sites, lives, data):
-    if bucket == "adult":
-        return
+def validate_adult_isolation(bucket, sites, lives, data, denylist=None):
+    # No catalog, including the combined fallback, has an adult exemption.
     # Check original evidence before private metadata is stripped, then check
     # what the application will read after names and keys have been rewritten.
+    exported_sites, exported_lives = data.get("sites", []), data.get("lives", [])
     if (any(s.get("__content_adult") or is_adult_site(s) for s in sites) or
             any(l.get("__category") == "adult" or is_adult_live(l) for l in lives) or
-            any(is_adult_site(s) for s in data.get("sites", [])) or
-            any(is_adult_live(l) for l in data.get("lives", [])) or
+            any(is_adult_site(s) for s in exported_sites) or
+            any(is_adult_live(l) for l in exported_lives) or
             is_adult_text(data.get("spider"))):
         raise SystemExit(f"Refusing to write adult entries to tvbox-{bucket}.json")
+    if denylist and (any(site_has_blocked_fingerprint(s, denylist["sites"]) for s in list(sites) + exported_sites) or
+                     any(url_fingerprint(l.get("url", ""), "live") in denylist["lives"]
+                         for l in list(lives) + exported_lives)):
+        raise SystemExit(f"Refusing to write adult entries to tvbox-{bucket}.json (blocked fingerprint)")
 
 
 def write_json_atomic(path, data):
@@ -873,35 +1025,65 @@ def main():
     ap.add_argument("--timeout", type=float, default=8)
     ap.add_argument("--fetch-timeout", type=float, default=8, help="单个源配置的请求超时秒数")
     ap.add_argument("--max-configs", type=int, default=1500,
-                    help="递归最多抓取的唯一配置数；0 表示不限，成人/黄色上下文优先")
+                    help="递归最多抓取的唯一普通配置数；0 表示不限，排除成人/色情和网盘入口")
     ap.add_argument("--limit", type=int, default=0, help="只处理前 N 个站点（小样本）")
     ap.add_argument("--entries-limit", type=int, default=0, help="只处理前 N 个入口")
     ap.add_argument("--min-sites", type=int, default=10, help="防止异常抓取覆盖现有产物")
     args = ap.parse_args()
     SITE_INFO.clear()
     SITE_ADULT.clear()
+    LIVE_ADULT.clear()
     RULE_ADULT.clear()
+    denylist = load_adult_denylist(args.out)
 
     with open(args.config, encoding="utf-8") as f:
         cfg_all = json.load(f)
     entries = []
-    excluded_cloud_sources = 0
+    source_exclusions = Counter()
+    blocked_config_urls = set()
     for it in cfg_all.get("upstreams", []) + cfg_all.get("directs", []):
         if not isinstance(it, dict) or not it.get("url"):
             continue
-        if is_cloud_text(it.get("name")) or is_cloud_text(it.get("url")) or is_cloud_url(it.get("url")):
-            excluded_cloud_sources += 1
+        name = str(it.get("name") or "源").strip()
+        original_url = normalize_url(it["url"])
+        url = canonical_resource_url(original_url)
+        reason = source_exclusion_reason(name, original_url)
+        if url_fingerprint(url) in denylist["configs"]:
+            reason = "adult"
+        if reason:
+            source_exclusions[reason] += 1
+            if reason == "adult":
+                blocked_config_urls.add(url)
             continue
-        entries.append((str(it.get("name") or "源").strip(), normalize_url(it["url"])))
+        entries.append((name, url))
+    # Evaluate every root label before fetching a URL shared by multiple labels.
+    source_exclusions["adult"] += sum(url in blocked_config_urls for _, url in entries)
+    entries = [(name, url) for name, url in entries if url not in blocked_config_urls]
     if args.entries_limit:
         entries = entries[:args.entries_limit]
-    print(f"[collect] entries={len(entries)}; cloud sources excluded={excluded_cloud_sources}", flush=True)
+    print(f"[collect] entries={len(entries)}; adult sources excluded={source_exclusions['adult']}; "
+          f"cloud sources excluded={source_exclusions['cloud']}", flush=True)
 
-    # ---- 1) 展开到站点级 + 直播源收集（全局去重，并发）----
-    sites = {}       # normalized api -> site
+    # ---- 1) Expand ordinary configs, then ingest after all exclusion evidence ----
+    sites = {}       # resource identity -> site
     lives = {}       # normalized playlist URL -> live dict
-    blocked_apis = set()
-    blocked_live_urls = set()
+    blocked_apis, blocked_live_urls = set(), set()
+    blocked_adult_apis, blocked_adult_live_urls = set(), set()
+    config_edges, config_records = {}, []
+
+    def propagate_config_blocks():
+        queue = list(blocked_config_urls)
+        seen = set()
+        while queue:
+            url = queue.pop()
+            if url in seen:
+                continue
+            seen.add(url)
+            for child in config_edges.get(url, ()):
+                if child not in blocked_config_urls:
+                    blocked_config_urls.add(child)
+                if child not in seen:
+                    queue.append(child)
 
     def pull_entry(url):
         try:
@@ -909,53 +1091,59 @@ def main():
         except Exception:
             return None
 
-    def context_class(context):
-        return "adult" if is_adult_text(context) else "neutral"
-
     def fetch_many(urls):
-        urls = list(dict.fromkeys(urls))
+        urls = [url for url in dict.fromkeys(urls) if url not in blocked_config_urls]
         with cf.ThreadPoolExecutor(max_workers=max(1, args.workers * 2)) as ex:
             return dict(zip(urls, ex.map(pull_entry, urls)))
 
     # Breadth-first expansion supports multi-repository links nested at any level.
-    pending, visited_contexts = {}, set()
+    pending, visited_configs = {}, set()
     expansion_round = 0
     truncated_configs = 0
     root_urls = [url for _, url in entries]
     root_raws = fetch_many(root_urls)
-    for (entry_name, url) in entries:
-        signature = (url, context_class(entry_name))
-        if signature in visited_contexts:
+    for entry_name, url in entries:
+        if url in visited_configs:
             continue
-        visited_contexts.add(signature)
+        visited_configs.add(url)
         pending.setdefault(url, []).append(entry_name)
     while pending:
+        propagate_config_blocks()
         expansion_round += 1
-        current, pending = pending, {}
+        current = {url: contexts for url, contexts in pending.items() if url not in blocked_config_urls}
+        pending = {}
         new_urls = [url for url in current if url not in root_raws]
         if args.max_configs and len(new_urls) > max(0, args.max_configs - len(root_raws)):
             remaining = max(0, args.max_configs - len(root_raws))
-
-            def category_priority(url):
-                classes = {context_class(context) for context in current[url]}
-                return 0 if "adult" in classes else 1
-
-            selected_urls = set(sorted(new_urls, key=category_priority)[:remaining])
+            selected_urls = set(new_urls[:remaining])
             truncated_configs += len(new_urls) - len(selected_urls)
             current = {url: contexts for url, contexts in current.items()
                        if url in root_raws or url in selected_urls}
             new_urls = [url for url in new_urls if url in selected_urls]
-            print(f"[collect] config cap={args.max_configs}: prioritized adult/yellow markers; "
+            print(f"[collect] config cap={args.max_configs}: ordinary configs only; "
                   f"kept={len(new_urls)} skipped={truncated_configs}", flush=True)
         print(f"[collect] expansion round {expansion_round}: configs={len(current)} fetch={len(new_urls)}", flush=True)
-        raw_by_url = fetch_many(new_urls)
-        root_raws.update(raw_by_url)
+        root_raws.update(fetch_many(new_urls))
         for config_url, parent_contexts in current.items():
+            if config_url in blocked_config_urls:
+                continue
             fetched = root_raws.get(config_url)
             if not fetched:
                 continue
-            raw, final_url = fetched
-            final_url = normalize_url(str(final_url or config_url))
+            raw, redirected_url = fetched
+            original_final_url = normalize_url(str(redirected_url or config_url))
+            final_url = canonical_resource_url(original_final_url)
+            # Redirect aliases share exclusion evidence in both directions.
+            config_edges.setdefault(config_url, set()).add(final_url)
+            config_edges.setdefault(final_url, set()).add(config_url)
+            reason = source_exclusion_reason("", original_final_url)
+            if final_url in blocked_config_urls or url_fingerprint(final_url) in denylist["configs"]:
+                reason = "adult"
+            if reason:
+                source_exclusions[reason] += 1
+                if reason == "adult":
+                    blocked_config_urls.update((config_url, final_url))
+                continue
             if not raw:
                 continue
             try:
@@ -963,48 +1151,108 @@ def main():
             except Exception:
                 continue
             cfg_name = str(cfg.get("name") or "") if isinstance(cfg, dict) else ""
+            reason = source_exclusion_reason(cfg_name, final_url)
+            if reason:
+                source_exclusions[reason] += 1
+                if reason == "adult":
+                    blocked_config_urls.update((config_url, final_url))
+                continue
             try:
-                children = extract_multi(raw, final_url)
+                children = extract_multi(raw, final_url, excluded=source_exclusions,
+                                         blocked_urls=blocked_config_urls)
             except Exception:
                 continue
             if children is not None:
                 for parent_context in parent_contexts:
                     base_context = " ".join(x for x in (parent_context, cfg_name, config_url, final_url) if x)
-                    if is_cloud_text(base_context) or is_cloud_url(config_url) or is_cloud_url(final_url):
-                        excluded_cloud_sources += 1
-                        continue
                     for child_name, child_url in children:
+                        config_edges.setdefault(config_url, set()).add(child_url)
                         child_context = " ".join(x for x in (base_context, child_name, child_url) if x)
-                        if is_cloud_text(child_context) or is_cloud_url(child_url):
-                            excluded_cloud_sources += 1
+                        reason = source_exclusion_reason(child_context, child_url)
+                        if child_url in blocked_config_urls or url_fingerprint(child_url) in denylist["configs"]:
+                            reason = "adult"
+                        if reason:
+                            source_exclusions[reason] += 1
+                            if reason == "adult":
+                                blocked_config_urls.add(child_url)
                             continue
-                        signature = (child_url, context_class(child_context))
-                        if signature in visited_contexts:
+                        if child_url in visited_configs:
                             continue
-                        visited_contexts.add(signature)
+                        visited_configs.add(child_url)
                         pending.setdefault(child_url, []).append(child_context)
                 continue
             for parent_context in parent_contexts:
                 context = " ".join(x for x in (parent_context, cfg_name, config_url, final_url) if x)
-                if is_cloud_text(context) or is_cloud_url(config_url) or is_cloud_url(final_url):
-                    excluded_cloud_sources += 1
+                reason = source_exclusion_reason(context, final_url)
+                if reason:
+                    source_exclusions[reason] += 1
+                    if reason == "adult":
+                        blocked_config_urls.update((config_url, final_url))
                     continue
-                if isinstance(cfg, dict) and isinstance(cfg.get("lives"), list):
-                    for live in cfg["lives"]:
-                        add_live_record(lives, blocked_live_urls, live, context, final_url)
-                jar = str(cfg.get("spider") or "") if isinstance(cfg, dict) else ""
-                for site in extract_sites(cfg):
-                    add_site_record(sites, blocked_apis, site, jar, context, final_url)
+                config_records.append((cfg, context, final_url, config_url))
         print(f"[collect] expansion round {expansion_round} complete: fetched={len(root_raws)} next={len(pending)}", flush=True)
         if args.max_configs and len(root_raws) >= args.max_configs and pending:
-            skipped_urls = [url for url in pending if url not in root_raws]
+            skipped_urls = [url for url in pending if url not in root_raws and url not in blocked_config_urls]
             truncated_configs += len(skipped_urls)
             pending = {url: contexts for url, contexts in pending.items() if url in root_raws}
             if skipped_urls:
                 print(f"[collect] max-configs reached; deferred={len(skipped_urls)} nested configs", flush=True)
+    # Late adult labels taint already expanded aliases and their descendants.
+    # Inspect only bodies already fetched: an adult self-name or a conflicting
+    # late alias must not hide visible child links behind an early continue.
+    inspected_blocked_configs = set()
+    while True:
+        propagate_config_blocks()
+        rejected = [(url, fetched) for url, fetched in root_raws.items()
+                    if url not in inspected_blocked_configs and fetched and
+                    (url in blocked_config_urls or
+                     canonical_resource_url(fetched[1] or url) in blocked_config_urls)]
+        if not rejected:
+            break
+        for config_url, (raw, redirected_url) in rejected:
+            inspected_blocked_configs.add(config_url)
+            final_url = canonical_resource_url(redirected_url or config_url)
+            # This URL may have been skipped before the main loop recorded its
+            # redirect. Keep both alias directions so later rejection propagates
+            # through the real target and every already visible descendant.
+            config_edges.setdefault(config_url, set()).add(final_url)
+            config_edges.setdefault(final_url, set()).add(config_url)
+            blocked_config_urls.update((config_url, final_url))
+            if not raw:
+                continue
+            try:
+                cfg = parse_json(raw)
+            except Exception:
+                continue
+            if not isinstance(cfg, dict):
+                continue
+            config_records.append((cfg, "成人", final_url, config_url))
+            extract_multi(raw, final_url, excluded=source_exclusions,
+                          blocked_urls=blocked_config_urls, reject_all=True)
+    denylist["configs"].update(url_fingerprint(url) for url in blocked_config_urls)
+    for cfg, context, final_url, config_url in config_records:
+        if config_url in blocked_config_urls or final_url in blocked_config_urls:
+            # Already fetched records can teach rejection fingerprints without
+            # probing or publishing any resource from the disabled config.
+            context = "成人 " + context
+        if isinstance(cfg, dict) and isinstance(cfg.get("lives"), list):
+            for live in cfg["lives"]:
+                add_live_record(lives, blocked_live_urls, live, context, final_url,
+                                adult_fingerprints=denylist["lives"], adult_blocked=blocked_adult_live_urls)
+        jar = str(cfg.get("spider") or "") if isinstance(cfg, dict) else ""
+        for site in extract_sites(cfg):
+            add_site_record(sites, blocked_apis, site, jar, context, final_url,
+                            adult_fingerprints=denylist["sites"], adult_blocked=blocked_adult_apis)
+    # Fingerprints also invalidate earlier copies with a different JAR wrapper.
+    for identity, site in list(sites.items()):
+        if site_has_blocked_fingerprint(site, denylist["sites"]):
+            blocked_apis.add(identity)
+            blocked_adult_apis.add(identity)
+            sites.pop(identity)
     if args.limit:
         sites = dict(list(sites.items())[:args.limit])
-    print(f"[collect] unique sites={len(sites)} lives={len(lives)}", flush=True)
+    print(f"[collect] unique sites={len(sites)} lives={len(lives)}; "
+          f"adult metadata/fingerprint rejects={len(blocked_adult_apis)}", flush=True)
 
     # ---- 2) 站点级探测 ----
     api_list = list(sites.keys())
@@ -1013,6 +1261,12 @@ def main():
 
     def probe_one(a):
         st = sites[a]
+        if is_adult_site(st) or site_has_blocked_fingerprint(st, denylist["sites"]):
+            return False, "adult-content"
+        # Inspect readable rules before probing their engines or APIs.
+        inspect_site_rules(st, args.timeout)
+        if is_adult_site(st):
+            return False, "adult-content"
         api = str(st.get("api") or a)
         if api.startswith(("http://", "https://")):
             result = probe_http_site(st, args.timeout)
@@ -1026,8 +1280,8 @@ def main():
                 result = False, "jar-local"     # 相对路径 jar，无法独立验证
             else:
                 result = False, "not-http"
-        if result[0]:
-            inspect_site_rules(st, args.timeout)
+        if is_adult_site(st):
+            return False, "adult-content"
         return result
 
     done = 0
@@ -1042,12 +1296,27 @@ def main():
                     ok, why = fut.result()
                 except Exception as e:
                     ok, why = False, type(e).__name__
+                if why == "adult-content" or is_adult_site(sites[a]):
+                    ok, why = False, "adult-content"
+                    denylist["sites"].add(site_fingerprint(sites[a]))
+                    denylist["sites"].update(url_fingerprint(url, "rule")
+                                             for url in sites[a].get("__adult_rule_urls", []))
+                    blocked_apis.add(a)
+                    blocked_adult_apis.add(a)
                 if ok:
                     alive[a] = sites[a]
                 else:
                     dead_reason[why] += 1
                 done += 1
         print(f"  probed {done}/{len(api_list)} alive={len(alive)}", flush=True)
+    # Concurrent probes can reveal a positive match after an ordinary variant
+    # has finished. Reject every variant before any deduplication or publication.
+    for identity, site in list(alive.items()):
+        if site_has_blocked_fingerprint(site, denylist["sites"]):
+            alive.pop(identity)
+            blocked_apis.add(identity)
+            blocked_adult_apis.add(identity)
+            dead_reason["adult-fingerprint"] += 1
     print(f"[collect] alive={len(alive)} dead={len(api_list)-len(alive)} {dict(dead_reason)}", flush=True)
 
     # ---- 2b) 站点级去重：名称重复 + 内容重复 ----
@@ -1066,11 +1335,18 @@ def main():
                 ok, names = fut.result()
             except Exception:
                 ok, names = False, []
+            category = classify_live_channels(lives[u], names)
+            if u in LIVE_ADULT or category == "adult":
+                denylist["lives"].add(url_fingerprint(u, "live"))
+                blocked_live_urls.add(u)
+                blocked_adult_live_urls.add(u)
+                continue
             if ok:
                 ent = clean_live_fields(lives[u])
                 if ent:
                     ent["__source"] = lives[u].get("__source", "")
-                    ent["__category"] = classify_live_channels(lives[u], names)
+                    ent["__raw_name"] = lives[u].get("name", "")
+                    ent["__category"] = category
                     if not is_cloud_live({**ent, "url": lives[u].get("url", "")}):
                         ent["_n"] = names
                         cands.append(ent)
@@ -1080,9 +1356,7 @@ def main():
             r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", n, re.I))
         grouped_cands.setdefault(ent.get("__category") or "live", []).append(ent)
     cands = []
-    # Keep up to 15 playlists per category so ordinary TV sources do not
-    # crowd out adult sources from the dedicated catalog.
-    for category in ("live", "adult", "audio", "video"):
+    for category in ("live", "audio", "video"):
         candidates = grouped_cands.get(category, [])
         candidates.sort(key=lambda x: -x.get("_tv", 0))
         cands.extend(candidates[:15])
@@ -1093,11 +1367,9 @@ def main():
         ent.pop("_n", None)
     print(f"[collect] lives alive={len(live_alive)} (候选 {len(cands)}，频道集合重复 {live_dup}) /{len(llist)}", flush=True)
 
-    # ---- 4) Emit category warehouses, a multi-repo entry, and a single-file fallback ----
-    category_names = {
-        "video": "影视仓", "live": "直播仓", "audio": "听书音频仓",
-        "adult": "成人资源仓",
-    }
+    # ---- 4) Emit only ordinary catalogs and validate the combined fallback too ----
+    category_names = {"video": "影视仓", "live": "直播仓", "audio": "听书音频仓"}
+    validate_adult_isolation("all", list(alive.values()), live_alive, {}, denylist)
     buckets = {name: [] for name in category_names}
     for identity, source_site in alive.items():
         st = dict(source_site)
@@ -1108,8 +1380,6 @@ def main():
             nm = "站点" + hashlib.md5(identity.encode()).hexdigest()[:4]
         category = classify(st)
         if category in buckets:
-            if category == "adult" and not is_adult_text(nm):
-                nm = "成人·" + nm
             st["name"] = nm
             buckets[category].append(st)
 
@@ -1169,7 +1439,7 @@ def main():
             raise SystemExit(f"Refusing to write cloud-drive entries to tvbox-{bucket}.json")
         source_lives = [live for live in live_alive
                         if (live.get("__category") or classify(live, live=True)) == bucket]
-        validate_adult_isolation(bucket, bucket_list, source_lives, data)
+        validate_adult_isolation(bucket, bucket_list, source_lives, data, denylist)
         counts[bucket] = (len(site_out), len(live_buckets[bucket]))
         bucket_data[bucket] = data
         pending_outputs[f"tvbox-{bucket}.json"] = data
@@ -1190,6 +1460,7 @@ def main():
             contains_cloud_url(fallback.get("spider", "")) or is_cloud_text(fallback.get("spider", ""))):
         raise SystemExit("Refusing to write cloud-drive entries to tvbox-all.json")
 
+    validate_adult_isolation("all", list(alive.values()), live_alive, fallback, denylist)
     serialized_total_sites = len(all_sites)
     if serialized_total_sites < args.min_sites:
         raise SystemExit(f"Refusing to replace TVBox outputs: only {serialized_total_sites} serializable sites (minimum {args.min_sites})")
@@ -1200,45 +1471,58 @@ def main():
                       for bucket in category_names]}
     pending_outputs["tvbox-all.json"] = fallback
     pending_outputs["tvbox-multi-repo.json"] = repo
+    pending_outputs[DENYLIST_FILENAME] = {"version": 1, **{kind: sorted(values) for kind, values in denylist.items()}}
+    # All categories, the fallback, and minimum counts passed before any write
+    # or deletion, including removal of the obsolete adult/yellow catalogs.
     for filename, data in pending_outputs.items():
         write_json_atomic(os.path.join(outdir, filename), data)
-    obsolete_yellow_catalog = os.path.join(outdir, "tvbox-yellow.json")
-    if os.path.isfile(obsolete_yellow_catalog):
-        os.remove(obsolete_yellow_catalog)
+    for obsolete_name in ("tvbox-adult.json", "tvbox-yellow.json"):
+        obsolete_path = os.path.join(outdir, obsolete_name)
+        if os.path.isfile(obsolete_path):
+            os.remove(obsolete_path)
     print("[collect] wrote categories=" + ", ".join(f"{k}:{v[0]}" for k, v in counts.items()), flush=True)
 
     # ---- 5) Report and state snapshot ----
+    cloud_sites = len(blocked_apis - blocked_adult_apis)
+    cloud_lives = len(blocked_live_urls - blocked_adult_live_urls)
     with open(os.path.join(outdir, "report.md"), "w", encoding="utf-8") as f:
         f.write("# TVBox 配置更新报告\n\n")
-        f.write(f"- 入口：{len(entries)} 个；排除网盘入口 {excluded_cloud_sources} 个\n")
+        f.write(f"- 普通入口：{len(entries)} 个；成人/色情入口及子仓排除命中 {source_exclusions['adult']} 次；网盘命中 {source_exclusions['cloud']} 次\n")
         f.write(f"- 递归配置上限：{args.max_configs or '不限'}；因上限跳过 {truncated_configs} 个候选\n")
-        f.write(f"- 递归采集时排除站点 {len(blocked_apis)} 个、直播源 {len(blocked_live_urls)} 个网盘候选\n")
+        f.write(f"- 成人证据或拒绝指纹排除：站点 {len(blocked_adult_apis)} 个、直播源 {len(blocked_adult_live_urls)} 个；禁用配置地址 {len(blocked_config_urls)} 个\n")
+        f.write(f"- 网盘候选排除：站点 {cloud_sites} 个、直播源 {cloud_lives} 个\n")
+        f.write(f"- 拒绝指纹累计：站点 {len(denylist['sites'])}、直播源 {len(denylist['lives'])}、配置 {len(denylist['configs'])}；仅保存 SHA-256，不保存资源地址\n")
         f.write(f"- 展开去重后站点：{len(sites)}；直播源：{len(lives)}\n")
-        f.write(f"- 站点探测存活：{len(alive)}；失效：{len(api_list)-len(alive)}\n")
-        f.write(f"- 直播源存活：{len(live_alive)}/{len(llist)}（需含≥8个电视类频道）\n")
+        f.write(f"- 站点探测及去重后保留：{len(alive)}；其余候选：{len(api_list)-len(alive)}\n")
+        f.write(f"- 选用直播源：{len(live_alive)}/{len(llist)}（列表需含≥20个频道）\n")
         f.write(f"- 缺少可用绝对 JAR、未写入的非 HTTP CSP 站点：{len(non_http_dropped)}\n")
         f.write("- 分类仓收录：" + " / ".join(f"{category_names[k]} {counts[k][0]}站" for k in category_names) + "\n")
-        f.write(f"- 直播列表：{sum(v[1] for v in counts.values())} 条；分类仓入口与全量备选仓已生成\n")
+        f.write(f"- 直播列表：{sum(v[1] for v in counts.values())} 条；三类普通仓与全量备选仓已生成\n")
         f.write(f"- 站点去重：名称重复 {dup_name} / 内容重复 {dup_content}；直播源频道集合重复 {live_dup}\n")
-        f.write(f"- 失效原因分布：{dict(dead_reason)}\n")
-        f.write("- 说明：影视、直播、音频、成人资源分别输出；黄色/福利/情色与成人资源合并，混合成人分类的接口整体移入成人仓。"
-                "检测覆盖 key、name、title、api、ext、jar、categories、上游上下文、接口返回分类和样本、远程规则文本及直播频道名。"
-                "普通分类仓写入前再次检查成人证据；所有输出再次检查网盘候选。检测范围限于可读取的文本与接口响应，上游内容可能变化。"
-                "jar-local = csp 站点使用相对路径本地 jar，无法独立验证；jar-dead = jar 引擎地址不可达。\n\n")
+        f.write(f"- 探测未收录原因：{dict(dead_reason)}\n")
+        f.write("- 说明：仅发布影视、直播、音频。成人/色情入口和子仓不展开；站点、接口分类或样本、规则、直播列表检出成人内容时整体排除，"
+                "不保留成人/黄色仓。检测涵盖原始及清理后的名称、元数据、上游上下文、已知混合接口、可读取规则、频道/分组/流地址。"
+                "三类仓与全量备选仓均在写入前复核成人证据、拒绝指纹与网盘候选。"
+                "未知源、加密或无法读取的规则、闭源 JAR、读取上限及后续上游变更仍存在检测边界，不能据此证明远端永远安全。"
+                "jar-local = 相对路径本地 JAR 无法独立验证；jar-dead = JAR 地址不可达。\n\n")
         for index, (bucket, title) in enumerate(category_names.items()):
             f.write(f"## {title}收录站点（{len(buckets[bucket])}）\n\n")
             for st in buckets[bucket][:300]:
                 f.write(f"- {st['name']} → {st['api']}\n")
             if index + 1 < len(category_names):
                 f.write("\n")
-    with open(os.path.join(outdir, "state.json"), "w", encoding="utf-8") as f:
-        json.dump({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "entries": len(entries),
-                   "cloud_sources_excluded": excluded_cloud_sources,
-                   "cloud_sites_blocked": len(blocked_apis), "cloud_lives_blocked": len(blocked_live_urls),
-                   "sites": len(alive), "categories": {k: counts[k][0] for k in category_names},
-                   "live_sources": len(live_alive), "multi_repo": "tvbox-multi-repo.json",
-                   "fallback": "tvbox-all.json"}, f, ensure_ascii=False, indent=1)
-    print("[done] wrote category catalogs, tvbox-multi-repo.json, and tvbox-all.json")
+    write_json_atomic(os.path.join(outdir, "state.json"), {
+        "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "entries": len(entries),
+        "adult_sources_excluded": source_exclusions["adult"],
+        "adult_configs_blocked": len(blocked_config_urls),
+        "adult_sites_blocked": len(blocked_adult_apis), "adult_lives_blocked": len(blocked_adult_live_urls),
+        "adult_fingerprints": {kind: len(values) for kind, values in denylist.items()},
+        "cloud_sources_excluded": source_exclusions["cloud"],
+        "cloud_sites_blocked": cloud_sites, "cloud_lives_blocked": cloud_lives,
+        "sites": serialized_total_sites, "categories": {k: counts[k][0] for k in category_names},
+        "live_sources": len(live_alive), "multi_repo": "tvbox-multi-repo.json", "fallback": "tvbox-all.json",
+    })
+    print("[done] wrote ordinary category catalogs, tvbox-multi-repo.json, and tvbox-all.json")
 
 
 if __name__ == "__main__":

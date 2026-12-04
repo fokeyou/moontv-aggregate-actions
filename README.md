@@ -1,6 +1,6 @@
 # TVBox 多分类配置聚合
 
-本仓库以 TVBox 配置聚合为主：递归展开公开上游仓库，逐个验证站点和直播源，排除网盘类资源，再生成分类仓、多仓入口和单文件全量备选仓。MoonTV 聚合器作为附加模块保留，订阅与工作流独立。
+本仓库以 TVBox 配置聚合为主：递归展开公开上游仓库，在采集阶段排除成人源，逐个验证其余站点和直播源，排除网盘类资源，再生成影视、直播、听书音频三个普通分类仓、多仓入口和单文件全量备选仓。MoonTV 聚合器作为附加模块保留，订阅与工作流独立。
 
 ## TVBox 订阅
 
@@ -29,9 +29,12 @@ https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-al
 | 影视 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-video.json` |
 | 直播 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-live.json` |
 | 听书 / 音频 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-audio.json` |
-| 成人资源（含黄色/福利/情色） | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-adult.json` |
 
-直播仓包含通过检测的 `lives` 列表。黄色、福利、情色及成人资源统一收录到成人仓；检测覆盖配置元数据、接口分类和样本、远程规则文本及直播频道名。包含成人栏目的混合接口整体移入成人仓，影视、直播和音频仓在发布前再次检查成人隔离。全量备选仓包含成人仓资源，并给未带分类字样的站点名称加上“成人·”前缀。网盘搜索、网盘播放和云盘分享类条目会在递归收集和发布前检查中排除。
+直播仓包含通过检测的 `lives` 列表。只发布影视、直播、听书音频三个普通分类仓；全量备选仓仅汇总通过过滤的普通站点与直播源，也不收录成人源。旧成人/黄色仓不再发布。
+
+成人源在采集阶段整源排除：采集入口、递归子仓、站点元数据、接口分类和样本、可读远程规则或直播频道名中发现成人、黄色、色情、情色、福利等信号，即排除对应整源；含普通与成人分类的混合接口也整体排除，不只隐藏分类。为防已识别成人源重新引入，[拒绝指纹表](tvbox/excluded-adult-fingerprints.json)仅保存 SHA-256 拒绝指纹，不保存资源 URL 或名称，也不是可订阅仓。网盘搜索、网盘播放和云盘分享类条目会在递归收集和发布前检查中排除。
+
+发布前对所有输出（含多仓入口、三个分类仓及全量备选仓）再次校验成人和网盘排除结果；校验失败则停止发布并保留旧输出。检测仅能覆盖可读取的配置、接口响应及规则；封闭 JAR、无法读取的规则和上游后续变化存在检测边界，不能保证绝对安全。
 
 订阅状态及本轮统计：
 
