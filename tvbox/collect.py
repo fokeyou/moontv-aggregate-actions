@@ -12,6 +12,7 @@ import os
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -25,14 +26,24 @@ UA = ("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) "
 SSL_CTX = ssl.create_default_context()
 
 ADULT_TOKENS = [
-    "🔞", "成人", "色情", "黄网", "黃網", "黄仓", "黃倉", "18禁", "十八禁", "十八岁", "十八歲",
-    "AV女优", "AV女優", "AV资源", "AV資源",
-    "番号", "番號", "里番", "三级", "三級", "操逼", "黄片",
-    "无码", "無碼", "裸聊", "萝莉", "蘿莉", "MissAV", "成人影视", "成人影視",
+    "🔞", "18禁", "十八禁", "十八岁", "十八歲", "成人", "色情",
+    "黄网", "黃網", "黄仓", "黃倉", "黄色", "黃色", "黄播", "黃播", "情色",
+    "福利视频", "福利姬", "福利", "午夜福利", "伦理片", "倫理片", "糖心", "麻豆",
+    "AV女优", "AV女優", "AV资源", "AV資源", "番号", "番號", "里番", "三级", "三級",
+    "操逼", "黄片", "无码", "無碼", "裸聊", "萝莉", "蘿莉", "MissAV", "成人影视", "成人影視",
     "Pornhub", "Xvideos", "XNXX", "JavBus", "JAVLibrary", "ThisAV",
+    "91porn", "pornpinoy", "18jav", "ggjav", "JAVDAY", "JAVFFM", "Jable", "AirAV",
+    "AvTime", "CableAV", "Netflav", "XOJav", "JavDb", "123av", "SupJav", "RedTube", "KISSAV", "NOWAV",
+    "国产AV", "國產AV", "探花AV", "AV解说", "AV解說", "女优", "女優", "乱伦", "亂倫",
+    "七色谷", "淫妻录", "色岛", "色島", "好色™Tv", "涩涩", "澀澀", "18AV", "csp_Eighteen", "大炮色",
 ]
-ADULT_WORD_RE = re.compile(r"\b(?:adult|porn|porno|sex|xxx|hentai|jav)\b", re.IGNORECASE)
-YELLOW_TOKENS = ["黄色", "黃色", "黄播", "黃播", "情色", "福利视频", "福利姬", "福利", "午夜福利", "伦理片", "倫理片", "糖心", "麻豆"]
+# Explicit age/NSFW labels can touch Chinese text or CSP key separators.
+# Preserve Unicode word boundaries for ambiguous words such as xxx: normal
+# upstream keys frequently use a Chinese name followed by xxx as a suffix.
+ADULT_WORD_RE = re.compile(
+    r"(?<![a-z0-9])(?:adult|porn|porno|sex|hentai|jav|nsfw|r18|18\+)(?![a-z0-9])|\bxxx\b",
+    re.IGNORECASE,
+)
 CLOUD_TOKENS = ["网盘", "云盘", "盘搜", "盘搜索", "盤搜", "盤搜索", "百度盘", "百度网盘", "阿里云盘", "夸克网盘",
                 "天翼云盘", "115网盘", "迅雷云盘", "123云盘", "蓝奏云", "pikpak", "网盘搜索", "云盘搜索",
                 "云搜", "雲搜", "网盘链接", "云盘链接", "提取码", "转存", "Google Drive", "OneDrive",
@@ -100,7 +111,7 @@ def resolve_source_reference(value, base_url):
     if parsed.scheme:
         return normalize_url(raw) if parsed.scheme in ("http", "https") else raw
     is_path = (raw.startswith(("/", "./", "../", "//")) or
-               bool(re.search(r"\.(?:jar|zip|json|js|txt|m3u8)(?:[?#;]|$)", raw, re.IGNORECASE)))
+               bool(re.search(r"\.(?:jar|zip|json|js|py|txt|m3u8)(?:[?#;]|$)", raw, re.IGNORECASE)))
     if not is_path:
         return raw
     return resolve_url_reference(raw, base_url)
@@ -270,6 +281,8 @@ def probe_http_site(site, timeout=8):
     if site_type == 3:
         return check_resource(api, timeout)
     ok, reason, _titles = check_site(api, timeout)
+    if api in SITE_ADULT:
+        site["__content_adult"] = True
     return ok, reason
 
 
@@ -315,6 +328,8 @@ def check_site(api, timeout=8):
                           for x in rows[:60] if isinstance(x, dict)]
                 titles = [t for t in titles if t]
                 SITE_INFO[api] = titles
+                if response_is_adult(obj, rows):
+                    SITE_ADULT.add(api)
                 return True, "ok", titles
         except Exception:
             continue
@@ -438,6 +453,9 @@ def clean_live_fields(e):
 
 
 SITE_INFO = {}
+SITE_ADULT = set()
+RULE_ADULT = {}
+RULE_LOCK = threading.Lock()
 
 
 def jaccard(a, b):
@@ -455,13 +473,113 @@ def text_blob(item, fields):
 
 
 def is_adult_text(value):
-    text = normalize_text(value)
+    if isinstance(value, dict):
+        return any(is_adult_text(k) or is_adult_text(v) for k, v in value.items())
+    if isinstance(value, (list, tuple)):
+        return any(is_adult_text(item) for item in value)
+    raw = str(value or "")
+    # Long opaque keys/ciphertexts are not human-readable classification labels.
+    if len(raw) >= 80 and re.fullmatch(r"[A-Za-z0-9+/=_-]+", raw):
+        return False
+    text = normalize_text(raw)
+    # Decode nested percent-encoded URLs without interpreting arbitrary payloads.
+    for _ in range(4):
+        decoded = normalize_text(text)
+        if decoded == text:
+            break
+        text = decoded
     return any(normalize_text(token) in text for token in ADULT_TOKENS) or bool(ADULT_WORD_RE.search(text))
 
 
-def is_yellow_text(value):
-    text = normalize_text(value)
-    return any(normalize_text(token) in text for token in YELLOW_TOKENS)
+def is_adult_category(value):
+    if isinstance(value, dict):
+        return any(is_adult_category(v) for v in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(is_adult_category(v) for v in value)
+    return is_adult_text(value) or any(token in normalize_text(value) for token in ("伦理", "倫理"))
+
+
+def response_is_adult(obj, rows):
+    # A mixed API with an adult category must be isolated as a whole: merely
+    # hiding a TVBox category does not restrict what the remote API can return.
+    if isinstance(obj, dict) and any(is_adult_category(obj.get(k)) for k in ("class", "categories")):
+        return True
+    for row in rows[:60]:
+        if not isinstance(row, dict):
+            continue
+        if any(is_adult_category(row.get(k)) for k in ("type_name", "vod_class", "category_name")):
+            return True
+        if any(is_adult_text(row.get(k)) for k in ("name", "title", "vod_name")):
+            return True
+    return False
+
+
+def rule_content_is_adult(raw):
+    text = raw.decode("utf-8-sig", "ignore")
+    try:
+        obj = parse_json(raw)
+    except (ValueError, TypeError):
+        return is_adult_text(text) or bool(re.search(
+            r"(?:分类|class_name|type_name|category_name|categories)\s*[\"']?\s*[:=]\s*[\"'][^\"'\r\n]{0,2000}(?:伦理|倫理)",
+            text, flags=re.IGNORECASE))
+    return is_adult_text(obj) or has_adult_categories(obj)
+
+
+def has_adult_categories(value):
+    if isinstance(value, dict):
+        return any((k in ("class", "categories", "分类", "分类名称", "class_name", "type_name", "category_name") and
+                    is_adult_category(v)) or has_adult_categories(v) for k, v in value.items())
+    if isinstance(value, list):
+        return any(has_adult_categories(v) for v in value)
+    return False
+
+
+def rule_is_adult(url, timeout=8):
+    # Share one bounded, read-only request across CSP variants using the same
+    # rule. A failed request is not evidence of either safe or adult content.
+    with RULE_LOCK:
+        future = RULE_ADULT.get(url)
+        owner = future is None
+        if owner:
+            future = cf.Future()
+            RULE_ADULT[url] = future
+    if owner:
+        result = False
+        try:
+            req = urllib.request.Request(enc_url(url), headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as response:
+                if response.status == 200:
+                    result = rule_content_is_adult(response.read(400_000))
+        except Exception:
+            pass
+        future.set_result(result)
+    return future.result()
+
+
+def ext_rule_urls(value):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from ext_rule_urls(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from ext_rule_urls(item)
+    elif isinstance(value, str):
+        # Read referenced JSON/JS/Python rules as text, never execute them.
+        for match in re.finditer(r"https?://[^\s\"'<>]+", value):
+            url = match.group(0)
+            if re.search(r"\.(?:json|js|py|txt)(?:[?#;]|$)", url, re.IGNORECASE):
+                yield url.split(";md5;", 1)[0]
+
+
+def inspect_site_rules(site, timeout=8):
+    if classify(site) == "adult":
+        return
+    urls = list(ext_rule_urls(site.get("ext")))
+    api = str(site.get("api") or "")
+    if str(site.get("type")) == "3" and api.startswith(("http://", "https://")):
+        urls.append(api)
+    if any(rule_is_adult(url, timeout) for url in dict.fromkeys(urls)):
+        site["__content_adult"] = True
 
 
 def is_cloud_text(value):
@@ -471,10 +589,6 @@ def is_cloud_text(value):
 
 def is_adult_site(site):
     return classify(site) == "adult"
-
-
-def is_yellow_site(site):
-    return classify(site) == "yellow"
 
 
 def is_adult_live(live):
@@ -525,7 +639,7 @@ def is_cloud_live(live):
 
 
 def category_rank(category):
-    return {"video": 0, "live": 1, "audio": 2, "yellow": 3, "adult": 4}.get(category, -1)
+    return {"video": 0, "live": 1, "audio": 2, "adult": 3}.get(category, -1)
 
 
 def site_identity(api, site):
@@ -536,7 +650,7 @@ def site_identity(api, site):
     is_http = api.startswith(("http://", "https://"))
     if is_http and site_type != 3:
         return api
-    payload = json.dumps([site.get("type"), site.get("ext"), site.get("__jar") or site.get("jar")],
+    payload = json.dumps([site_type, site.get("ext"), site.get("__jar") or site.get("jar")],
                          ensure_ascii=False, sort_keys=True, default=str)
     return f"{api}@@{hashlib.sha256(payload.encode('utf-8')).hexdigest()[:16]}"
 
@@ -601,12 +715,14 @@ def add_live_record(lives, blocked_urls, live, source_context="", source_url="")
 
 def classify(site, live=False):
     local_fields = ("name", "url", "epg", "logo") if live else ("key", "name", "title", "api")
-    category_fields = local_fields + ("__source", "__raw_name")
+    category_fields = local_fields + ("ext", "jar", "__jar", "playUrl", "playerUrl", "pic",
+                                      "categories", "__source", "__raw_name")
     local_blob = text_blob(site, local_fields)
-    if any(is_adult_text(site.get(k)) for k in category_fields):
+    # Display-name cleanup must not reveal a marker only after bucketing.
+    label_adult = any(is_adult_text(clean_name(str(site.get(k) or ""))) for k in ("name", "__raw_name"))
+    if (site.get("__content_adult") or label_adult or is_adult_category(site.get("categories")) or
+            has_adult_categories(site.get("ext")) or any(is_adult_text(site.get(k)) for k in category_fields)):
         return "adult"
-    if any(is_yellow_text(site.get(k)) for k in category_fields):
-        return "yellow"
     # Parent repository labels carry sensitive categories, while live/audio
     # types come from each child site's own metadata.
     if live or any(x.casefold() in local_blob for x in LIVE_TOKENS):
@@ -621,8 +737,6 @@ def classify_live_channels(live, channel_names):
     source_category = classify(live, live=True)
     if source_category == "adult" or is_adult_text(channel_text):
         return "adult"
-    if source_category == "yellow" or is_yellow_text(channel_text):
-        return "yellow"
     return source_category
 
 
@@ -729,6 +843,19 @@ def tvbox_flag(value, default=1):
     return default
 
 
+def validate_adult_isolation(bucket, sites, lives, data):
+    if bucket == "adult":
+        return
+    # Check original evidence before private metadata is stripped, then check
+    # what the application will read after names and keys have been rewritten.
+    if (any(s.get("__content_adult") or is_adult_site(s) for s in sites) or
+            any(l.get("__category") == "adult" or is_adult_live(l) for l in lives) or
+            any(is_adult_site(s) for s in data.get("sites", [])) or
+            any(is_adult_live(l) for l in data.get("lives", [])) or
+            is_adult_text(data.get("spider"))):
+        raise SystemExit(f"Refusing to write adult entries to tvbox-{bucket}.json")
+
+
 def write_json_atomic(path, data):
     temp_path = path + ".tmp"
     with open(temp_path, "w", encoding="utf-8") as f:
@@ -751,6 +878,9 @@ def main():
     ap.add_argument("--entries-limit", type=int, default=0, help="只处理前 N 个入口")
     ap.add_argument("--min-sites", type=int, default=10, help="防止异常抓取覆盖现有产物")
     args = ap.parse_args()
+    SITE_INFO.clear()
+    SITE_ADULT.clear()
+    RULE_ADULT.clear()
 
     with open(args.config, encoding="utf-8") as f:
         cfg_all = json.load(f)
@@ -780,11 +910,7 @@ def main():
             return None
 
     def context_class(context):
-        if is_adult_text(context):
-            return "adult"
-        if is_yellow_text(context):
-            return "yellow"
-        return "neutral"
+        return "adult" if is_adult_text(context) else "neutral"
 
     def fetch_many(urls):
         urls = list(dict.fromkeys(urls))
@@ -812,14 +938,14 @@ def main():
 
             def category_priority(url):
                 classes = {context_class(context) for context in current[url]}
-                return 0 if classes & {"adult", "yellow"} else 1
+                return 0 if "adult" in classes else 1
 
             selected_urls = set(sorted(new_urls, key=category_priority)[:remaining])
             truncated_configs += len(new_urls) - len(selected_urls)
             current = {url: contexts for url, contexts in current.items()
                        if url in root_raws or url in selected_urls}
             new_urls = [url for url in new_urls if url in selected_urls]
-            print(f"[collect] config cap={args.max_configs}: prioritized adult/yellow; "
+            print(f"[collect] config cap={args.max_configs}: prioritized adult/yellow markers; "
                   f"kept={len(new_urls)} skipped={truncated_configs}", flush=True)
         print(f"[collect] expansion round {expansion_round}: configs={len(current)} fetch={len(new_urls)}", flush=True)
         raw_by_url = fetch_many(new_urls)
@@ -889,15 +1015,20 @@ def main():
         st = sites[a]
         api = str(st.get("api") or a)
         if api.startswith(("http://", "https://")):
-            return probe_http_site(st, args.timeout)
-        jar = str(st.get("__jar") or st.get("jar") or "")
-        if jar.startswith(("http://", "https://")):
-            if jar not in jar_cache:
-                jar_cache[jar] = check_jar(jar, max(10, args.timeout))
-            return (True, "ok-jar") if jar_cache[jar] else (False, "jar-dead")
-        if jar:
-            return False, "jar-local"     # 相对路径 jar，无法独立验证
-        return False, "not-http"
+            result = probe_http_site(st, args.timeout)
+        else:
+            jar = str(st.get("__jar") or st.get("jar") or "")
+            if jar.startswith(("http://", "https://")):
+                if jar not in jar_cache:
+                    jar_cache[jar] = check_jar(jar, max(10, args.timeout))
+                result = (True, "ok-jar") if jar_cache[jar] else (False, "jar-dead")
+            elif jar:
+                result = False, "jar-local"     # 相对路径 jar，无法独立验证
+            else:
+                result = False, "not-http"
+        if result[0]:
+            inspect_site_rules(st, args.timeout)
+        return result
 
     done = 0
     BATCH = 300
@@ -950,8 +1081,8 @@ def main():
         grouped_cands.setdefault(ent.get("__category") or "live", []).append(ent)
     cands = []
     # Keep up to 15 playlists per category so ordinary TV sources do not
-    # crowd out yellow/adult sources from the dedicated catalogs.
-    for category in ("live", "yellow", "adult", "audio", "video"):
+    # crowd out adult sources from the dedicated catalog.
+    for category in ("live", "adult", "audio", "video"):
         candidates = grouped_cands.get(category, [])
         candidates.sort(key=lambda x: -x.get("_tv", 0))
         cands.extend(candidates[:15])
@@ -965,7 +1096,7 @@ def main():
     # ---- 4) Emit category warehouses, a multi-repo entry, and a single-file fallback ----
     category_names = {
         "video": "影视仓", "live": "直播仓", "audio": "听书音频仓",
-        "yellow": "黄色资源仓", "adult": "成人资源仓",
+        "adult": "成人资源仓",
     }
     buckets = {name: [] for name in category_names}
     for identity, source_site in alive.items():
@@ -977,9 +1108,7 @@ def main():
             nm = "站点" + hashlib.md5(identity.encode()).hexdigest()[:4]
         category = classify(st)
         if category in buckets:
-            if category == "yellow" and not is_yellow_text(nm):
-                nm = "黄色·" + nm
-            elif category == "adult" and not is_adult_text(nm):
+            if category == "adult" and not is_adult_text(nm):
                 nm = "成人·" + nm
             st["name"] = nm
             buckets[category].append(st)
@@ -1038,6 +1167,9 @@ def main():
                 any(is_cloud_live(item) for item in live_buckets[bucket]) or
                 contains_cloud_url(data.get("spider", "")) or is_cloud_text(data.get("spider", ""))):
             raise SystemExit(f"Refusing to write cloud-drive entries to tvbox-{bucket}.json")
+        source_lives = [live for live in live_alive
+                        if (live.get("__category") or classify(live, live=True)) == bucket]
+        validate_adult_isolation(bucket, bucket_list, source_lives, data)
         counts[bucket] = (len(site_out), len(live_buckets[bucket]))
         bucket_data[bucket] = data
         pending_outputs[f"tvbox-{bucket}.json"] = data
@@ -1070,6 +1202,9 @@ def main():
     pending_outputs["tvbox-multi-repo.json"] = repo
     for filename, data in pending_outputs.items():
         write_json_atomic(os.path.join(outdir, filename), data)
+    obsolete_yellow_catalog = os.path.join(outdir, "tvbox-yellow.json")
+    if os.path.isfile(obsolete_yellow_catalog):
+        os.remove(obsolete_yellow_catalog)
     print("[collect] wrote categories=" + ", ".join(f"{k}:{v[0]}" for k, v in counts.items()), flush=True)
 
     # ---- 5) Report and state snapshot ----
@@ -1086,7 +1221,9 @@ def main():
         f.write(f"- 直播列表：{sum(v[1] for v in counts.values())} 条；分类仓入口与全量备选仓已生成\n")
         f.write(f"- 站点去重：名称重复 {dup_name} / 内容重复 {dup_content}；直播源频道集合重复 {live_dup}\n")
         f.write(f"- 失效原因分布：{dict(dead_reason)}\n")
-        f.write("- 说明：视频、直播、音频、黄色资源、成人资源分别输出；所有网盘候选在写入前再次检查。"
+        f.write("- 说明：影视、直播、音频、成人资源分别输出；黄色/福利/情色与成人资源合并，混合成人分类的接口整体移入成人仓。"
+                "检测覆盖 key、name、title、api、ext、jar、categories、上游上下文、接口返回分类和样本、远程规则文本及直播频道名。"
+                "普通分类仓写入前再次检查成人证据；所有输出再次检查网盘候选。检测范围限于可读取的文本与接口响应，上游内容可能变化。"
                 "jar-local = csp 站点使用相对路径本地 jar，无法独立验证；jar-dead = jar 引擎地址不可达。\n\n")
         for index, (bucket, title) in enumerate(category_names.items()):
             f.write(f"## {title}收录站点（{len(buckets[bucket])}）\n\n")

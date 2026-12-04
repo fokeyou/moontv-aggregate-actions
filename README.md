@@ -29,10 +29,9 @@ https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-al
 | 影视 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-video.json` |
 | 直播 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-live.json` |
 | 听书 / 音频 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-audio.json` |
-| 黄色资源 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-yellow.json` |
-| 成人资源 | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-adult.json` |
+| 成人资源（含黄色/福利/情色） | `https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-adult.json` |
 
-直播仓包含通过检测的 `lives` 列表。黄色资源与成人资源分别归类；全量备选仓会保留这两个分类中的资源，并给未带分类字样的站点名称加上类别前缀。网盘搜索、网盘播放和云盘分享类条目会在递归收集和发布前检查中排除。
+直播仓包含通过检测的 `lives` 列表。黄色、福利、情色及成人资源统一收录到成人仓；检测覆盖配置元数据、接口分类和样本、远程规则文本及直播频道名。包含成人栏目的混合接口整体移入成人仓，影视、直播和音频仓在发布前再次检查成人隔离。全量备选仓包含成人仓资源，并给未带分类字样的站点名称加上“成人·”前缀。网盘搜索、网盘播放和云盘分享类条目会在递归收集和发布前检查中排除。
 
 订阅状态及本轮统计：
 
