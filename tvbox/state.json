@@ -1,22 +1,22 @@
 {
- "time": "2026-12-04T22:01:47",
+ "time": "2026-12-04T15:07:37",
  "entries": 131,
- "adult_sources_excluded": 2605,
+ "adult_sources_excluded": 2687,
  "adult_configs_blocked": 585,
- "adult_sites_blocked": 1167,
- "adult_lives_blocked": 69,
+ "adult_sites_blocked": 918,
+ "adult_lives_blocked": 25,
  "adult_fingerprints": {
-  "sites": 1060,
-  "lives": 69,
+  "sites": 1064,
+  "lives": 70,
   "configs": 815
  },
  "cloud_sources_excluded": 309,
- "cloud_sites_blocked": 285,
+ "cloud_sites_blocked": 325,
  "cloud_lives_blocked": 0,
- "sites": 3297,
+ "sites": 3394,
  "categories": {
-  "video": 2955,
-  "live": 142,
+  "video": 3049,
+  "live": 145,
   "audio": 200
  },
  "live_sources": 8,

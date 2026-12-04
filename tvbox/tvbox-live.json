@@ -1,5 +1,5 @@
 {
- "name": "直播仓·142站",
+ "name": "直播仓·145站",
  "sites": [
   {
    "key": "哔哩合集xxxxxxxxxxx",
@@ -109,7 +109,7 @@
    "quickSearch": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxx",
    "name": "QQ频道：肥猫宝贝",
    "type": 3,
    "api": "csp_Push",
@@ -120,7 +120,7 @@
    "filterable": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "QQ频道：肥猫宝贝97ee",
    "type": 3,
    "api": "csp_Push",
@@ -146,6 +146,27 @@
     "danmu": true
    },
    "jar": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9",
+   "timeout": 120,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "TGYunPanLocalxx",
+   "name": "TG频道搜索1f6e",
+   "type": 3,
+   "api": "csp_TGYunPanLocal",
+   "ext": {
+    "token": "https://www.252035.xyz/p/lib/tokenm.json",
+    "json": "https://www.252035.xyz/p/lib/tgsearch.json",
+    "keywords": "名称,片名,推荐",
+    "tgsearch_url": "https://127.0.0.1:10199",
+    "tgsearch_media_url": "https://127.0.0.1:10199",
+    "channellist": "tgsearchers3,leoziyuan,peccxinpd,yydf_hzl,vip115hot,clouddriveresources,q66share,yggpan,xiangxiunbb,oscardianying,dianying4k,wfysfx02,quarkfree,ucwpzy,ucquark,mcph860,mcph608,xunleibl,taoxgzy,yunpanx,kkxlzy,mcph086,dianyingshare,quark_movies,zyfx2022,alyp_1,quanziyuanshe,hdhhd21,guoman4k,duan_ju,q_dianying,q_dianshiju,sharepanfilms,mcph01,jdjdn1111,panjclub,baicaozy,yunpan189,tianyirigeng,cloudtianyi,tyysypzypd,txtyzy,kuakeclound,tyypzhpd,zyfb123,xx123pan,zyzhpd123,yingshifenxiang123,yp123pan,wp123zy115:oneonefivewpfx,lsp115,qukanmovie,channel_shares_115,share4115,ysxb48,aliyun:zaihuayun,sharealiyun,aliyun_4k_movies,aliyunys,qixingzhenren,yunpanuc,ucshare,ucwangpan",
+    "proxy": "proxy",
+    "danmu": true
+   },
+   "jar": "https://www.252035.xyz/p/pg.jar",
    "timeout": 120,
    "searchable": 1,
    "quickSearch": 1,
@@ -340,6 +361,16 @@
    "filterable": 1
   },
   {
+   "key": "直播转点播",
+   "name": "┃电视┃直播",
+   "type": 3,
+   "api": "https://www.252035.xyz/p/lib/live2vod.js",
+   "searchable": 0,
+   "ext": "https://www.252035.xyz/p/lib/feimaolive.json",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "csp_310直播",
    "name": "┃看球48ed",
    "type": 3,
@@ -476,7 +507,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_XPath_企鹅体育xxx",
+   "key": "csp_XPath_企鹅体育xxxx",
    "name": "企鹅┃直播",
    "type": 3,
    "api": "csp_XPath",
@@ -487,7 +518,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_XPath_企鹅体育xxxx",
+   "key": "csp_XPath_企鹅体育xxxxx",
    "name": "企鹅┃直播8aed",
    "type": 3,
    "api": "csp_XPath",
@@ -498,7 +529,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_XPath_企鹅体育xxxxx",
+   "key": "csp_XPath_企鹅体育xxxxxx",
    "name": "企鹅┃直播eb68",
    "type": 3,
    "api": "csp_XPath",
@@ -921,7 +952,7 @@
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/lf_live.txt"
   },
   {
-   "key": "直播转点播",
+   "key": "直播转点播x",
    "name": "电视┃直播",
    "type": 3,
    "api": "https://clun.top/lib/live2vod.js",
@@ -1190,7 +1221,7 @@
    "filterable": 1
   },
   {
-   "key": "直播转点播x",
+   "key": "直播转点播xx",
    "name": "网络电视",
    "type": 3,
    "api": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/lib/%E7%9B%B4%E6%92%AD%E8%BD%AC%E7%82%B9%E6%92%AD.js",
@@ -1209,24 +1240,24 @@
    "filterable": 1
   },
   {
-   "key": "d2_虎牙js",
-   "name": "虎牙┃直播",
-   "type": 3,
-   "api": "https://qist.wyfc.qzz.io/FTY/drpy2.min.js",
-   "searchable": 1,
-   "quickSearch": 0,
-   "ext": "https://qist.wyfc.qzz.io/FTY/%E8%99%8E%E7%89%99.js",
-   "timeout": 10,
-   "filterable": 1
-  },
-  {
    "key": "d1_虎牙js",
-   "name": "虎牙┃直播2b12",
+   "name": "虎牙┃直播",
    "type": 3,
    "api": "https://gcore.jsdelivr.net/gh/jinenge/tvbox@main/lib/drpy2.min.js",
    "searchable": 1,
    "quickSearch": 0,
    "ext": "https://gcore.jsdelivr.net/gh/jinenge/tvbox@main/lib/%E8%99%8E%E7%89%99.js",
+   "timeout": 10,
+   "filterable": 1
+  },
+  {
+   "key": "d2_虎牙js",
+   "name": "虎牙┃直播5377",
+   "type": 3,
+   "api": "https://qist.wyfc.qzz.io/FTY/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 0,
+   "ext": "https://qist.wyfc.qzz.io/FTY/%E8%99%8E%E7%89%99.js",
    "timeout": 10,
    "filterable": 1
   },
@@ -1399,7 +1430,16 @@
    "filterable": 1
   },
   {
-   "key": "直播转点播xx",
+   "key": "裤佬央视PY",
+   "name": "裤佬丨央视丨PY",
+   "type": 3,
+   "api": "https://mpimg.cn/down.php/2dfd46b7b542f1f4ac34e0af4ec5549b.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "直播转点播xxx",
    "name": "︎┃电视┃点播",
    "type": 3,
    "api": "https://raw.githubusercontent.com/liu673cn/box/main/libs/tv/zb.min.js",
@@ -1409,7 +1449,7 @@
    "ext": "https://raw.githubusercontent.com/liu673cn/box/main/libs/tv/zb.json"
   },
   {
-   "key": "直播转点播xxx",
+   "key": "直播转点播xxxx",
    "name": "︎┃电视┃点播02f2",
    "type": 3,
    "api": "https://raw.liucn.cc/box/libs/tv/zb.min.js",
@@ -1419,7 +1459,7 @@
    "ext": "https://raw.liucn.cc/box/libs/tv/zb.json"
   },
   {
-   "key": "直播转点播xxxx",
+   "key": "直播转点播xxxxx",
    "name": "︎┃电视┃点播3cb9",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/libs/tv/zb.min.js",
@@ -1554,8 +1594,8 @@
    "logo": "https://epg.112114.xyz/logo/%7Bname%7D.png"
   },
   {
-   "name": "②备用·国内加速镜像",
-   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+   "name": "①家里电视·移动内网极速",
+   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
    "type": 0,
    "playerType": 1
   },
