@@ -634,7 +634,7 @@
    "filterable": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·┃手机┃推送",
    "type": 3,
    "api": "csp_Push",
@@ -1114,7 +1114,7 @@
    "quickSearch": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·站点6384",
    "type": 3,
    "api": "csp_Push",
@@ -1477,7 +1477,7 @@
    "quickSearch": 1
   },
   {
-   "key": "量子资源x",
+   "key": "量子资源xx",
    "name": "成人·量子资源",
    "type": 1,
    "api": "https://cj.lziapi.com/api.php/provide/vod",
@@ -1515,7 +1515,7 @@
    "quickSearch": 1
   },
   {
-   "key": "配置中心xxxxxxxxxxxx",
+   "key": "配置中心xxxxxxxxxxx",
    "name": "成人·阿里｜配置中心",
    "type": 3,
    "api": "csp_Config",

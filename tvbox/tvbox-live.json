@@ -109,7 +109,7 @@
    "quickSearch": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "QQ频道：肥猫宝贝",
    "type": 3,
    "api": "csp_Push",
@@ -120,7 +120,7 @@
    "filterable": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "QQ频道：肥猫宝贝fe61",
    "type": 3,
    "api": "csp_Push",
@@ -195,7 +195,7 @@
    "filterable": 1
   },
   {
-   "key": "豆瓣xxxxxxxxxxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxxxxxxxx",
    "name": "┃QQ频道：肥猫宝贝┃",
    "type": 3,
    "api": "csp_Douban",
@@ -1837,8 +1837,8 @@
    "logo": "https://epg.112114.xyz/logo/%7Bname%7D.png"
   },
   {
-   "name": "①家里电视·移动内网极速",
-   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
+   "name": "②备用·国内加速镜像",
+   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
    "type": 0,
    "playerType": 1
   },

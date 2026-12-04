@@ -1,12 +1,12 @@
 {
- "time": "2026-12-04T14:06:37",
+ "time": "2026-12-04T06:16:28",
  "entries": 131,
  "cloud_sources_excluded": 0,
  "cloud_sites_blocked": 342,
  "cloud_lives_blocked": 0,
- "sites": 4387,
+ "sites": 4361,
  "categories": {
-  "video": 3869,
+  "video": 3843,
   "live": 167,
   "audio": 229,
   "yellow": 3,
