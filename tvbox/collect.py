@@ -1,8 +1,8 @@
 """
 Standalone TVBox collector for this repository.
-Expands configured public sources, verifies video sites and live playlists,
-and emits separate video and live configurations only. Adult-tagged entries
-are excluded from discovered sources and the published configurations.
+Expands public multi-repository sources, verifies video sites and live
+playlists, and emits category catalogs plus a combined fallback configuration.
+Cloud-drive resources are filtered before publication.
 """
 import argparse
 import concurrent.futures as cf
@@ -25,12 +25,31 @@ UA = ("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) "
 SSL_CTX = ssl.create_default_context()
 
 ADULT_TOKENS = [
-    "🔞", "成人", "色情", "情色", "黄色", "黃色", "黄网", "黃網", "黄仓", "黃倉", "黄播", "18禁", "十八禁", "十八岁", "十八歲",
-    "AV女优", "AV女優", "AV资源", "AV資源", "福利视频", "福利姬", "午夜福利", "伦理片", "倫理片",
-    "糖心", "麻豆", "番号", "番號", "里番", "三级", "三級", "操逼", "黄片", "黄片",
+    "🔞", "成人", "色情", "黄网", "黃網", "黄仓", "黃倉", "18禁", "十八禁", "十八岁", "十八歲",
+    "AV女优", "AV女優", "AV资源", "AV資源",
+    "番号", "番號", "里番", "三级", "三級", "操逼", "黄片",
     "无码", "無碼", "裸聊", "萝莉", "蘿莉", "MissAV", "成人影视", "成人影視",
+    "Pornhub", "Xvideos", "XNXX", "JavBus", "JAVLibrary", "ThisAV",
 ]
 ADULT_WORD_RE = re.compile(r"\b(?:adult|porn|porno|sex|xxx|hentai|jav)\b", re.IGNORECASE)
+YELLOW_TOKENS = ["黄色", "黃色", "黄播", "黃播", "情色", "福利视频", "福利姬", "福利", "午夜福利", "伦理片", "倫理片", "糖心", "麻豆"]
+CLOUD_TOKENS = ["网盘", "云盘", "盘搜", "盘搜索", "盤搜", "盤搜索", "百度盘", "百度网盘", "阿里云盘", "夸克网盘",
+                "天翼云盘", "115网盘", "迅雷云盘", "123云盘", "蓝奏云", "pikpak", "网盘搜索", "云盘搜索",
+                "云搜", "雲搜", "网盘链接", "云盘链接", "提取码", "转存", "Google Drive", "OneDrive",
+                "Dropbox", "MediaFire", "Mega.nz", "AList", "WebDAV"]
+CLOUD_HOSTS = ("pan.baidu.com", "yun.baidu.com", "pan.quark.cn", "drive.uc.cn",
+               "cloud.189.cn", "alipan.com", "aliyundrive.com", "123pan.com",
+               "115.com", "lanzou.com", "lanzoui.com", "pikpak.com",
+               "pan.xunlei.com", "cloud.xunlei.com", "drive.google.com", "onedrive.live.com",
+               "1drv.ms", "dropbox.com", "mega.nz", "mediafire.com")
+CLOUD_WORD_RE = re.compile(
+    r"\b(?:baidu\s?pan|aliyun\s?drive|quark\s?drive|pansearch|panshare|panwebshare|"
+    r"xunlei\s?drive|pikpak|google\s?drive|one\s?drive|dropbox|mediafire|mega\.nz|"
+    r"cloud\s?drive|cloudpan)\b|"
+    r"\bcsp_(?:UuSs|XiongdiPan|MiSou|GuiGui|JuheSo|TianYiSo|PanShare|PanWebSharePT|PanSou|PanSearch|"
+    r"Panta91|BixBiy|Wofox|Xxzn|Quark|Ali|UpYun|AList|WebDav)\b",
+    re.IGNORECASE,
+)
 LIVE_TOKENS = ["直播", "频道", "电视台", "电视", "iptv", "IPTV", "Live台", "直播源", "电台",
                "卫星", "海外电视", "央卫", "卫视", "凤凰", "央视", "地方台"]
 AUDIO_TOKENS = ["听书", "听小说", "小说", "音频", "音乐", "radio", "Radio", "播客",
@@ -44,7 +63,6 @@ def normalize_url(u):
     u = (u or "").strip()
     if not u:
         return ""
-    u = urllib.parse.unquote(u)
     u = re.sub(r"^https?://(?:ghfast\.top|gh-proxy\.com|ghproxy\.net|ghproxy\.homeboyxu\.com"
                r"|gh\.api\.99988866\.xyz|hub\.gitmirror\.com)/", "", u)
     u = re.sub(r"^https://raw\.gitmirror\.com/", "https://raw.githubusercontent.com/", u)
@@ -53,7 +71,63 @@ def normalize_url(u):
     m = re.match(r"^https://([^/]+)/([^/]+)/([^/]+)/([^/]+)$", u)
     if m and m.group(3) in ("master", "gh-pages"):
         u = f"https://{m.group(1)}/{m.group(3)}/main/{m.group(4)}"
-    return u.rstrip("/")
+    return enc_url(u).rstrip("/")
+
+
+def resolve_url_reference(value, base_url):
+    """Resolve an HTTP URL reference against the URL that provided its config."""
+    if not isinstance(value, str):
+        return value
+    raw = value.strip()
+    if not raw:
+        return raw
+    parsed = urllib.parse.urlsplit(raw)
+    if parsed.scheme:
+        return normalize_url(raw) if parsed.scheme in ("http", "https") else raw
+    if base_url.startswith(("http://", "https://")):
+        return normalize_url(urllib.parse.urljoin(base_url, raw))
+    return normalize_url(raw)
+
+
+def resolve_source_reference(value, base_url):
+    """Resolve relative jar/ext asset paths against the source config URL."""
+    if not isinstance(value, str):
+        return value
+    raw = value.strip()
+    if not raw:
+        return raw
+    parsed = urllib.parse.urlsplit(raw)
+    if parsed.scheme:
+        return normalize_url(raw) if parsed.scheme in ("http", "https") else raw
+    is_path = (raw.startswith(("/", "./", "../", "//")) or
+               bool(re.search(r"\.(?:jar|zip|json|js|txt|m3u8)(?:[?#;]|$)", raw, re.IGNORECASE)))
+    if not is_path:
+        return raw
+    return resolve_url_reference(raw, base_url)
+
+
+def resolve_source_references(value, base_url):
+    if isinstance(value, dict):
+        return {key: resolve_source_references(item, base_url) for key, item in value.items()}
+    if isinstance(value, list):
+        return [resolve_source_references(item, base_url) for item in value]
+    return resolve_source_reference(value, base_url)
+
+
+def resolve_api_reference(value, base_url):
+    if not isinstance(value, str):
+        return value
+    raw = value.strip()
+    if not raw:
+        return raw
+    parsed = urllib.parse.urlsplit(raw)
+    if parsed.scheme:
+        return normalize_url(raw) if parsed.scheme in ("http", "https") else raw
+    if raw.casefold().startswith("csp_"):
+        return raw
+    is_path = (raw.startswith(("/", "./", "../", "//")) or "/" in raw or
+               bool(re.search(r"\.(?:php|json|js|xml|txt)(?:[?#]|$)", raw, re.IGNORECASE)))
+    return resolve_url_reference(raw, base_url) if is_path else raw
 
 
 def fetch_with_mirrors(url, timeout=15, retries=1):
@@ -61,9 +135,10 @@ def fetch_with_mirrors(url, timeout=15, retries=1):
     last = None
     for _ in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            req = urllib.request.Request(enc_url(url), headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-                return r.read(), url
+                final_url = r.geturl() if hasattr(r, "geturl") else url
+                return r.read(), final_url
         except Exception as e:
             last = e
             if isinstance(e, (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError)):
@@ -117,11 +192,20 @@ def enc_url(url):
     try:
         sp = urllib.parse.urlsplit(url)
         host = sp.hostname or ""
-        try:
-            host = host.encode("idna").decode()
-        except Exception:
-            pass
-        netloc = host + (":" + str(sp.port) if sp.port else "")
+        if ":" in host:
+            host = "[" + host.strip("[]") + "]"
+        else:
+            try:
+                host = host.encode("idna").decode()
+            except Exception:
+                pass
+        userinfo = ""
+        if sp.username is not None:
+            userinfo = urllib.parse.quote(sp.username, safe="%:!$&'()*+,;=-._~")
+            if sp.password is not None:
+                userinfo += ":" + urllib.parse.quote(sp.password, safe="%:!$&'()*+,;=-._~")
+            userinfo += "@"
+        netloc = userinfo + host + (":" + str(sp.port) if sp.port else "")
         path = urllib.parse.quote(sp.path, safe="/%:@!$&'()*+,;=~-._")
         query = urllib.parse.quote(sp.query, safe="/%:@!$&'()*+,;=~-._?")
         return urllib.parse.urlunsplit((sp.scheme, netloc, path, query, sp.fragment))
@@ -143,8 +227,10 @@ def check_jar(jar, timeout=10):
     """jar 引擎可达性（csp_ 站点靠它解析）"""
     if not jar or not jar.startswith(("http://", "https://")):
         return False
+    # TVBox accepts an optional integrity annotation after the jar URL.
+    jar_url = jar.split(";md5;", 1)[0]
     try:
-        req = urllib.request.Request(enc_url(jar), headers={"User-Agent": UA})
+        req = urllib.request.Request(enc_url(jar_url), headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
             if r.status != 200:
                 return False
@@ -152,6 +238,39 @@ def check_jar(jar, timeout=10):
             return b"PK" in head[:4] or len(head) > 100
     except Exception:
         return False
+
+
+def check_resource(url, timeout=8):
+    """Check a script or other type-3 resource without parsing it as video JSON."""
+    if not url or not url.startswith(("http://", "https://")):
+        return False, "not-http"
+    try:
+        req = urllib.request.Request(enc_url(url), headers={"User-Agent": UA, "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as response:
+            if response.status != 200:
+                return False, "http%d" % response.status
+            head = response.read(8192).lstrip().lower()
+            if not head:
+                return False, "empty-resource"
+            if head.startswith((b"<!doctype html", b"<html")):
+                return False, "html-resource"
+            return True, "ok-resource"
+    except urllib.error.HTTPError as error:
+        return False, "http%d" % error.code
+    except Exception as error:
+        return False, type(error).__name__
+
+
+def probe_http_site(site, timeout=8):
+    api = str(site.get("api") or "")
+    try:
+        site_type = int(site.get("type") or 0)
+    except (TypeError, ValueError):
+        site_type = 0
+    if site_type == 3:
+        return check_resource(api, timeout)
+    ok, reason, _titles = check_site(api, timeout)
+    return ok, reason
 
 
 def check_site(api, timeout=8):
@@ -327,63 +446,230 @@ def jaccard(a, b):
         return 0.0
     return len(sa & sb) / float(len(sa | sb))
 
+def normalize_text(value):
+    return unicodedata.normalize("NFKC", urllib.parse.unquote(str(value or ""))).casefold()
+
+
+def text_blob(item, fields):
+    return " ".join(normalize_text(item.get(k)) for k in fields if item.get(k) is not None)
+
+
 def is_adult_text(value):
-    text = unicodedata.normalize("NFKC", urllib.parse.unquote(str(value or ""))).casefold()
-    return any(token.casefold() in text for token in ADULT_TOKENS) or bool(ADULT_WORD_RE.search(text))
+    text = normalize_text(value)
+    return any(normalize_text(token) in text for token in ADULT_TOKENS) or bool(ADULT_WORD_RE.search(text))
+
+
+def is_yellow_text(value):
+    text = normalize_text(value)
+    return any(normalize_text(token) in text for token in YELLOW_TOKENS)
+
+
+def is_cloud_text(value):
+    text = normalize_text(value)
+    return any(normalize_text(token) in text for token in CLOUD_TOKENS) or bool(CLOUD_WORD_RE.search(text))
 
 
 def is_adult_site(site):
-    return any(is_adult_text(site.get(k)) for k in ("key", "name", "title", "api"))
+    return classify(site) == "adult"
+
+
+def is_yellow_site(site):
+    return classify(site) == "yellow"
 
 
 def is_adult_live(live):
-    return any(is_adult_text(live.get(k)) for k in ("name", "url", "epg", "logo"))
+    return classify(live, live=True) == "adult"
 
 
-def add_site_record(sites, blocked_apis, site, jar=""):
-    api = normalize_url(str(site.get("api") or ""))
+def is_cloud_url(value):
+    try:
+        host = (urllib.parse.urlsplit(normalize_url(str(value or ""))).hostname or "").casefold().rstrip(".")
+    except ValueError:
+        return False
+    return any(host == domain or host.endswith("." + domain) for domain in CLOUD_HOSTS)
+
+
+def contains_cloud_url(value):
+    if isinstance(value, dict):
+        return any(contains_cloud_url(item) for item in value.values())
+    if isinstance(value, (list, tuple, set)):
+        return any(contains_cloud_url(item) for item in value)
+    text = str(value or "")
+    decoded = text
+    for _ in range(5):
+        next_decoded = urllib.parse.unquote(decoded)
+        if next_decoded == decoded:
+            break
+        decoded = next_decoded
+    if is_cloud_url(text) or is_cloud_url(decoded):
+        return True
+    for source_text in (text, decoded):
+        starts = [match.start() for match in re.finditer(r"https?://", source_text, flags=re.IGNORECASE)]
+        starts.extend(match.start() for match in re.finditer(r"(?<!:)//", source_text))
+        for start in starts:
+            candidate = re.split(r"[\s\"'<>]", source_text[start:], maxsplit=1)[0]
+            if is_cloud_url(candidate.rstrip(".,;:)]}")):
+                return True
+    return False
+
+
+def is_cloud_site(site):
+    fields = ("key", "name", "title", "api", "ext", "jar", "playUrl", "playerUrl",
+              "header", "headers", "__source", "__raw_name")
+    return is_cloud_text(text_blob(site, fields)) or contains_cloud_url(site)
+
+
+def is_cloud_live(live):
+    fields = ("name", "url", "epg", "logo", "pic", "__source")
+    return is_cloud_text(text_blob(live, fields)) or contains_cloud_url(live)
+
+
+def category_rank(category):
+    return {"video": 0, "live": 1, "audio": 2, "yellow": 3, "adult": 4}.get(category, -1)
+
+
+def site_identity(api, site):
+    try:
+        site_type = int(site.get("type") or 0)
+    except (TypeError, ValueError):
+        site_type = 0
+    is_http = api.startswith(("http://", "https://"))
+    if is_http and site_type != 3:
+        return api
+    payload = json.dumps([site.get("type"), site.get("ext"), site.get("__jar") or site.get("jar")],
+                         ensure_ascii=False, sort_keys=True, default=str)
+    return f"{api}@@{hashlib.sha256(payload.encode('utf-8')).hexdigest()[:16]}"
+
+
+def add_site_record(sites, blocked_apis, site, jar="", source_context="", source_url=""):
+    api = resolve_api_reference(str(site.get("api") or ""), source_url)
     if not api:
-        return
-    if is_adult_site(site):
-        blocked_apis.add(api)
-        sites.pop(api, None)
-        return
-    if api in blocked_apis:
         return
     item = dict(site)
     item["api"] = api
+    item["__raw_name"] = str(site.get("name") or "")
+    item["__source"] = source_context
+    if isinstance(item.get("ext"), (str, dict, list)):
+        item["ext"] = resolve_source_references(item["ext"], source_url)
+    explicit_jar = bool(item.get("jar"))
+    effective_jar = resolve_source_reference(str(item.get("jar") or jar or ""), source_url)
+    try:
+        site_type = int(item.get("type") or 0)
+    except (TypeError, ValueError):
+        site_type = 0
+    is_http = api.startswith(("http://", "https://"))
+    if effective_jar and (explicit_jar or not is_http):
+        item["jar"] = effective_jar
+    if effective_jar and (explicit_jar or not is_http or site_type == 3):
+        item["__jar"] = effective_jar
+    identity = site_identity(api, item)
+    if is_cloud_site(item):
+        blocked_apis.add(identity)
+        sites.pop(identity, None)
+        return
+    if identity in blocked_apis:
+        return
     if not item.get("key"):
-        item["key"] = hashlib.md5(api.encode()).hexdigest()[:8]
-    if not api.startswith(("http://", "https://")) and jar:
-        item["__jar"] = jar
-    sites.setdefault(api, item)
+        item["key"] = hashlib.md5(identity.encode()).hexdigest()[:8]
+    old = sites.get(identity)
+    if old is None or category_rank(classify(item)) > category_rank(classify(old)):
+        sites[identity] = item
 
 
-def add_live_record(lives, blocked_urls, live):
+def add_live_record(lives, blocked_urls, live, source_context="", source_url=""):
     if not isinstance(live, dict) or not live.get("url"):
         return
-    url = normalize_url(str(live["url"]))
+    url = resolve_url_reference(str(live["url"]), source_url)
     if not url:
         return
-    if is_adult_live(live):
+    item = dict(live)
+    item["url"] = url
+    for field in ("epg", "logo", "pic"):
+        if isinstance(item.get(field), str):
+            item[field] = resolve_url_reference(item[field], source_url)
+    item["__source"] = source_context
+    if is_cloud_live(item):
         blocked_urls.add(url)
         lives.pop(url, None)
         return
-    if url not in blocked_urls:
-        item = dict(live)
-        item["url"] = url
-        lives.setdefault(url, item)
+    if url in blocked_urls:
+        return
+    old = lives.get(url)
+    if old is None or category_rank(classify(item, live=True)) > category_rank(classify(old, live=True)):
+        lives[url] = item
 
 
 def classify(site, live=False):
-    if is_adult_site(site):
-        return None
-    blob = " ".join(str(site.get(k) or "") for k in ("key", "name", "title"))
-    if live or any(x in blob for x in LIVE_TOKENS):
+    local_fields = ("name", "url", "epg", "logo") if live else ("key", "name", "title", "api")
+    category_fields = local_fields + ("__source", "__raw_name")
+    local_blob = text_blob(site, local_fields)
+    if any(is_adult_text(site.get(k)) for k in category_fields):
+        return "adult"
+    if any(is_yellow_text(site.get(k)) for k in category_fields):
+        return "yellow"
+    # Parent repository labels carry sensitive categories, while live/audio
+    # types come from each child site's own metadata.
+    if live or any(x.casefold() in local_blob for x in LIVE_TOKENS):
         return "live"
-    if any(x in blob for x in AUDIO_TOKENS):
-        return None
+    if any(x.casefold() in local_blob for x in AUDIO_TOKENS):
+        return "audio"
     return "video"
+
+
+def classify_live_channels(live, channel_names):
+    channel_text = " ".join(str(name or "") for name in channel_names)
+    source_category = classify(live, live=True)
+    if source_category == "adult" or is_adult_text(channel_text):
+        return "adult"
+    if source_category == "yellow" or is_yellow_text(channel_text):
+        return "yellow"
+    return source_category
+
+
+def deduplicate_live_candidates(candidates, threshold=0.8):
+    kept, seen_by_category = [], {}
+    for candidate in candidates:
+        category = candidate.get("__category") or "live"
+        seen = seen_by_category.setdefault(category, [])
+        signature = candidate.get("_n") or []
+        if any(jaccard(signature, previous) >= threshold for previous in seen):
+            continue
+        seen.append(signature)
+        kept.append(candidate)
+    return kept, len(candidates) - len(kept)
+
+
+def deduplicate_site_candidates(alive, site_info):
+    dup_name, dup_content = 0, 0
+    seen_name, seen_sig = {}, {}
+    dedup = OrderedDict()
+    order = sorted(alive.keys(), key=lambda api: -len(site_info.get(api, [])))
+    for api in order:
+        site = alive[api]
+        category = classify(site)
+        name = clean_name(str(site.get("name") or site.get("key") or ""))
+        keyname = (category, (name or "").casefold())
+        if keyname[1] and keyname in seen_name:
+            other = seen_name[keyname]
+            if site_info.get(api) and site_info.get(other):
+                if jaccard(site_info[api], site_info[other]) >= 0.6:
+                    dup_name += 1
+                    continue
+            name = (name if len(name) > 2 else "站点") + hashlib.md5(api.encode()).hexdigest()[:4]
+            seen_name[(category, name.casefold())] = api
+            alive[api] = dict(site)
+            alive[api]["name"] = name
+        elif keyname[1]:
+            seen_name[keyname] = api
+        signature = site_info.get(api)
+        seen_in_category = seen_sig.setdefault(category, [])
+        if signature:
+            if any(jaccard(signature, old) >= 0.85 for old in seen_in_category):
+                dup_content += 1
+                continue
+            seen_in_category.append(signature)
+        dedup[api] = alive[api]
+    return dedup, dup_name, dup_content
 
 
 def clean_name(name):
@@ -403,27 +689,44 @@ def extract_sites(cfg):
     return [s for s in sites if isinstance(s, dict)] if isinstance(sites, list) else []
 
 
-def extract_multi(raw):
+def extract_multi(raw, base_url=""):
     """urls / storeHouse 格式 → 清洁的 (name, url) 子仓；普通配置 → None"""
     try:
         cfg = parse_json(raw)
     except Exception:
         return None
     if isinstance(cfg, dict):
-        if isinstance(cfg.get("urls"), list) and all(
-                isinstance(i, dict) and i.get("url") for i in cfg["urls"]):
-            items = [(str(i.get("name") or "源"), str(i["url"])) for i in cfg["urls"]]
-        elif isinstance(cfg.get("storeHouse"), list) and all(
-                isinstance(i, dict) and i.get("sourceUrl") for i in cfg["storeHouse"]):
-            items = [(str(i.get("sourceName") or "源"), str(i["sourceUrl"])) for i in cfg["storeHouse"]]
+        if isinstance(cfg.get("urls"), list) and cfg["urls"]:
+            items = [(str(i.get("name") or "源"), str(i["url"])) for i in cfg["urls"]
+                     if isinstance(i, dict) and i.get("url")]
+        elif isinstance(cfg.get("storeHouse"), list) and cfg["storeHouse"]:
+            items = [(str(i.get("sourceName") or "源"), str(i["sourceUrl"])) for i in cfg["storeHouse"]
+                     if isinstance(i, dict) and i.get("sourceUrl")]
         else:
             return None
-        return [(clean_name(name), normalize_url(url)) for name, url in items
-                if not is_adult_text(name) and not is_adult_text(url)]
+        if not items:
+            return None
+        resolved = [(str(name).strip(), resolve_url_reference(url, base_url))
+                    for name, url in items]
+        return [(name, url) for name, url in resolved
+                if not is_cloud_text(name) and not is_cloud_text(url) and not is_cloud_url(url)]
     return None
 
 
-BK = ("key", "name", "type", "api", "searchable", "quickSearch", "filterable")
+BK = ("key", "name", "type", "api", "searchable", "quickSearch", "filterable",
+      "ext", "jar", "playUrl", "playerUrl", "header", "headers", "categories", "timeout", "ua")
+
+
+def tvbox_flag(value, default=1):
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, (int, float)):
+        return 0 if value == 0 else 1
+    if isinstance(value, str):
+        return 0 if value.strip().casefold() in ("", "0", "false", "no", "off") else 1
+    return default
 
 
 def write_json_atomic(path, data):
@@ -441,6 +744,9 @@ def main():
     ap.add_argument("--out", default=root)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--timeout", type=float, default=8)
+    ap.add_argument("--fetch-timeout", type=float, default=8, help="单个源配置的请求超时秒数")
+    ap.add_argument("--max-configs", type=int, default=1500,
+                    help="递归最多抓取的唯一配置数；0 表示不限，成人/黄色上下文优先")
     ap.add_argument("--limit", type=int, default=0, help="只处理前 N 个站点（小样本）")
     ap.add_argument("--entries-limit", type=int, default=0, help="只处理前 N 个入口")
     ap.add_argument("--min-sites", type=int, default=10, help="防止异常抓取覆盖现有产物")
@@ -449,17 +755,17 @@ def main():
     with open(args.config, encoding="utf-8") as f:
         cfg_all = json.load(f)
     entries = []
-    excluded_sources = 0
+    excluded_cloud_sources = 0
     for it in cfg_all.get("upstreams", []) + cfg_all.get("directs", []):
         if not isinstance(it, dict) or not it.get("url"):
             continue
-        if is_adult_text(it.get("name")) or is_adult_text(it.get("url")):
-            excluded_sources += 1
+        if is_cloud_text(it.get("name")) or is_cloud_text(it.get("url")) or is_cloud_url(it.get("url")):
+            excluded_cloud_sources += 1
             continue
-        entries.append((clean_name(str(it.get("name") or "源")), normalize_url(it["url"])))
+        entries.append((str(it.get("name") or "源").strip(), normalize_url(it["url"])))
     if args.entries_limit:
         entries = entries[:args.entries_limit]
-    print(f"[collect] entries={len(entries)}; adult sources excluded={excluded_sources}", flush=True)
+    print(f"[collect] entries={len(entries)}; cloud sources excluded={excluded_cloud_sources}", flush=True)
 
     # ---- 1) 展开到站点级 + 直播源收集（全局去重，并发）----
     sites = {}       # normalized api -> site
@@ -469,50 +775,107 @@ def main():
 
     def pull_entry(url):
         try:
-            return fetch_with_mirrors(url)[0]
+            return fetch_with_mirrors(url, timeout=args.fetch_timeout)
         except Exception:
             return None
 
-    def pull_sub(uurl):
-        """子配置（单仓/多仓内的仓）→ (sites, lives)"""
-        try:
-            sub = parse_json(fetch_with_mirrors(uurl)[0])
-        except Exception:
-            return None
-        return sub
+    def context_class(context):
+        if is_adult_text(context):
+            return "adult"
+        if is_yellow_text(context):
+            return "yellow"
+        return "neutral"
 
-    with cf.ThreadPoolExecutor(max_workers=max(1, args.workers * 2)) as ex:
-        # 并发拉入口
-        raws = list(ex.map(pull_entry, [u for _, u in entries]))
-        for raw in raws:
+    def fetch_many(urls):
+        urls = list(dict.fromkeys(urls))
+        with cf.ThreadPoolExecutor(max_workers=max(1, args.workers * 2)) as ex:
+            return dict(zip(urls, ex.map(pull_entry, urls)))
+
+    # Breadth-first expansion supports multi-repository links nested at any level.
+    pending, visited_contexts = {}, set()
+    expansion_round = 0
+    truncated_configs = 0
+    root_urls = [url for _, url in entries]
+    root_raws = fetch_many(root_urls)
+    for (entry_name, url) in entries:
+        signature = (url, context_class(entry_name))
+        if signature in visited_contexts:
+            continue
+        visited_contexts.add(signature)
+        pending.setdefault(url, []).append(entry_name)
+    while pending:
+        expansion_round += 1
+        current, pending = pending, {}
+        new_urls = [url for url in current if url not in root_raws]
+        if args.max_configs and len(new_urls) > max(0, args.max_configs - len(root_raws)):
+            remaining = max(0, args.max_configs - len(root_raws))
+
+            def category_priority(url):
+                classes = {context_class(context) for context in current[url]}
+                return 0 if classes & {"adult", "yellow"} else 1
+
+            selected_urls = set(sorted(new_urls, key=category_priority)[:remaining])
+            truncated_configs += len(new_urls) - len(selected_urls)
+            current = {url: contexts for url, contexts in current.items()
+                       if url in root_raws or url in selected_urls}
+            new_urls = [url for url in new_urls if url in selected_urls]
+            print(f"[collect] config cap={args.max_configs}: prioritized adult/yellow; "
+                  f"kept={len(new_urls)} skipped={truncated_configs}", flush=True)
+        print(f"[collect] expansion round {expansion_round}: configs={len(current)} fetch={len(new_urls)}", flush=True)
+        raw_by_url = fetch_many(new_urls)
+        root_raws.update(raw_by_url)
+        for config_url, parent_contexts in current.items():
+            fetched = root_raws.get(config_url)
+            if not fetched:
+                continue
+            raw, final_url = fetched
+            final_url = normalize_url(str(final_url or config_url))
             if not raw:
                 continue
             try:
-                ulist = extract_multi(raw)
+                cfg = parse_json(raw)
             except Exception:
                 continue
-            if ulist:
-                subs = list(ex.map(pull_sub, [u for _, u in ulist]))
-                for sub in subs:
-                    if not sub:
+            cfg_name = str(cfg.get("name") or "") if isinstance(cfg, dict) else ""
+            try:
+                children = extract_multi(raw, final_url)
+            except Exception:
+                continue
+            if children is not None:
+                for parent_context in parent_contexts:
+                    base_context = " ".join(x for x in (parent_context, cfg_name, config_url, final_url) if x)
+                    if is_cloud_text(base_context) or is_cloud_url(config_url) or is_cloud_url(final_url):
+                        excluded_cloud_sources += 1
                         continue
-                    if isinstance(sub, dict) and isinstance(sub.get("lives"), list):
-                        for live in sub["lives"]:
-                            add_live_record(lives, blocked_live_urls, live)
-                    jar = str(sub.get("spider") or "") if isinstance(sub, dict) else ""
-                    for site in extract_sites(sub):
-                        add_site_record(sites, blocked_apis, site, jar)
-            else:
-                try:
-                    cfg = parse_json(raw)
-                except Exception:
+                    for child_name, child_url in children:
+                        child_context = " ".join(x for x in (base_context, child_name, child_url) if x)
+                        if is_cloud_text(child_context) or is_cloud_url(child_url):
+                            excluded_cloud_sources += 1
+                            continue
+                        signature = (child_url, context_class(child_context))
+                        if signature in visited_contexts:
+                            continue
+                        visited_contexts.add(signature)
+                        pending.setdefault(child_url, []).append(child_context)
+                continue
+            for parent_context in parent_contexts:
+                context = " ".join(x for x in (parent_context, cfg_name, config_url, final_url) if x)
+                if is_cloud_text(context) or is_cloud_url(config_url) or is_cloud_url(final_url):
+                    excluded_cloud_sources += 1
                     continue
                 if isinstance(cfg, dict) and isinstance(cfg.get("lives"), list):
                     for live in cfg["lives"]:
-                        add_live_record(lives, blocked_live_urls, live)
+                        add_live_record(lives, blocked_live_urls, live, context, final_url)
                 jar = str(cfg.get("spider") or "") if isinstance(cfg, dict) else ""
                 for site in extract_sites(cfg):
-                    add_site_record(sites, blocked_apis, site, jar)
+                    add_site_record(sites, blocked_apis, site, jar, context, final_url)
+        print(f"[collect] expansion round {expansion_round} complete: fetched={len(root_raws)} next={len(pending)}", flush=True)
+        if args.max_configs and len(root_raws) >= args.max_configs and pending:
+            skipped_urls = [url for url in pending if url not in root_raws]
+            truncated_configs += len(skipped_urls)
+            pending = {url: contexts for url, contexts in pending.items() if url in root_raws}
+            if skipped_urls:
+                print(f"[collect] max-configs reached; deferred={len(skipped_urls)} nested configs", flush=True)
     if args.limit:
         sites = dict(list(sites.items())[:args.limit])
     print(f"[collect] unique sites={len(sites)} lives={len(lives)}", flush=True)
@@ -524,11 +887,11 @@ def main():
 
     def probe_one(a):
         st = sites[a]
-        if a.startswith("http"):
-            ok, why, titles = check_site(a, args.timeout)
-            return ok, why
-        jar = st.get("__jar")
-        if jar and jar.startswith(("http://", "https://")):
+        api = str(st.get("api") or a)
+        if api.startswith(("http://", "https://")):
+            return probe_http_site(st, args.timeout)
+        jar = str(st.get("__jar") or st.get("jar") or "")
+        if jar.startswith(("http://", "https://")):
             if jar not in jar_cache:
                 jar_cache[jar] = check_jar(jar, max(10, args.timeout))
             return (True, "ok-jar") if jar_cache[jar] else (False, "jar-dead")
@@ -557,34 +920,7 @@ def main():
     print(f"[collect] alive={len(alive)} dead={len(api_list)-len(alive)} {dict(dead_reason)}", flush=True)
 
     # ---- 2b) 站点级去重：名称重复 + 内容重复 ----
-    dup_name, dup_content = 0, 0
-    seen_name, seen_sig = {}, []
-    dedup = OrderedDict()
-    order = sorted(alive.keys(), key=lambda a: -len(SITE_INFO.get(a, [])))
-    for a in order:
-        nm = clean_name(str(sites[a].get("name") or sites[a].get("key") or ""))
-        keyname = (nm or "").lower()
-        if keyname and keyname in seen_name:
-            # 同名：若内容也相似算重复，否则改名保留
-            other = seen_name[keyname]
-            if SITE_INFO.get(a) and SITE_INFO.get(other):
-                if jaccard(SITE_INFO[a], SITE_INFO[other]) >= 0.6:
-                    dup_name += 1
-                    continue
-            nm = (nm if len(nm) > 2 else "站点") + hashlib.md5(a.encode()).hexdigest()[:4]
-            seen_name[nm.lower()] = a
-            sites[a] = dict(sites[a]); sites[a]["name"] = nm
-        else:
-            if keyname:
-                seen_name[keyname] = a
-        sig = SITE_INFO.get(a)
-        if sig:
-            if any(jaccard(sig, x) >= 0.85 for x in seen_sig):
-                dup_content += 1
-                continue
-            seen_sig.append(sig)
-        dedup[a] = sites[a]
-    alive = dedup
+    alive, dup_name, dup_content = deduplicate_site_candidates(alive, SITE_INFO)
     print(f"[collect] 去重后 alive={len(alive)} (名称重复 {dup_name} / 内容重复 {dup_content})", flush=True)
 
     # ---- 3) 直播源探测 ----
@@ -599,41 +935,61 @@ def main():
                 ok, names = fut.result()
             except Exception:
                 ok, names = False, []
-            if ok and not any(is_adult_text(name) for name in names):
+            if ok:
                 ent = clean_live_fields(lives[u])
-                if ent and not is_adult_live(ent):
-                    ent["_n"] = names
-                    cands.append(ent)
+                if ent:
+                    ent["__source"] = lives[u].get("__source", "")
+                    ent["__category"] = classify_live_channels(lives[u], names)
+                    if not is_cloud_live({**ent, "url": lives[u].get("url", "")}):
+                        ent["_n"] = names
+                        cands.append(ent)
+    grouped_cands = {}
     for ent in cands:
         ent["_tv"] = sum(1 for n in ent.get("_n") or [] if re.search(
             r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", n, re.I))
-    cands.sort(key=lambda x: -x.get("_tv", 0))
-    cands = cands[:15]
+        grouped_cands.setdefault(ent.get("__category") or "live", []).append(ent)
+    cands = []
+    # Keep up to 15 playlists per category so ordinary TV sources do not
+    # crowd out yellow/adult sources from the dedicated catalogs.
+    for category in ("live", "yellow", "adult", "audio", "video"):
+        candidates = grouped_cands.get(category, [])
+        candidates.sort(key=lambda x: -x.get("_tv", 0))
+        cands.extend(candidates[:15])
     for ent in cands:
         ent.pop("_tv", None)
-    kept_sig = []
-    for ent in cands:
-        if any(jaccard(ent["_n"], s) >= 0.8 for s in kept_sig):
-            continue
-        kept_sig.append(ent["_n"])
-        live_alive.append(ent)
-    live_dup = len(cands) - len(live_alive)
+    live_alive, live_dup = deduplicate_live_candidates(cands)
     for ent in live_alive:
         ent.pop("_n", None)
     print(f"[collect] lives alive={len(live_alive)} (候选 {len(cands)}，频道集合重复 {live_dup}) /{len(llist)}", flush=True)
 
-    # ---- 4) 仅生成分离的影视仓 / 直播仓配置（不发布成人仓或单链接总仓）----
-    buckets = {"video": [], "live": []}
-    for api, s in alive.items():
-        st = dict(s)
+    # ---- 4) Emit category warehouses, a multi-repo entry, and a single-file fallback ----
+    category_names = {
+        "video": "影视仓", "live": "直播仓", "audio": "听书音频仓",
+        "yellow": "黄色资源仓", "adult": "成人资源仓",
+    }
+    buckets = {name: [] for name in category_names}
+    for identity, source_site in alive.items():
+        st = dict(source_site)
+        api = str(st.get("api") or identity)
         st["api"] = api
-        nm = clean_name(str(s.get("name") or s.get("key") or "站"))
+        nm = clean_name(str(st.get("name") or st.get("key") or "站"))
         if len(nm) <= 3 or nm in GENERIC:
-            nm = "站点" + hashlib.md5(api.encode()).hexdigest()[:4]
-        st["name"] = nm
-        category = classify(st, live=False)
+            nm = "站点" + hashlib.md5(identity.encode()).hexdigest()[:4]
+        category = classify(st)
         if category in buckets:
+            if category == "yellow" and not is_yellow_text(nm):
+                nm = "黄色·" + nm
+            elif category == "adult" and not is_adult_text(nm):
+                nm = "成人·" + nm
+            st["name"] = nm
             buckets[category].append(st)
+
+    live_buckets = {name: [] for name in category_names}
+    for live in live_alive:
+        category = live.get("__category") or classify(live, live=True)
+        if category in live_buckets:
+            exported = {k: v for k, v in live.items() if not k.startswith("__") and not k.startswith("_")}
+            live_buckets[category].append(exported)
     total_output_sites = sum(len(items) for items in buckets.values())
     if total_output_sites < args.min_sites:
         raise SystemExit(f"Refusing to replace TVBox outputs: only {total_output_sites} verified sites (minimum {args.min_sites})")
@@ -641,83 +997,111 @@ def main():
     outdir = args.out
     counts = {}
     used_keys = set()
-    dropped = []
-    for bucket, title in (("video", "影视仓"), ("live", "直播仓")):
+    bucket_data = {}
+    pending_outputs = {}
+    non_http_dropped = []
+    for bucket, title in category_names.items():
         bucket_list = sorted(buckets[bucket], key=lambda x: str(x.get("name") or ""))
-        live_extra = []
-        if bucket == "live":
-            live_extra = sorted((item for item in live_alive if not is_adult_live(item)),
-                                key=lambda l: str(l.get("name") or ""))
-        data = {"name": f"{title}·{len(bucket_list)}站" + (f"/{len(live_extra)}直播源" if live_extra else "")}
-        site_out = []
-        jars = Counter()
+        site_out, jars = [], Counter()
         for st in bucket_list:
             api = str(st.get("api") or "")
-            if not api.startswith(("http://", "https://")):
-                dropped.append(api[:80])
+            jar = str(st.get("__jar") or st.get("jar") or "")
+            if not api.startswith(("http://", "https://")) and not jar.startswith(("http://", "https://")):
+                non_http_dropped.append(api[:80])
                 continue
             item = {k: st[k] for k in BK if k in st}
             item["api"] = api
-            item.setdefault("searchable", True)
-            item.setdefault("quickSearch", True)
-            nm = clean_name(str(item.get("name") or "")) or "站点"
-            item["name"] = nm
+            for flag in ("searchable", "quickSearch", "filterable"):
+                item[flag] = tvbox_flag(item.get(flag), 1)
+            if isinstance(item.get("type"), str):
+                try:
+                    item["type"] = int(item["type"])
+                except ValueError:
+                    item.pop("type", None)
+            item["name"] = clean_name(str(item.get("name") or "")) or "站点"
             key = str(item.get("key") or "") or hashlib.md5(api.encode("utf-8")).hexdigest()[:10]
             while key in used_keys:
                 key += "x"
             used_keys.add(key)
             item["key"] = key
-            if st.get("__jar"):
-                jars[st["__jar"]] += 1
+            if jar and not api.startswith(("http://", "https://")):
+                item["jar"] = jar
+            if jar:
+                jars[jar] += 1
             site_out.append(item)
-        body = {"sites": site_out}
+        data = {"name": f"{title}·{len(site_out)}站", "sites": site_out}
         if jars:
-            body["spider"] = jars.most_common(1)[0][0]
-        if live_extra:
-            body["lives"] = live_extra
-        data.update(body)
-        # Defensive last gate immediately before writing each public configuration.
-        if any(is_adult_site(item) for item in site_out) or any(is_adult_live(item) for item in live_extra):
-            raise SystemExit(f"Refusing to write adult-tagged entries to tvbox-{bucket}.json")
-        write_json_atomic(os.path.join(outdir, f"tvbox-{bucket}.json"), data)
-        counts[bucket] = (len(site_out), len(live_extra))
-    print(f"[collect] wrote separate configs: video={counts['video'][0]}, live={counts['live']}", flush=True)
+            data["spider"] = jars.most_common(1)[0][0]
+        if live_buckets[bucket]:
+            data["lives"] = sorted(live_buckets[bucket], key=lambda x: str(x.get("name") or ""))
+        if (any(is_cloud_site(item) for item in bucket_list) or
+                any(is_cloud_live(item) for item in live_buckets[bucket]) or
+                contains_cloud_url(data.get("spider", "")) or is_cloud_text(data.get("spider", ""))):
+            raise SystemExit(f"Refusing to write cloud-drive entries to tvbox-{bucket}.json")
+        counts[bucket] = (len(site_out), len(live_buckets[bucket]))
+        bucket_data[bucket] = data
+        pending_outputs[f"tvbox-{bucket}.json"] = data
 
-    # ---- 5) 报告 + 状态 ----
+    # Keep each CSP site's own jar; the global spider remains the default.
+    all_sites = [site for data in bucket_data.values() for site in data["sites"]]
+    all_jars = Counter(str(site.get("jar") or "") for site in all_sites if site.get("jar"))
+    preferred_jar = all_jars.most_common(1)[0][0] if all_jars else ""
+    fallback_lives = [live for items in live_buckets.values() for live in items]
+    fallback = {"name": f"全量备选仓·{len(all_sites)}站/{len(fallback_lives)}直播源",
+                "sites": all_sites}
+    if preferred_jar:
+        fallback["spider"] = preferred_jar
+    if fallback_lives:
+        fallback["lives"] = fallback_lives
+    if (any(is_cloud_site(item) for item in all_sites) or
+            any(is_cloud_live(item) for item in fallback_lives) or
+            contains_cloud_url(fallback.get("spider", "")) or is_cloud_text(fallback.get("spider", ""))):
+        raise SystemExit("Refusing to write cloud-drive entries to tvbox-all.json")
+
+    serialized_total_sites = len(all_sites)
+    if serialized_total_sites < args.min_sites:
+        raise SystemExit(f"Refusing to replace TVBox outputs: only {serialized_total_sites} serializable sites (minimum {args.min_sites})")
+
+    repo = {"urls": [{"name": f"{category_names[bucket]}·{counts[bucket][0]}站"
+                       + (f"/{counts[bucket][1]}直播源" if counts[bucket][1] else ""),
+                       "url": f"https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-{bucket}.json"}
+                      for bucket in category_names]}
+    pending_outputs["tvbox-all.json"] = fallback
+    pending_outputs["tvbox-multi-repo.json"] = repo
+    for filename, data in pending_outputs.items():
+        write_json_atomic(os.path.join(outdir, filename), data)
+    print("[collect] wrote categories=" + ", ".join(f"{k}:{v[0]}" for k, v in counts.items()), flush=True)
+
+    # ---- 5) Report and state snapshot ----
     with open(os.path.join(outdir, "report.md"), "w", encoding="utf-8") as f:
         f.write("# TVBox 配置更新报告\n\n")
-        f.write(f"- 入口：{len(entries)} 个（多仓清单 + 直连单仓）；入口配置排除疑似成人源 {excluded_sources} 个\n")
-        f.write(f"- 递归采集时拦截站点 {len(blocked_apis)} 个、直播源 {len(blocked_live_urls)} 个\n")
+        f.write(f"- 入口：{len(entries)} 个；排除网盘入口 {excluded_cloud_sources} 个\n")
+        f.write(f"- 递归配置上限：{args.max_configs or '不限'}；因上限跳过 {truncated_configs} 个候选\n")
+        f.write(f"- 递归采集时排除站点 {len(blocked_apis)} 个、直播源 {len(blocked_live_urls)} 个网盘候选\n")
         f.write(f"- 展开去重后站点：{len(sites)}；直播源：{len(lives)}\n")
         f.write(f"- 站点探测存活：{len(alive)}；失效：{len(api_list)-len(alive)}\n")
         f.write(f"- 直播源存活：{len(live_alive)}/{len(llist)}（需含≥8个电视类频道）\n")
-        f.write(f"- 收录站点：影视 {counts['video'][0]} / 直播 {counts['live'][0]}"
-                f"（+直播源 {counts['live'][1]}）\n")
+        f.write(f"- 缺少可用绝对 JAR、未写入的非 HTTP CSP 站点：{len(non_http_dropped)}\n")
+        f.write("- 分类仓收录：" + " / ".join(f"{category_names[k]} {counts[k][0]}站" for k in category_names) + "\n")
+        f.write(f"- 直播列表：{sum(v[1] for v in counts.values())} 条；分类仓入口与全量备选仓已生成\n")
         f.write(f"- 站点去重：名称重复 {dup_name} / 内容重复 {dup_content}；直播源频道集合重复 {live_dup}\n")
         f.write(f"- 失效原因分布：{dict(dead_reason)}\n")
-        f.write("- 说明：jar-local = csp 站点使用相对路径本地 jar，无法独立验证，故不收录；"
-                "jar-dead = jar 引擎地址不可达；not-http = 无可用 api。\n\n")
-        for bucket, title in (("video", "影视仓"), ("live", "直播仓")):
+        f.write("- 说明：视频、直播、音频、黄色资源、成人资源分别输出；所有网盘候选在写入前再次检查。"
+                "jar-local = csp 站点使用相对路径本地 jar，无法独立验证；jar-dead = jar 引擎地址不可达。\n\n")
+        for index, (bucket, title) in enumerate(category_names.items()):
             f.write(f"## {title}收录站点（{len(buckets[bucket])}）\n\n")
             for st in buckets[bucket][:300]:
                 f.write(f"- {st['name']} → {st['api']}\n")
-            f.write("\n")
-    if dropped:
-        with open(os.path.join(outdir, "dropped.json"), "w", encoding="utf-8") as f:
-            json.dump(dropped, f, ensure_ascii=False, indent=1)
-        f_report = open(os.path.join(outdir, "report.md"), "a", encoding="utf-8")
-        f_report.write(f"\n## 写入前丢弃的非 http 站点（{len(dropped)}）\n\n")
-        for d0 in dropped[:50]:
-            f_report.write(f"- {d0}\n")
-        f_report.close()
+            if index + 1 < len(category_names):
+                f.write("\n")
     with open(os.path.join(outdir, "state.json"), "w", encoding="utf-8") as f:
         json.dump({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "entries": len(entries),
-                   "adult_sources_excluded": excluded_sources,
-                   "adult_sites_blocked": len(blocked_apis),
-                   "adult_lives_blocked": len(blocked_live_urls),
-                   "sites": len(alive), "video": counts["video"][0], "live": counts["live"],
-                   "live_sources": len(live_alive)}, f, ensure_ascii=False, indent=1)
-    print("[done] tvbox/tvbox-video.json and tvbox/tvbox-live.json written")
+                   "cloud_sources_excluded": excluded_cloud_sources,
+                   "cloud_sites_blocked": len(blocked_apis), "cloud_lives_blocked": len(blocked_live_urls),
+                   "sites": len(alive), "categories": {k: counts[k][0] for k in category_names},
+                   "live_sources": len(live_alive), "multi_repo": "tvbox-multi-repo.json",
+                   "fallback": "tvbox-all.json"}, f, ensure_ascii=False, indent=1)
+    print("[done] wrote category catalogs, tvbox-multi-repo.json, and tvbox-all.json")
 
 
 if __name__ == "__main__":

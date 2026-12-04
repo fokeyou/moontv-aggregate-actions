@@ -1,0 +1,1693 @@
+{
+ "name": "成人资源仓·119站",
+ "sites": [
+  {
+   "key": "csp_XYQHiker_18jav",
+   "name": "JAV(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/18jav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_JavBus",
+   "name": "JavBus",
+   "type": 3,
+   "api": "csp_JavBus",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/lib/token.json",
+   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/jar/pg23a94bb_upgraded.jar;md5;7c8f662c4d1ed4351e02691c15ed24a2",
+   "timeout": 60
+  },
+  {
+   "key": "csp_JavBusx",
+   "name": "JavBusb208",
+   "type": 3,
+   "api": "csp_JavBus",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "null$$$https://www.javbus.com$$$proxy",
+   "jar": "https://clun.top/pg.jar"
+  },
+  {
+   "key": "MissAV",
+   "name": "MissAV",
+   "type": 3,
+   "api": "csp_Miss",
+   "searchable": 1,
+   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/jar/pg23a94bb_upgraded.jar;md5;7c8f662c4d1ed4351e02691c15ed24a2",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_missav.app",
+   "name": "MissAV.app",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/missav.app.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "MissAVx",
+   "name": "MissAV[js]",
+   "type": 3,
+   "api": "csp_GM",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": {
+    "userScript": "https://clun.top/js/missav.user.js",
+    "debug": false,
+    "webViewSettings": {
+     "blockNetworkImage": true,
+     "blockList": [
+      "*.ico",
+      "*.png",
+      "*.css",
+      "*.svg",
+      "https://*.cloudflareinsights.com/*",
+      "https://*.googletagmanager.com/*",
+      "https://*.ktkjmp.com/*",
+      "https://*.magsrv.com/*",
+      "https://*.mnaspm.com/*",
+      "https://*.myavlive.com/*",
+      "https://*.recombee.com/*",
+      "https://*.rmhfrtnd.com/*",
+      "https://*.trackwilltrk.com/*",
+      "https://*.tsyndicate.com/*",
+      "https://missav.com/fonts/*",
+      "https://tsyndicate.com/*",
+      "https://hartattenuate.com/*"
+     ]
+    },
+    "spider": {
+     "homeContent": {
+      "loadUrl": "https://missav.ws/cn"
+     },
+     "categoryContent": {
+      "loadUrl": "https://missav.ws/cn/$%7Btid%7D?page=$%7Bpg:-1%7D$%7Bfilter:-%7D$%7Bsort:-%7D"
+     },
+     "detailContent": {
+      "loadUrl": "https://missav.ws/cn/$%7Bid%7D"
+     },
+     "searchContent": {
+      "loadUrl": "https://missav.ws/cn/search/$%7Bkey%7D?page=$%7Bpg:-1%7D"
+     }
+    }
+   },
+   "jar": "https://clun.top/jar/gm.jar",
+   "timeout": 60
+  },
+  {
+   "key": "drpy_js_Missav",
+   "name": "Missave011",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/lib/drpy2.min.js",
+   "ext": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/js/Missav.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_pornhub",
+   "name": "Pornhub414c",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "ext": "https://clun.top/json/pornhub.json",
+   "jar": "https://clun.top/jar/XYQ.jar"
+  },
+  {
+   "key": "csp_XYQHiker_xnxx",
+   "name": "XNXX(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xnxx.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "XVideos",
+   "name": "XVideos|直连",
+   "type": 3,
+   "api": "csp_Xv",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://api.xv-api.com/api",
+   "jar": "https://gitee.com/jwlangzi/zonghe/raw/master/se/Xv.jar"
+  },
+  {
+   "key": "csp_XYQHiker_xvideos",
+   "name": "Xvideos",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xvideos.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "Xvideos.py",
+   "name": "Xvideos.py",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/apiv1665Xvideos.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": ""
+  },
+  {
+   "key": "csp_XYQHiker_pornhub",
+   "name": "pornhub",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/pornhub.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "假miss",
+   "name": "假MissAv",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "主页url": "https://miss2.lat",
+    "数组": "class=\\\\\\\"*-w-16 *-h-9&&</div>",
+    "图片": "src=\\\\\\\"&&\\\\\\\"",
+    "链接": "href=\\\\\\\"&&\\\\\\\"",
+    "标题": ">&&</a>",
+    "直接播放": "1",
+    "嗅探词": "https://raw.githubusercontent.com/tvbw/wuliao18/main/.m3u8",
+    "分类url": "https://miss2.lat/index.php/vod/type/id/%7BcateId%7D/page/%7BcatePg%7D.html",
+    "分类": "国产$1#素人$4#无码$12#欧美$3#日本$2#动漫$6",
+    "分类值": ""
+   },
+   "jar": "https://github.com/piaoyoulangzi/H-/raw/refs/heads/main/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "91md.me",
+   "name": "成人05",
+   "type": 1,
+   "api": "https://91md.me/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "apilj.com",
+   "name": "成人06",
+   "type": 1,
+   "api": "https://apilj.com/api.php/provide/vod/at/json",
+   "searchable": 1,
+   "playUrl": "json:http://127.0.0.1:10079/parse/?thread=0&proxy=&url=",
+   "header": {
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "User-Agent": "Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/117.0.0.0Safari/537.36"
+   },
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "shayuapi.com",
+   "name": "成人24",
+   "type": 1,
+   "api": "https://shayuapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "playUrl": "json:http://127.0.0.1:10079/parse/?thread=0&proxy=&url=",
+   "header": {
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "User-Agent": "Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/117.0.0.0Safari/537.36"
+   },
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "lbapi9.com",
+   "name": "成人26",
+   "type": 1,
+   "api": "https://lbapi9.com/api.php/provide/vod",
+   "searchable": 1,
+   "playUrl": "json:http://127.0.0.1:10079/parse/?thread=0&proxy=&url=",
+   "header": {
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "User-Agent": "Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/117.0.0.0Safari/537.36"
+   },
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "18AVxxx",
+   "name": "成人·AV(翻）",
+   "type": 3,
+   "api": "csp_Eighteen",
+   "searchable": 0,
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/pg.jar",
+   "playUrl": "json:http://127.0.0.1:7891/parse/?thread=0&proxy=&url=",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_airav",
+   "name": "成人·AirAV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/airav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_bad",
+   "name": "成人·Bad.news(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/bad.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_bad搜索1",
+   "name": "成人·Bad.news搜索AV(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/bad%E6%90%9C%E7%B4%A21.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_ggjav",
+   "name": "成人·GGJAV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/ggjav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_hohoj",
+   "name": "成人·HOHOJ",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/hohoj.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_av6k",
+   "name": "成人·JAV6K",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/av6k.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "JAVDAY",
+   "name": "成人·JAVDAY",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "主页url": "https://javday.tv",
+    "直接播放": "1",
+    "数组": "lazy loaded\"&&</a>",
+    "图片": "style=\"background-image: url(&&);\"",
+    "标题": "class=\"title\"&&</span>",
+    "副标题": "class=\"number\">&&</span>",
+    "简介": "title\"&&</span>",
+    "链接": "href=\"&&\"",
+    "分类url": "https://javday.tv/category/%7BcateId%7D/page/%7BcatePg%7D",
+    "分类": "新作上市$new-release#有碼$censored#國產AV$chinese-av#無碼流出$uncensored-leaked#糖心VLOG$txvlog#蘿莉社$luolisheus#HongKongDoll$hongkongdoll"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "JAVDAYTV",
+   "name": "成人·JAVDAYTV(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/javday.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_javffm",
+   "name": "成人·JAVFFM",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/javffm.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_jable",
+   "name": "成人·Jable④",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/jable.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "Jablexx",
+   "name": "成人·Jable（翻）",
+   "type": 3,
+   "api": "csp_Jable",
+   "searchable": 0,
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/pg.jar",
+   "playUrl": "json:http://127.0.0.1:7891/parse/?thread=0&proxy=&url=",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_kanav",
+   "name": "成人·KANAV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/kanav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_MOTV",
+   "name": "成人·MOTV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/motv.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_nowavtv",
+   "name": "成人·NOWAVTV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/nowavtv.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_njavtv.com",
+   "name": "成人·Njavtv(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/njavtv.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_njavtv.comx",
+   "name": "成人·Njavtv.com(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E7%88%B1%E5%A6%BB%E8%89%BA.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_owoAV",
+   "name": "成人·OWOAV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/owoav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_pornlulu",
+   "name": "成人·PornLuLu",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/pornlulu.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_qinav",
+   "name": "成人·Qinav",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/qinav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "https://777170.xyz/%e4%b8%ad%e6%96%87%e5%ad%97%e5%b9%95/page/3/",
+   "name": "成人·SOAV",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "主页url": "https://www.wantav.co",
+    "搜索url": "https://wantav.com/search/index/keyword/%7Bwd%7D",
+    "数组": "data-video-uid=&&</div>",
+    "图片": "data-src=\"&&\"",
+    "标题": "alt=\"&&\"",
+    "副标题": "</i>&&</span>",
+    "链接": "href=\"&&\"",
+    "分类url": "https://777080.xyz/category/%7BcateId%7D/page/%7BcatePg%7D/;;z",
+    "分类": "國產精選$國產精選#探花約炮$探花约炮"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_52av论坛",
+   "name": "成人·av论坛(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/52av2.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "🔞🔥fofo🔥",
+   "name": "成人·fofo",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "分类url": "https://yfeil.com/show/%7BcateId%7D--------%7BcatePg%7D---%7Byear%7D",
+    "分类": "电影$1#电视剧$2#动漫$4#综艺$3"
+   },
+   "jar": "https://github.com/piaoyoulangzi/H-/raw/refs/heads/main/xbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "18j.tv",
+   "name": "成人·j.tv",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "主页url": "https://18j.tv",
+    "直接播放": "1",
+    "嗅探词": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/index.m3u8#.mp4#m3u8#.m3u8#/tos/#.flv#video/tos",
+    "图片": "data-original=\"&&\"",
+    "标题": "title=\"&&\"",
+    "链接": "href=\"&&\"",
+    "分类url": "https://18j.tv/show/%7BcateId%7D/nid/1/page/%7BcatePg%7D/sid/1",
+    "分类": "国产$1#日韩$2#欧美$3#伦理$4#动漫$16"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_javtsunami",
+   "name": "成人·javtsunami",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/javtsunami.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_18jtv🔞",
+   "name": "成人·jtv(XYQHiker)",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/18jtv.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_porn87",
+   "name": "成人·porn87",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/porn87.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_91porn_asia",
+   "name": "成人·porn_asia",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/91porn_asia.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "pronlulu",
+   "name": "成人·pronlulu",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "直接播放": "1",
+    "嗅探词": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/.m3u8#.mp4",
+    "分类url": "https://www.pornlulu.com/cat/%7BcateId%7D?page=%7BcatePg%7D",
+    "分类": "國產自拍$263#中文字幕$48#日本有碼$269國產情色460#日本無碼$270#國產精品$249強姦亂倫$13#歐美精品$260#制服誘惑$92#蘿莉少女$103#成人動漫$274#美女主播$264#亞洲有碼$105#國產主播$268#國產視頻$304#巨乳美乳$93#歐美極品$266#自拍偷拍$28#騎兵有碼$261#無碼專區$254#抖陰視頻$25"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_xHamster",
+   "name": "成人·xHamster",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xHamster.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "苹果xxxxxxxxxxxxxx",
+   "name": "成人·┃小苹果┃IJK",
+   "type": 3,
+   "api": "csp_LiteApple",
+   "searchable": 1,
+   "quickSearch": 1,
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/fty.jar",
+   "filterable": 1
+  },
+  {
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "name": "成人·┃手机┃推送",
+   "type": 3,
+   "api": "csp_Push",
+   "searchable": 0,
+   "quickSearch": 0,
+   "ext": "https://127.0.0.1:9978/file/tvbox/token.txt+4k%7Cauto%7Cfhd",
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar",
+   "filterable": 1
+  },
+  {
+   "key": "csp_doubanxxx",
+   "name": "成人·┃豆瓣┃推荐",
+   "type": 3,
+   "api": "csp_DouDou",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 0,
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/fty.jar"
+  },
+  {
+   "key": "jav",
+   "name": "成人·㊙jav",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/jav5266.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar"
+  },
+  {
+   "key": "IKUN资源",
+   "name": "成人·丨爱看2k丨微广",
+   "type": 1,
+   "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+   "searchable": 1,
+   "quickSearch": 1,
+   "categories": [
+    "动作片",
+    "喜剧片",
+    "爱情片",
+    "科幻片",
+    "恐怖片",
+    "剧情片",
+    "战争片",
+    "灾难片",
+    "犯罪片",
+    "悬疑片",
+    "惊悚片",
+    "奇幻片",
+    "冒险片",
+    "武侠片",
+    "其它片",
+    "国产剧",
+    "港台剧",
+    "日韩剧",
+    "欧美剧",
+    "香港剧",
+    "台湾剧",
+    "美国剧",
+    "韩国剧",
+    "日本剧",
+    "泰国剧",
+    "港澳剧",
+    "日剧",
+    "韩剧",
+    "泰剧",
+    "海外剧",
+    "马泰剧",
+    "中漫",
+    "日漫",
+    "动漫",
+    "纪录片",
+    "动画片",
+    "动漫片",
+    "国产动漫",
+    "港台动漫",
+    "日本动漫",
+    "海外动漫",
+    "日韩动漫",
+    "欧美动漫",
+    "动漫电影",
+    "国内综艺",
+    "港台综艺",
+    "大陆综艺",
+    "日韩综艺",
+    "欧美综艺",
+    "海外综艺",
+    "电影解说"
+   ],
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_丽丽AV",
+   "name": "成人·丽丽AV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E4%B8%BD%E4%B8%BDav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_亚色影库",
+   "name": "成人·亚色影库",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E4%BA%9A%E8%89%B2%E5%BD%B1%E5%BA%93.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_台湾kiss",
+   "name": "成人·台湾kiss",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E5%8F%B0%E6%B9%BEkiss.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "Bilixxxxxxxxxxxx",
+   "name": "成人·哔哔┃合集",
+   "type": 3,
+   "api": "csp_Bili",
+   "searchable": 1,
+   "quickSearch": 0,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/bilibili.json",
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/guodaxia.jar",
+   "filterable": 1
+  },
+  {
+   "key": "Biliychxxxxxxxxxx",
+   "name": "成人·哔哔┃歌曲",
+   "type": 3,
+   "api": "csp_Bili",
+   "searchable": 1,
+   "quickSearch": 0,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/biliych.json",
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/guodaxia.jar",
+   "filterable": 1
+  },
+  {
+   "key": "HiPianZhiBo",
+   "name": "成人·嗨直|视频",
+   "type": 3,
+   "api": "csp_HiPianZhiBo",
+   "searchable": 1,
+   "filterable": 1,
+   "jar": "https://gitee.com/jwlangzi/zonghe/raw/master/se/custom_spider1.jar",
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_xpath_大师兄",
+   "name": "成人·大师兄(XPF)",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/dashixong.json",
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
+  },
+  {
+   "key": "天涯资源",
+   "name": "成人·天涯资源",
+   "type": 1,
+   "api": "https://tyyszyapi.com/api.php/provide/vod/at/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "playUrl": "",
+   "filterable": 1
+  },
+  {
+   "key": "女优色库x",
+   "name": "成人·女优色库",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E5%A5%B3%E4%BC%987220.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "影剧资源网",
+   "name": "成人·影剧资源网",
+   "type": 1,
+   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn",
+   "searchable": 1,
+   "quickSearch": 1,
+   "playUrl": "",
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_荐片x",
+   "name": "成人·影视|荐片[js]",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/%E8%8D%90%E7%89%87.js",
+   "timeout": 30,
+   "filterable": 1
+  },
+  {
+   "key": "本地xxxxxxxxxxxx",
+   "name": "成人·本地存储",
+   "type": 3,
+   "api": "csp_Local",
+   "searchable": 0,
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_杏吧视频",
+   "name": "成人·杏吧视频",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E6%9D%8F%E5%90%A7%E8%A7%86%E9%A2%91.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "极速资源xx",
+   "name": "成人·极速资源",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod/at/json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "playUrl": "",
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_正妹AV",
+   "name": "成人·正妹AV",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E6%AD%A3%E5%A6%B9av.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "🈲🔞淫岛专场",
+   "name": "成人·淫岛专场",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": {
+    "请求头": "User-Agent$MOBILE_UA",
+    "编码": "UTF-8",
+    "主页url": "https://epy.sxbd2.yachts/cn/home/web",
+    "数组": "默认--cat\"&&thumb||首页--最新发布&&thumb",
+    "标题": "默认--title=\"&&\"||首页--title=\"&&\"",
+    "图片": "默认--data-original=\"&&\"||首页--data-src=\"&&\"",
+    "链接": "默认--href=\"&&\"||首页--href=\"&&\"",
+    "简介": "description\" content=\"&&\"",
+    "搜索模式": "1",
+    "搜索url": "https://epy.sxbd2.yachts/s/%7Bwd%7D/page/%7Bpg%7D.html",
+    "搜索数组": "image-container&&</header>",
+    "搜索标题": "title=\"&&\"",
+    "搜索图片": "data-src=\"&&\"",
+    "搜索链接": "href=\"&&\"",
+    "分类url": "https://epy.sxbd2.yachts/vodtype/%7BcateId%7D-%7BcatePg%7D.html;;z",
+    "分类二次截取": "hulian\">&&</div>",
+    "分类数组": "<a&&/a>",
+    "分类标题": ">&&<",
+    "分类ID": "https://raw.githubusercontent.com/vodtype/&&.html"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar"
+  },
+  {
+   "key": "XMVideoxxx",
+   "name": "成人·熊猫视频",
+   "type": 3,
+   "api": "csp_XMVideo",
+   "filterable": 1,
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/1827140.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "爱豆传媒",
+   "name": "成人·爱豆传媒",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "主页url": "https://rourou.co",
+    "直接播放": "1",
+    "嗅探词": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/index.m3u8#.mp4#m3u8#.m3u8#/tos/#.flv#video/tos",
+    "数组": "class=\"myui-vodlist__box\">&&</div>",
+    "图片": "data-original=\"&&\"",
+    "标题": "title=\"&&\"",
+    "链接": "href=\"&&\"",
+    "分类url": "https://rourou.co/index.php/vod/type/id/%7BcateId%7D/page/%7BcarePg%7D.html",
+    "分类": "麻豆视频$1#中文字幕$2#日本无码$3#日本有码$4#童颜巨乳$5#校园萝莉$6#女优明星$7#角色扮演$8#制服诱惑$9#强奸乱伦$31#AI换脸$32#黑料泄密$33#主播直播$34#国产精品$35#探花视频$36#女同性恋$37#SM调教$38#人妻熟女$40"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_444咖啡",
+   "name": "成人·站点142f",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/444%E5%92%96%E5%95%A1.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "影片库",
+   "name": "成人·站点1b88",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "站名": "影片库lugiao.top",
+    "主页url": "https://you.lugiao12.top",
+    "分类": "国产片商$42#麻豆传媒$43#兔子先生$44#蜜桃传媒$45#精东影业$46#天美传媒$47#星空无限$48#果冻传媒$49#葫芦影业$50#杏吧传媒$51#扣扣传媒$53#SA国际传媒$54#起点传媒$55#中文字幕$56#精品素人$57#高清无码$58#日本有码$59#怀旧AV$60#VR专区$61#AV解说$62#SWAG$63#国产精品$64#网曝门事件$77#国产探花$65#JVID$66#绿帽淫妻$67#国产乱伦$68#美女主播$69#明星淫梦$70#香港三级$71#性世界$73#欧美专区$83#TS人妖$84#日本乱伦$86#精品动漫$74",
+    "分类url": "https://you.lugiao12.top/27wt/index.php/vod/show/by/%7Bby%7D/id/%7BcateId%7D/page/%7BcatePg%7D.html"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_xpath_555",
+   "name": "成人·站点2735",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/555.json",
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
+  },
+  {
+   "key": "13AV",
+   "name": "成人·站点2a2c",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "主页url": "https://13av.com",
+    "过滤词": ".mp4",
+    "数组": "\"col-6 col-sm-4 col-lg-3\"&&\"col-6 col-sm-4 col-lg-3\"",
+    "图片": "data-src=\"&&\"",
+    "标题": "href=\"*\">&&</a>",
+    "副标题": "class=\"label\">&&</span>",
+    "链接": "href=\"&&\"",
+    "简介": "⚠️慢点撸，皮要掉了！！！",
+    "分类url": "https://13av.com/type/%7BcateId%7D/%7BcatePg%7D.html;;z",
+    "分类": "角色剧情$5#直接开啪$6#主奴调教$7#"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_朱古力",
+   "name": "成人·站点32a8",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E6%9C%B1%E5%8F%A4%E5%8A%9B.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_短剧网",
+   "name": "成人·站点3912",
+   "type": 3,
+   "api": "csp_Duanjuw",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/xyq.jar"
+  },
+  {
+   "key": "csp_xpath_飞兔",
+   "name": "成人·站点3fe7",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/feitu.json",
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
+  },
+  {
+   "key": "光速资源x",
+   "name": "成人·站点462e",
+   "type": 1,
+   "api": "https://api.guangsuapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "categories": [
+    "电影",
+    "电视剧",
+    "综艺",
+    "动漫",
+    "动作片",
+    "喜剧片",
+    "爱情片",
+    "科幻片",
+    "剧情片",
+    "恐怖片",
+    "战争片",
+    "大陆剧",
+    "欧美剧",
+    "港澳剧",
+    "韩剧",
+    "动漫电影",
+    "日剧",
+    "台湾剧",
+    "泰剧",
+    "记录片",
+    "伦理片",
+    "体育赛事",
+    "短剧"
+   ],
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "红牛资源x",
+   "name": "成人·站点49f5",
+   "type": 1,
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+   "searchable": 1,
+   "categories": [
+    "动作片",
+    "喜剧片",
+    "爱情片",
+    "科幻片",
+    "恐怖片",
+    "剧情片",
+    "战争片",
+    "国产剧",
+    "港澳剧",
+    "日剧",
+    "欧美剧",
+    "台湾剧",
+    "泰剧",
+    "韩剧",
+    "纪录片",
+    "动漫电影"
+   ],
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_300分类",
+   "name": "成人·站点607b",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/300%E5%88%86%E7%B1%BB.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/Aoki.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "name": "成人·站点6384",
+   "type": 3,
+   "api": "csp_Push",
+   "searchable": 1,
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "PushShare6",
+   "name": "成人·站点6fd3",
+   "type": 3,
+   "api": "csp_PushShare",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/piaoyoulangzi/wuliao/main/mylib/tokenm.json$$$https://raw.githubusercontent.com/piaoyoulangzi/wuliao/main/mylib/%E6%96%B0%E5%BB%BA.txt$$$db$$$1",
+   "jar": "https://github.com/piaoyoulangzi/wuliao/raw/main/pg.jar",
+   "timeout": 60
+  },
+  {
+   "key": "HiPianZhiBox",
+   "name": "成人·站点76f5",
+   "type": 3,
+   "api": "csp_HiPianZhiBo",
+   "filterable": 1,
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/1827140.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_XBPQ_癢癢",
+   "name": "成人·站点800d",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "filterable": 1,
+   "ext": {
+    "分类url": "https://guochan.yangyangtv13.top/index.php/vod/show/id/%7BcateId%7D/page/%7BcatePg%7D.html",
+    "直接播放": "1",
+    "图片": "data-original=\"&&\"",
+    "分类": "自拍偷拍$58#绿帽淫妻$59#国产视频$51#主播大秀$52#抖阴视频$41#网红头条$37#网曝黑料$36#AI换脸$32#女优明星$53#日本无码$39#中文字幕$40#日本有码$38#葫芦影业$48#蜜桃传媒$49#杏吧传媒$50#天美传媒$44"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_XBPQ_伊人",
+   "name": "成人·站点839b",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "filterable": 1,
+   "ext": {
+    "分类url": "https://yiren96.cc/index.php/vod/type/id/%7BcateId%7D/page/%7BcatePg%7D.html;;z",
+    "直接播放": "1",
+    "图片": "src=\"&&\"",
+    "分类": "中文字幕$11#国产视频$4#91精选$33#无码视频$8#欧美视频$5#动漫视频$30#伦理视频$9#精品AV$34#黑料吃瓜$35#AV解说$26#素人搭讪$7#JAV字幕$29#JAV丝袜$28#国产色情$39#高清日本$53#高清国产$54#高清传媒$55#情趣综艺$57#在线短剧$58#精选福利$87"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_XYQHiker_日日撸",
+   "name": "成人·站点8aaa",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E6%97%A5%E6%97%A5%E6%92%B8.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "开车",
+   "name": "成人·站点93b4",
+   "type": 3,
+   "api": "csp_JavBus",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://www.buscdn.art",
+   "jar": "https://gitee.com/jwlangzi/zonghe/raw/master/se/jar/pg0426.jar;md5;55187a60bc1295a55499ece1438436d2",
+   "timeout": 60
+  },
+  {
+   "key": "18AVxxxx",
+   "name": "成人·站点9864",
+   "type": 3,
+   "api": "csp_Eighteen",
+   "searchable": 1,
+   "jar": "https://gitee.com/jwlangzi/zonghe/raw/master/se/custom_spider1.jar",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "陌陌",
+   "name": "成人·站点a12a",
+   "type": 3,
+   "api": "csp_AppYsV2",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://www.kuin.one/api.php/app",
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/dj0.jar"
+  },
+  {
+   "key": "csp_XBPQ_疯猫av",
+   "name": "成人·站点a28a",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "ext": "https://gitee.com/jwlangzi/zonghe/raw/master/se/lib/%E7%96%AF%E7%8C%AB.json",
+   "jar": "https://gitee.com/jwlangzi/zonghe/raw/master/se/jar/hl.jar"
+  },
+  {
+   "key": "黑料x",
+   "name": "成人·站点a56a",
+   "type": 1,
+   "api": "https://www.heiliaozyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_18av",
+   "name": "成人·站点adfc",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/18av.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "色花堂",
+   "name": "成人·站点b329",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E8%89%B2%E8%8A%B1%E5%A0%821.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "AV资源",
+   "name": "成人·站点c278",
+   "type": 1,
+   "api": "https://api.souavzy.vip/api.php/provide/vod/at/json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "快递🔞",
+   "name": "成人·站点c515",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": {
+    "请求头": "User-Agent$MOBILE_UA",
+    "编码": "UTF-8",
+    "主页url": "https://www.xjjkdfw.sbs",
+    "数组": "thumbnail-group clearfix&&</li",
+    "标题": ">&&<",
+    "图片": "original=\"&&\"",
+    "链接": "href=\"&&\"[替换:voddetail>>vodplay#.html>>-1-1.html]",
+    "分类url": "https://www.xjjkdfw.sbs/vodtype/%7BcateId%7D/page/%7BcatePg%7D.html",
+    "分类二次截取": "<div class=\"area\">&&</div",
+    "分类数组": "<a&&/a>",
+    "分类标题": ">&&<",
+    "分类ID": "https://raw.githubusercontent.com/vodtype/&&.html"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar"
+  },
+  {
+   "key": "ppp",
+   "name": "成人·站点c8f8",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "直接播放": "1",
+    "图片": "data-src=\"&&\"",
+    "分类": "中國AV$china-av#日本片商$japan-producer#素人自拍$amateur#中國$china#台灣$taiwan#日本$japan#東南亞$se-asia#韓國$korea#香港$hongkon#Cosplay$cosplay#主播$streamer#主觀視角$first-person-pov#凌辱$bdsm#劇情$drama#多P$threesome#探花$91-tanhua#流出$released#無碼$uncensored#百合$lesbian#野外露出$exhibitionists#OL$office-lady#動漫$ac#古裝$costume#女僕$maid#學生$student#旗袍$cheongsam#獸耳$kemonomimi#瑜伽褲$yoga-pants#真理褲$dolfin-shorts#空姐$flight-attendant#絲襪$pantyhose#護士$nurse#過膝襪$knee-socks",
+    "分类url": "https://ppp.porn/categories/%7BcateId%7D/%7BcatePg%7D"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XBPQ_AV",
+   "name": "成人·站点d6ec",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "ext": {
+    "请求头": "手机",
+    "站名": "AV头等舱",
+    "主页url": "https://avtdc.avtdc.xyz",
+    "数组": "<div class=\\\\\\\"content\\\\\\\">&&</a>",
+    "直接播放": "1",
+    "标题": "title=\\\\\\\"&&\\\\\\\"",
+    "图片": "src=\\\\\\\"&&\\\\\\\"",
+    "免嗅": "1",
+    "搜索url": "https://avtdc.avtdc.xyz/index.php/vod/search/page/%7Bpg%7D/wd/%7Bwd%7D.html",
+    "嗅探词": "https://raw.githubusercontent.com/tvbw/wuliao18/main/.m3u8#.mp4",
+    "分类url": "https://avtdc.avtdc.xyz/index.php/vod/type/id/%7BcateId%7D/page/%7BcatePg%7D.html",
+    "分类数组": "<li&&</li>",
+    "分类标题": ">&&/a>",
+    "分类ID": "https://raw.githubusercontent.com/index.php/vod/type/id/&&.html"
+   },
+   "jar": "https://gitee.com/jwlangzi/zonghe/raw/master/se/Yoursmile.jar"
+  },
+  {
+   "key": "kanav",
+   "name": "成人·站点e743",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "filterable": 1,
+   "ext": {
+    "分类url": "https://kanav.info/index.php/vod/type/id/%7BcateId%7D.html",
+    "分类": "中文字幕$1#日韩有码$2#日韩无码$3#国产AV$4#流出自拍$22#动漫番剧$20"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "狗熊",
+   "name": "成人·站点ea48",
+   "type": 3,
+   "api": "csp_Gxqvlj",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "jar": "https://gitee.com/jwlangzi/zonghe/raw/master/se/jar/pg0426.jar;md5;55187a60bc1295a55499ece1438436d2",
+   "timeout": 60
+  },
+  {
+   "key": "csp_XYQHiker_170av",
+   "name": "成人·站点f15a",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/170av.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "蜜桃屯",
+   "name": "成人·站点f71d",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "数组": "class=\\\\\\\"item&&</div>",
+    "图片": "src=\\\\\\\"&&\\\\\\\"",
+    "标题": "title=\\\\\\\"&&\\\\\\\"",
+    "链接": "href=\\\\\\\"&&\\\\\\\"",
+    "直接播放": "1",
+    "线路标题": "",
+    "播放标题": ">&&</a>",
+    "播放链接": "href=\\\\\\\"&&\\\\\\\"",
+    "分类url": "https://www.okav13.mom/index.php/vod/type/id/%7BcateId%7D/page/%7BcatePg%7D.html",
+    "分类": "国产$1#日韩$2#欧美$3#动漫$4#高清字幕$5"
+   },
+   "jar": "https://github.com/piaoyoulangzi/H-/raw/refs/heads/main/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_xpath_海兔",
+   "name": "成人·站点f8d1",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/haitu.json",
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
+  },
+  {
+   "key": "py_porn",
+   "name": "成人·肉视频[py]",
+   "type": 3,
+   "api": "https://clun.top/js/ss/porn.py",
+   "ext": "",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "色播",
+   "name": "成人·色播直播",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/apiv3756apiv2134%E8%89%B2%E6%92%AD.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "花都影视",
+   "name": "成人·花都影视",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": {
+    "请求头": "User-Agent$MOBILE_UA",
+    "编码": "UTF-8",
+    "分类url": "https://cn.huaduys.org/;;!",
+    "简介": "🍁凯少爷🍁水印广告勿信，谨防诈骗🍁"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_XYQHiker_苹果av",
+   "name": "成人·苹果av",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E8%8B%B9%E6%9E%9Cav.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "视频采集3",
+   "name": "成人·采集视频3",
+   "type": 1,
+   "api": "https://ikunzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "filterable": 0,
+   "categories": [
+    "爽文短剧",
+    "灾难片",
+    "欧美剧",
+    "韩剧",
+    "日剧",
+    "动作片",
+    "喜剧片",
+    "爱情片",
+    "科幻片",
+    "恐怖片",
+    "剧情片",
+    "战争片"
+   ],
+   "quickSearch": 1
+  },
+  {
+   "key": "量子资源x",
+   "name": "成人·量子资源",
+   "type": 1,
+   "api": "https://cj.lziapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "playUrl": "",
+   "categories": [
+    "国产剧",
+    "国产动漫",
+    "泰国剧",
+    "台湾剧",
+    "香港剧",
+    "欧美剧",
+    "韩国剧",
+    "日本剧",
+    "动漫",
+    "体育",
+    "剧情片",
+    "动作片",
+    "爱情片",
+    "喜剧片",
+    "伦理片"
+   ],
+   "filterable": 1
+  },
+  {
+   "key": "csp_KungFu404xx",
+   "name": "成人·阿里｜设置token",
+   "type": 3,
+   "api": "csp_KungFu404",
+   "searchable": 1,
+   "filterable": 0,
+   "ext": "https://127.0.0.1:9978/file/tvfan/token.txt",
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/alisz.jar",
+   "quickSearch": 1
+  },
+  {
+   "key": "配置中心xxxxxxxxxxxx",
+   "name": "成人·阿里｜配置中心",
+   "type": 3,
+   "api": "csp_Config",
+   "searchable": 0,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/PG%E6%8E%A8%E9%80%81.json",
+   "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/mypg.jar",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_xpath_saohuotv",
+   "name": "成人·骚火电影(XP)",
+   "type": 3,
+   "api": "csp_XPath",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/saohuo.json",
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
+  },
+  {
+   "key": "鸡坤资源",
+   "name": "成人·鸡坤资源",
+   "type": 1,
+   "api": "https://jkunzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
+   "key": "csp_XYQHiker_黄色仓库123",
+   "name": "成人·黄色仓库123",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93123.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_黄色仓库la",
+   "name": "成人·黄色仓库啦",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93%E5%95%A6.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "*番号资源",
+   "name": "番号资源",
+   "type": 1,
+   "api": "https://fhapi9.com/api.php/provide/vod",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "csp_XYQHiker_紫色成人",
+   "name": "紫色成人",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E7%B4%AB%E8%89%B2%E6%88%90%E4%BA%BA.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_XYQHiker_酷爱成人网>",
+   "name": "酷爱成人网",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E9%85%B7%E7%88%B1%E6%88%90%E4%BA%BA%E7%BD%91.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "csp_xpath_飞兔成人",
+   "name": "飞兔成人",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/ext/feitucr.json",
+   "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
+  }
+ ],
+ "spider": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar",
+ "lives": [
+  {
+   "name": "LIVE",
+   "url": "https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
+   "type": 0,
+   "epg": "https://epg.51zmt.top:8000/api/diyp/?ch=%7Bname%7D&date=%7Bdate%7D",
+   "logo": "https://live.fanmingming.com/tv/%7Bname%7D.png",
+   "playerType": 1
+  },
+  {
+   "name": "LIVEfl",
+   "url": "https://raw.githubusercontent.com/zeee-u/lzh06/main/fl.m3u",
+   "type": 0,
+   "epg": "https://epg.51zmt.top:8000/api/diyp/?ch=%7Bname%7D&date=%7Bdate%7D",
+   "logo": "https://live.fanmingming.com/tv/%7Bname%7D.png",
+   "playerType": 1
+  },
+  {
+   "name": "YY轮播┃影视公网",
+   "url": "https://sub.ottiptv.cc/yylunbo.m3u",
+   "type": 0,
+   "ua": "okhttp/3.15",
+   "playerType": 1
+  },
+  {
+   "name": "cluntop",
+   "url": "https://clun.top/lib/iptv.m3u",
+   "type": 0
+  },
+  {
+   "name": "cluntop_test",
+   "url": "https://clun.top/lib/iptv_test.m3u",
+   "type": 0
+  },
+  {
+   "name": "国产系列",
+   "url": "https://clun.top/lib/hsck_gc.m3u",
+   "type": 0
+  },
+  {
+   "name": "日韩系列",
+   "url": "https://clun.top/lib/hsck_rh.m3u",
+   "type": 0
+  },
+  {
+   "name": "歌手直播",
+   "url": "https://mgtv.ottiptv.cc/mglist.m3u",
+   "type": 0,
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "虎牙┃一起看公网",
+   "url": "https://sub.ottiptv.cc/huyayqk.m3u",
+   "type": 0,
+   "ua": "okhttp/3.15",
+   "playerType": 1
+  },
+  {
+   "name": "虎牙一起看",
+   "url": "https://ztha.top/TVBox/lib/huyayqk.m3u",
+   "type": 0,
+   "ua": "okHttp/Mod-1.5.0.0",
+   "timeout": 10,
+   "playerType": 2
+  },
+  {
+   "name": "虎牙一起看",
+   "url": "https://java.keai.nyc.mn/https:/raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/%E9%A5%AD%E5%A4%AA%E7%A1%AC/live/huyayqk.m3u",
+   "type": 0,
+   "ua": "okHttp/Mod-1.5.0.0",
+   "timeout": 10,
+   "playerType": 2
+  },
+  {
+   "name": "麻豆视频",
+   "url": "https://clun.top/lib/mdsp.m3u",
+   "type": 0
+  }
+ ]
+}

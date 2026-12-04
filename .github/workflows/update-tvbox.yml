@@ -10,6 +10,8 @@ on:
       - "tvbox/collect.py"
       - "tvbox/upstreams.json"
       - "tvbox/tests/**"
+      - "tvbox/README.md"
+      - "README.md"
       - ".github/workflows/update-tvbox.yml"
 
 permissions:
@@ -30,17 +32,17 @@ jobs:
           python-version: "3.12"
       - name: Run TVBox unit tests
         run: python -m unittest discover -s tvbox/tests -v
-      - name: Collect separate video and live configs
+      - name: Collect TVBox category catalogs
         working-directory: tvbox
         run: python collect.py --min-sites 10
-      - name: Commit changed TVBox configs
+      - name: Commit changed TVBox catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tvbox/tvbox-video.json tvbox/tvbox-live.json tvbox/report.md tvbox/state.json
+          git add tvbox/tvbox-video.json tvbox/tvbox-live.json tvbox/tvbox-audio.json tvbox/tvbox-yellow.json tvbox/tvbox-adult.json tvbox/tvbox-all.json tvbox/tvbox-multi-repo.json tvbox/report.md tvbox/state.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update TVBox video and live configs"
+            git commit -m "Update TVBox category catalogs"
             git push
           else
-            echo "No TVBox config changes to commit."
+            echo "No TVBox catalog changes to commit."
           fi

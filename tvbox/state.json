@@ -1,14 +1,18 @@
 {
- "time": "2026-12-03T16:52:02",
+ "time": "2026-12-04T14:06:37",
  "entries": 131,
- "adult_sources_excluded": 0,
- "adult_sites_blocked": 49,
- "adult_lives_blocked": 8,
- "sites": 98,
- "video": 45,
- "live": [
-  0,
-  11
- ],
- "live_sources": 11
+ "cloud_sources_excluded": 0,
+ "cloud_sites_blocked": 342,
+ "cloud_lives_blocked": 0,
+ "sites": 4387,
+ "categories": {
+  "video": 3869,
+  "live": 167,
+  "audio": 229,
+  "yellow": 3,
+  "adult": 119
+ },
+ "live_sources": 21,
+ "multi_repo": "tvbox-multi-repo.json",
+ "fallback": "tvbox-all.json"
 }

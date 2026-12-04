@@ -1,0 +1,54 @@
+{
+ "name": "黄色资源仓·3站",
+ "sites": [
+  {
+   "key": "麻豆视频",
+   "name": "Aries|麻豆视频",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/%E9%BA%BB%E8%B1%86%E8%A7%86%E9%A2%91.json",
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar"
+  },
+  {
+   "key": "麻豆",
+   "name": "【撸到出血為止！-麻豆】",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "filterable": 1,
+   "ext": {
+    "发布url": "www.njav.sbs",
+    "搜索url": "https://gcmd.cc/index.php/vod/search/page/%7Bpg%7D/wd/%7Bwd%7D.html",
+    "分类": "日本视频$1#麻豆视频$2#国产视频$3",
+    "分类url": "https://gcmd.cc/index.php/vod/show/class/%7Bclass%7D/id/%7BcateId%7D/page/%7BcatePg%7D.html",
+    "直接播放": "1"
+   },
+   "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "麻豆影院",
+   "name": "麻豆┃影院",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": {
+    "请求头": "User-Agent$MOBILE_UA",
+    "编码": "UTF-8",
+    "数组": "<article>&&</article>",
+    "标题": "<cite>&&</cite>",
+    "图片": "data-src=\\\\\\\"&&\\\\\\\"",
+    "链接": "href=\\\\\\\"&&\\\\\\\"",
+    "分类url": "https://mdyy90555231.957081.xyz/index.php/vod/type/id/%7BcateId%7D/page/%7BcatePg%7D.html;;z",
+    "分类": "麻豆传媒$1#高清国产$2#日本无码$3#日本有码$4#中文字幕$5#欧洲无码$6#岛国女优$7#明星换脸$8#美女主播$9#萝莉少女$10#网曝黑料$11#变态调教$12#网红头条$13#极品媚黑$14#激情动漫$15#熟女人妻$16#强奸乱伦$20"
+   },
+   "jar": "https://github.com/piaoyoulangzi/H-/raw/refs/heads/main/xyqxbpq.jar"
+  }
+ ],
+ "spider": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar"
+}
