@@ -1,5 +1,5 @@
 {
- "name": "直播仓·144站",
+ "name": "直播仓·147站",
  "sites": [
   {
    "key": "哔哩合集xxxxxxxxxxx",
@@ -109,7 +109,7 @@
    "quickSearch": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "QQ频道：肥猫宝贝",
    "type": 3,
    "api": "csp_Push",
@@ -120,7 +120,7 @@
    "filterable": 1
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "QQ频道：肥猫宝贝fe61",
    "type": 3,
    "api": "csp_Push",
@@ -184,7 +184,7 @@
    "filterable": 1
   },
   {
-   "key": "豆瓣xxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxx",
    "name": "┃QQ频道：肥猫宝贝┃",
    "type": 3,
    "api": "csp_Douban",
@@ -382,6 +382,16 @@
   },
   {
    "key": "csp_310直播x",
+   "name": "┃看球6e71",
+   "type": 3,
+   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
+   "searchable": 0,
+   "quickSearch": 0,
+   "ext": "https://ysys.lic10.cn/ys/config/js/310%E7%9B%B4%E6%92%AD.js",
+   "filterable": 1
+  },
+  {
+   "key": "csp_310直播xx",
    "name": "┃看球a562",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/libs/js/drpy2.min.js",
@@ -507,7 +517,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_XPath_企鹅体育xxx",
+   "key": "csp_XPath_企鹅体育xxxx",
    "name": "企鹅┃直播",
    "type": 3,
    "api": "csp_XPath",
@@ -518,7 +528,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_XPath_企鹅体育xxxx",
+   "key": "csp_XPath_企鹅体育xxxxx",
    "name": "企鹅┃直播9523",
    "type": 3,
    "api": "csp_XPath",
@@ -529,7 +539,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_XPath_企鹅体育xxxxx",
+   "key": "csp_XPath_企鹅体育xxxxxx",
    "name": "企鹅┃直播e3e8",
    "type": 3,
    "api": "csp_XPath",
@@ -1063,6 +1073,27 @@
    "filterable": 1
   },
   {
+   "key": "alllivexxxxxxx",
+   "name": "直播┃LIVE",
+   "type": 3,
+   "api": "csp_AllliveGuard",
+   "searchable": 0,
+   "quickSearch": 0,
+   "jar": "https://ysys.lic10.cn/ys/config/jar/jar/260831.jar",
+   "filterable": 1
+  },
+  {
+   "key": "看球xxxxxxxx",
+   "name": "看球┃直播",
+   "type": 3,
+   "api": "csp_KanqiuGuard",
+   "searchable": 0,
+   "jar": "https://ysys.lic10.cn/ys/config/jar/jar/260831.jar",
+   "timeout": 15,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "88看球xxxxxxx",
    "name": "看球｜直播",
    "type": 3,
@@ -1084,7 +1115,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/sjc.jar"
   },
   {
-   "key": "csp_310直播xx",
+   "key": "csp_310直播xxx",
    "name": "站点2d88",
    "type": 3,
    "api": "https://gitlab.com/fantaiying/ext/-/raw/main/drpy2.min.js",
@@ -1094,7 +1125,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_310直播xxx",
+   "key": "csp_310直播xxxx",
    "name": "站点3702",
    "type": 3,
    "api": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/drpy2.min.js",
@@ -1116,7 +1147,7 @@
    "filterable": 1
   },
   {
-   "key": "csp_310直播xxxx",
+   "key": "csp_310直播xxxxx",
    "name": "站点5b95",
    "type": 3,
    "api": "https://gitlab.com/fantaiying/ext/-/raw/main/drpy2.min.js",
@@ -1149,7 +1180,7 @@
    "filterable": 1
   },
   {
-   "key": "alllivexxxxxxx",
+   "key": "alllivexxxxxxxx",
    "name": "站点e2ee",
    "type": 3,
    "api": "csp_AllliveGuard",
@@ -1559,11 +1590,6 @@
    "type": 0
   },
   {
-   "name": "cluntop_test",
-   "url": "https://clun.top/lib/iptv_test.m3u",
-   "type": 0
-  },
-  {
    "name": "gambiarras",
    "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
    "type": 0
@@ -1599,8 +1625,8 @@
    "logo": "https://epg.112114.xyz/logo/%7Bname%7D.png"
   },
   {
-   "name": "②备用·国内加速镜像",
-   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+   "name": "①家里电视·移动内网极速",
+   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
    "type": 0,
    "playerType": 1
   },

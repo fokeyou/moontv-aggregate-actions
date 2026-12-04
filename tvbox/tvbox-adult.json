@@ -1,5 +1,5 @@
 {
- "name": "成人资源仓·769站",
+ "name": "成人资源仓·778站",
  "sites": [
   {
    "key": "csp_XYQHiker_airav",
@@ -313,6 +313,16 @@
    "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar"
   },
   {
+   "key": "MissAV",
+   "name": "MissAV",
+   "type": 3,
+   "api": "csp_Miss",
+   "searchable": 1,
+   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/jar/pg23a94bb_upgraded.jar;md5;7c8f662c4d1ed4351e02691c15ed24a2",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "csp_XYQHiker_missav.app",
    "name": "MissAV.app",
    "type": 3,
@@ -322,16 +332,6 @@
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/missav.app.json",
    "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
-  },
-  {
-   "key": "MissAV",
-   "name": "MissAV4eb6",
-   "type": 3,
-   "api": "csp_Miss",
-   "searchable": 1,
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/jar/pg23a94bb_upgraded.jar;md5;7c8f662c4d1ed4351e02691c15ed24a2",
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "MissAVx",
@@ -396,20 +396,20 @@
   },
   {
    "key": "drpy_js_Missav",
-   "name": "Missav",
+   "name": "Missav82ca",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/lib/drpy2.min.js",
-   "ext": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/js/Missav.js",
+   "api": "https://raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
+   "ext": "https://raw.githubusercontent.com/qist/tvbox/master/js/Missav.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
   },
   {
    "key": "drpy_js_Missavx",
-   "name": "Missav82ca",
+   "name": "Missave011",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
-   "ext": "https://raw.githubusercontent.com/qist/tvbox/master/js/Missav.js",
+   "api": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/lib/drpy2.min.js",
+   "ext": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/js/Missav.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -1612,6 +1612,16 @@
    "filterable": 1
   },
   {
+   "key": "TV121",
+   "name": "成人·TV121",
+   "type": 3,
+   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
+   "ext": "https://ysys.lic10.cn/ys/config/js/TV121.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "TVB云播xxx",
    "name": "成人·TVB云播",
    "type": 3,
@@ -2315,7 +2325,7 @@
    "filterable": 1
   },
   {
-   "key": "苹果xxxxxxxxxxxxx",
+   "key": "苹果xxxxxxxxxxxxxx",
    "name": "成人·┃小苹果┃IJK",
    "type": 3,
    "api": "csp_LiteApple",
@@ -2372,7 +2382,7 @@
    "ext": "https://raw.liucn.cc/box/libs/js/%E5%A4%A7%E5%B8%88%E5%85%84%E5%BD%B1%E8%A7%86.js"
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·┃手机┃推送",
    "type": 3,
    "api": "csp_Push",
@@ -2559,6 +2569,16 @@
    "filterable": 1,
    "ext": "https://raw.liucn.cc/box/libs/hccx/nkvod.json",
    "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar"
+  },
+  {
+   "key": "mf",
+   "name": "成人·┃耐菲┃影视",
+   "type": 3,
+   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://ysys.lic10.cn/ys/config/js/%E9%B8%AD%E5%A5%88%E9%A3%9E.js"
   },
   {
    "key": "csp_视觉",
@@ -3160,7 +3180,7 @@
    "filterable": 1
   },
   {
-   "key": "dr_兔小贝xxxxxxxxxx",
+   "key": "dr_兔小贝xxxxxxxxxxx",
    "name": "成人·儿童┃启蒙",
    "type": 3,
    "api": "https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js",
@@ -3254,7 +3274,7 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
-   "key": "88x",
+   "key": "88xx",
    "name": "成人·八八┃看球",
    "type": 3,
    "api": "csp_Sir88Guard",
@@ -3298,7 +3318,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/sjc.jar"
   },
   {
-   "key": "豆瓣xxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxx",
    "name": "成人·关注公众号乐哥影视",
    "type": 3,
    "api": "csp_Douban",
@@ -3447,6 +3467,54 @@
    "searchable": 1
   },
   {
+   "key": "无水印采集",
+   "name": "成人·分享纯净",
+   "type": 1,
+   "api": "https://api.wsyzy.net/api.php/provide/vod/?ac=list",
+   "categories": [
+    "国产剧",
+    "欧美剧",
+    "香港剧",
+    "韩剧",
+    "台湾剧",
+    "台湾剧",
+    "日剧",
+    "海外剧",
+    "泰剧",
+    "动作片",
+    "喜剧片",
+    "科幻片",
+    "恐怖片",
+    "爱情片",
+    "剧情片",
+    "惊悚片",
+    "战争片",
+    "动漫电影",
+    "国产动漫",
+    "日韩动漫",
+    "欧美动漫",
+    "年代穿越",
+    "反转爽剧",
+    "古装仙侠",
+    "现代都市",
+    "女频恋爱",
+    "漫剧",
+    "擦边短剧",
+    "有声动漫",
+    "大陆综艺",
+    "日韩综艺",
+    "港台综艺",
+    "欧美综艺",
+    "港台×X",
+    "韩国××",
+    "日本×X",
+    "西方X×"
+   ],
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "小蜜蜂",
    "name": "成人·分享蜜蜂",
    "type": 3,
@@ -3465,7 +3533,7 @@
    "filterable": 1
   },
   {
-   "key": "豆瓣xxxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxxx",
    "name": "成人·分享豆瓣",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
@@ -3475,7 +3543,7 @@
    "ext": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/JS/%E5%88%86%E4%BA%ABdouban.js"
   },
   {
-   "key": "豆瓣xxxxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxxxx",
    "name": "成人·分享豆瓣432e",
    "type": 3,
    "api": "https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
@@ -3524,7 +3592,7 @@
    "filterable": 1
   },
   {
-   "key": "初中课堂xxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "初中课堂xxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·初中┃课堂",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -3537,7 +3605,7 @@
    "filterable": 1
   },
   {
-   "key": "剧圈xx",
+   "key": "剧圈xxx",
    "name": "成人·剧圈┃多线",
    "type": 3,
    "api": "csp_AppSxGuard",
@@ -3610,7 +3678,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_去看吧x",
+   "key": "drpy_js_去看吧",
    "name": "成人·动漫|去看吧[js]",
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
@@ -3720,8 +3788,18 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_去看吧xx",
+   "key": "drpy_js_去看吧x",
    "name": "成人·动漫•去看吧",
+   "type": 3,
+   "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
+   "ext": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8E%BB%E7%9C%8B%E5%90%A7.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_去看吧xx",
+   "name": "成人·动漫•去看吧49dd",
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/lib/drpy2.min.js",
    "ext": "https://qist.wyfc.qzz.io/js/%E5%8E%BB%E7%9C%8B%E5%90%A7.js",
@@ -3773,7 +3851,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
-   "key": "厂长xxxxxxxxxxxx",
+   "key": "厂长xxxxxxxxxxxxx",
    "name": "成人·厂长┃秒播",
    "type": 3,
    "api": "csp_NewCzGuard",
@@ -3817,7 +3895,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
-   "key": "原创xxxxxx",
+   "key": "原创xxxxxxx",
    "name": "成人·原创┃秒播",
    "type": 3,
    "api": "csp_YCyzGuard",
@@ -3940,7 +4018,7 @@
    "filterable": 1
   },
   {
-   "key": "Bilixxxxxxxxxx",
+   "key": "Bilixxxxxxxxxxx",
    "name": "成人·哔哔┃合集",
    "type": 3,
    "api": "csp_Bili",
@@ -3951,7 +4029,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxxxx",
+   "key": "Biliychxxxxxxxxx",
    "name": "成人·哔哔┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -3962,7 +4040,7 @@
    "filterable": 1
   },
   {
-   "key": "Bilixxxxxxxxxxx",
+   "key": "Bilixxxxxxxxxxxx",
    "name": "成人·哔哔合集┃弹幕",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -3975,7 +4053,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxxxxx",
+   "key": "Biliychxxxxxxxxxx",
    "name": "成人·哔哔演唱会┃弹幕",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -4156,7 +4234,7 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
-   "key": "奥特xxxx",
+   "key": "奥特xxxxx",
    "name": "成人·奥特┃多线",
    "type": 3,
    "api": "csp_AueteGuard",
@@ -4218,20 +4296,20 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
-   "key": "妮可",
+   "key": "妮可动漫",
    "name": "成人·妮可动漫",
    "type": 3,
-   "api": "https://www.yingm.cc/dm/js/drpy2.min.js",
+   "api": "https://www.yingm.cc/dm/js/drpy.min.js",
    "ext": "https://www.yingm.cc/dm/js/%E5%A6%AE%E5%8F%AF%E5%8A%A8%E6%BC%AB.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
   },
   {
-   "key": "妮可动漫",
-   "name": "成人·妮可动漫e7b6",
+   "key": "妮可",
+   "name": "成人·妮可动漫2c19",
    "type": 3,
-   "api": "https://www.yingm.cc/dm/js/drpy.min.js",
+   "api": "https://www.yingm.cc/dm/js/drpy2.min.js",
    "ext": "https://www.yingm.cc/dm/js/%E5%A6%AE%E5%8F%AF%E5%8A%A8%E6%BC%AB.js",
    "searchable": 1,
    "quickSearch": 1,
@@ -4300,7 +4378,7 @@
    "filterable": 1
   },
   {
-   "key": "小学课堂xxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "小学课堂xxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·小学┃课堂",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -4356,7 +4434,7 @@
    "ext": ""
   },
   {
-   "key": "少儿教育xxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "少儿教育xxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·少儿┃教育",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -4710,6 +4788,16 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_奈飞狗[V2]x",
+   "name": "成人·影视|奈飞狗[V2]afcc",
+   "type": 3,
+   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
+   "ext": "https://ysys.lic10.cn/ys/config/js/%E5%A5%88%E9%A3%9E%E7%8B%97%5BV2%5D.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "drpy_js_子子影视",
    "name": "成人·影视|子子影视[js]",
    "type": 3,
@@ -4850,51 +4938,6 @@
    "filterable": 1
   },
   {
-   "key": "极速资源",
-   "name": "成人·影视|极速[直连]",
-   "type": 1,
-   "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "header": {
-    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1"
-   },
-   "categories": [
-    "欧美剧",
-    "香港剧",
-    "韩剧",
-    "日剧",
-    "马泰剧",
-    "动作片",
-    "爱情片",
-    "喜剧片",
-    "科幻片",
-    "恐怖片",
-    "剧情片",
-    "战争片",
-    "记录片",
-    "动漫",
-    "内地剧",
-    "动画片",
-    "中国动漫",
-    "日本动漫",
-    " 欧美动漫",
-    "综艺",
-    "台湾剧",
-    "体育赛事",
-    "大陆综艺",
-    "日韩综艺",
-    "港台综艺",
-    "欧美综艺",
-    "灾难片",
-    "悬疑片",
-    "犯罪片",
-    "奇幻片",
-    "短剧"
-   ],
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "drpy_js_热播之家",
    "name": "成人·影视|热播之家[js]",
    "type": 3,
@@ -4999,6 +5042,16 @@
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E7%B4%A0%E7%99%BD%E7%99%BD.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_网飞.TVx",
+   "name": "成人·影视|网飞.TV[js]",
+   "type": 3,
+   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
+   "ext": "https://ysys.lic10.cn/ys/config/js/%E7%BD%91%E9%A3%9E.TV.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -5271,7 +5324,7 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·手机┃推送",
    "type": 3,
    "api": "csp_AweSomeGuard",
@@ -5285,7 +5338,7 @@
    "quickSearch": 1
   },
   {
-   "key": "看球xxxxxxxx",
+   "key": "看球xxxxxxxxx",
    "name": "成人·手机┃看球",
    "type": 3,
    "api": "csp_KanqiuGuard",
@@ -5317,41 +5370,6 @@
    "filterable": 1
   },
   {
-   "key": "火狐xx",
-   "name": "成人·挺好69【2024/3/20】",
-   "type": 1,
-   "api": "https://hhzyapi.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1,
-   "categories": [
-    "内地剧",
-    "动作片",
-    "科幻片",
-    "战争片",
-    "喜剧片",
-    "爱情片",
-    "恐怖片",
-    "犯罪片",
-    "剧情片",
-    "冒险片",
-    "记录片",
-    "韩剧",
-    "香港剧",
-    "台湾剧",
-    "欧美剧",
-    "日剧",
-    "马泰剧",
-    "体育赛事",
-    "综艺",
-    "动画片",
-    "中国动漫",
-    "日本动漫",
-    "欧美动漫",
-    "伦理片"
-   ]
-  },
-  {
    "key": "drpy_js_磁力熊搜索",
    "name": "成人·搜索|磁力熊[js]",
    "type": 3,
@@ -5362,7 +5380,7 @@
    "filterable": 1
   },
   {
-   "key": "豆瓣xxxxxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxxxxx",
    "name": "成人·搜索|豆瓣[jar]",
    "type": 3,
    "api": "csp_Douban",
@@ -5415,7 +5433,7 @@
    "filterable": 1
   },
   {
-   "key": "文采xxxxxxxxxx",
+   "key": "文采xxxxxxxxxxx",
    "name": "成人·文采┃秒播",
    "type": 3,
    "api": "csp_JpysGuard",
@@ -5544,7 +5562,7 @@
    "filterable": 1
   },
   {
-   "key": "新6Vxxxxxxxxxxxxx",
+   "key": "新6Vxxxxxxxxxxxxxx",
    "name": "成人·新6V┃磁力",
    "type": 3,
    "api": "csp_SixVGuard",
@@ -5554,44 +5572,6 @@
    "jar": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
    "timeout": 10,
    "filterable": 1
-  },
-  {
-   "key": "csp_xml_新浪",
-   "name": "成人·新浪资源",
-   "type": 1,
-   "api": "https://api.xinlangapi.com/xinlangapi.php/provide//vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "categories": [
-    "动作片",
-    "喜剧片",
-    "科幻片",
-    "恐怖片",
-    "爱情片",
-    "剧情片",
-    "战争片",
-    "纪录片",
-    "动漫电影",
-    "大陆剧",
-    "欧美剧",
-    "港澳剧",
-    "韩剧",
-    "台湾剧",
-    "日剧",
-    "海外剧",
-    "泰剧",
-    "体育",
-    "国产动漫",
-    "日韩动漫",
-    "欧美动漫",
-    "港台动漫",
-    "海外动漫",
-    "大陆综艺",
-    "港台综艺",
-    "日韩综艺",
-    "欧美综艺"
-   ]
   },
   {
    "key": "无尽",
@@ -5668,7 +5648,7 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
-   "key": "Anime1xxxx",
+   "key": "Anime1xxxxx",
    "name": "成人·日本┃动漫",
    "type": 3,
    "api": "csp_Anime1Guard",
@@ -5800,15 +5780,6 @@
    ]
   },
   {
-   "key": "最大资源",
-   "name": "成人·最大资源",
-   "type": 1,
-   "api": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "有声小说jsx",
    "name": "成人·有声┃小说",
    "type": 3,
@@ -5836,6 +5807,16 @@
    "searchable": 0,
    "quickSearch": 0,
    "ext": "https://raw.liucn.cc/box/libs/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
+   "filterable": 1
+  },
+  {
+   "key": "有声小说jsxxxx",
+   "name": "成人·有声┃小说86f8",
+   "type": 3,
+   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
+   "searchable": 0,
+   "quickSearch": 0,
+   "ext": "https://ysys.lic10.cn/ys/config/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js",
    "filterable": 1
   },
   {
@@ -5902,6 +5883,15 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
+   "key": "jszy",
+   "name": "成人·极速资源",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "py_maple",
    "name": "成人·枫叶[py]",
    "type": 3,
@@ -5952,7 +5942,7 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
-   "key": "比特xxxxxxxx",
+   "key": "比特xxxxxxxxx",
    "name": "成人·比特┃秒播",
    "type": 3,
    "api": "csp_BttwooGuard",
@@ -6101,7 +6091,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
-   "key": "热播xxxxxxxxxx",
+   "key": "热播xxxxxxxxxxx",
    "name": "成人·热播┃多线",
    "type": 3,
    "api": "csp_AppTTGuard",
@@ -6222,6 +6212,15 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
+   "key": "爱蛋资源",
+   "name": "成人·爱蛋资源",
+   "type": 1,
+   "api": "https://lovedan.net/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "爱豆传媒",
    "name": "成人·爱豆传媒",
    "type": 3,
@@ -6263,7 +6262,7 @@
    "filterable": 1
   },
   {
-   "key": "玩偶xxxxxxxxxxxxxxxxx",
+   "key": "玩偶xxxxxxxxxxxxxxxxxx",
    "name": "成人·玩偶哥哥┃4K弹幕",
    "type": 3,
    "api": "csp_WoGGGuard",
@@ -6277,7 +6276,7 @@
    "filterable": 1
   },
   {
-   "key": "玩偶xxxxxxxxxxxxxxxxxx",
+   "key": "玩偶xxxxxxxxxxxxxxxxxxx",
    "name": "成人·玩偶姐姐",
    "type": 3,
    "api": "csp_Doll",
@@ -6617,7 +6616,7 @@
    "jar": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
   },
   {
-   "key": "厂长xxxxxxxxxxxxx",
+   "key": "厂长xxxxxxxxxxxxxx",
    "name": "成人·站点0ce7",
    "type": 3,
    "api": "csp_XBPQ",
@@ -6853,7 +6852,7 @@
    "jar": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/lib/xyq.jar"
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·站点3a88",
    "type": 3,
    "api": "csp_Push",
@@ -6919,7 +6918,7 @@
    "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
   },
   {
-   "key": "豆瓣xxxxxxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxxxxxx",
    "name": "成人·站点409d",
    "type": 3,
    "api": "https://raw.githubusercontent.com/1771245847/TvBox/master/js/drpy2.min.js",
@@ -6929,7 +6928,7 @@
    "ext": "https://raw.githubusercontent.com/1771245847/TvBox/master/js/douban.js"
   },
   {
-   "key": "玩偶xxxxxxxxxxxxxxxxxxx",
+   "key": "玩偶xxxxxxxxxxxxxxxxxxxx",
    "name": "成人·站点43d4",
    "type": 3,
    "api": "csp_Doll",
@@ -7119,7 +7118,7 @@
    "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar"
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·站点6384",
    "type": 3,
    "api": "csp_Push",
@@ -7374,6 +7373,39 @@
    "filterable": 1
   },
   {
+   "key": "极速资源",
+   "name": "成人·站点8819",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "categories": [
+    "日剧",
+    "马泰剧",
+    "内地剧",
+    "欧美剧",
+    "香港剧",
+    "韩剧",
+    "台湾剧",
+    "恐怖片",
+    "动画片",
+    "剧情片",
+    "战争片",
+    "动作片",
+    "记录片",
+    "爱情片",
+    "喜剧片",
+    "科幻片",
+    "灾难片",
+    "悬疑片",
+    "犯罪片",
+    "中国动漫",
+    "日本动漫",
+    "欧美动漫"
+   ],
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "樱花",
    "name": "成人·站点8984",
    "type": 1,
@@ -7445,7 +7477,7 @@
    "timeout": 60
   },
   {
-   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "key": "push_agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "name": "成人·站点944b",
    "type": 3,
    "api": "csp_Push",
@@ -7702,6 +7734,15 @@
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/18av.json",
    "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
+  },
+  {
+   "key": "无尽x",
+   "name": "成人·站点af40",
+   "type": 1,
+   "api": "https://api.wujinapi.net/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "在线之家x",
@@ -7977,7 +8018,7 @@
    "timeout": 60
   },
   {
-   "key": "豆瓣xxxxxxxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxxxxxxx",
    "name": "成人·站点eaaa",
    "type": 3,
    "api": "csp_Douban",
@@ -8158,7 +8199,7 @@
    "quickSearch": 1
   },
   {
-   "key": "糯米xxxxxxxxxx",
+   "key": "糯米xxxxxxxxxxx",
    "name": "成人·糯米┃多线",
    "type": 3,
    "api": "csp_NmyswvGuard",
@@ -8167,35 +8208,6 @@
    "jar": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
    "timeout": 15,
    "filterable": 1
-  },
-  {
-   "key": "索尼采集",
-   "name": "成人·索尼影视",
-   "type": 1,
-   "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1,
-   "playUrl": "",
-   "categories": [
-    "伦理片",
-    "科幻片",
-    "动作片",
-    "恐怖片",
-    "纪录片",
-    "爱情片",
-    "战争片",
-    "剧情片",
-    "喜剧片",
-    "大陆剧",
-    "港澳剧",
-    "台湾剧",
-    "欧美剧",
-    "动漫电影",
-    "韩剧",
-    "日剧",
-    "泰剧"
-   ]
   },
   {
    "key": "py_hongguo",
@@ -8497,6 +8509,15 @@
    "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
   },
   {
+   "key": "茅台资源",
+   "name": "成人·茅台┃影视",
+   "type": 1,
+   "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "茅台影视",
    "name": "成人·茅台影视",
    "type": 1,
@@ -8517,7 +8538,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
-   "key": "荐片xxxxxxxxxxxxxxxxxxx",
+   "key": "荐片xxxxxxxxxxxxxxxxxxxx",
    "name": "成人·荐片┃P2P",
    "type": 3,
    "api": "csp_JPJGuard",
@@ -9274,7 +9295,7 @@
    "filterable": 1
   },
   {
-   "key": "豆瓣xxxxxxxxxxxxxxxxx",
+   "key": "豆瓣xxxxxxxxxxxxxxxxxx",
    "name": "成人·豆瓣┃首页",
    "type": 3,
    "api": "csp_Douban",
@@ -9313,6 +9334,15 @@
    "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.liucn.cc/box/libs/js/bear.js"
+  },
+  {
+   "key": "360资源ZZ",
+   "name": "成人·资源ZZ",
+   "type": 1,
+   "api": "https://360zyzz.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "PushSharexxx",
@@ -9930,7 +9960,7 @@
    "jar": "https://github.com/lemonguo121/BoxRes/raw/main/Myuse/lib/fm.jar"
   },
   {
-   "key": "高中教育xxxxxxxxxxxxxx",
+   "key": "高中教育xxxxxxxxxxxxxxx",
    "name": "成人·高中┃课堂",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -10029,6 +10059,15 @@
   },
   {
    "key": "魔都资源",
+   "name": "成人·魔都┃影视",
+   "type": 1,
+   "api": "https://www.mdzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "魔都资源x",
    "name": "成人·魔都资源",
    "type": 1,
    "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
@@ -10278,6 +10317,11 @@
    "type": 0
   },
   {
+   "name": "cluntop_test",
+   "url": "https://clun.top/lib/iptv_test.m3u",
+   "type": 0
+  },
+  {
    "name": "国产系列",
    "url": "https://clun.top/lib/hsck_gc.m3u",
    "type": 0
@@ -10293,11 +10337,6 @@
    "type": 0,
    "timeout": 10,
    "playerType": 2
-  },
-  {
-   "name": "欧美直播",
-   "url": "https://clun.top/lib/omzb.m3u",
-   "type": 0
   },
   {
    "name": "歌手直播",

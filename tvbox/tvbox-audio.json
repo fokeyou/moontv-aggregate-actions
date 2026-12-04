@@ -1,5 +1,5 @@
 {
- "name": "听书音频仓·206站",
+ "name": "听书音频仓·208站",
  "sites": [
   {
    "key": "Biliychxxxx",
@@ -769,6 +769,16 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_喜马拉雅x",
+   "name": "听书|喜马拉雅[js]",
+   "type": 3,
+   "api": "https://ysys.lic10.cn/ys/config/api/drpy2.min.js",
+   "ext": "https://ysys.lic10.cn/ys/config/js/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "drpy_js_海洋听书",
    "name": "听书|海洋听书[js]",
    "type": 3,
@@ -1234,6 +1244,17 @@
     "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt"
    },
    "jar": "https://oss4liview.moji.com/thd_file/2026/12/03/7261b9feb04150d583764fcbcfa82438.jpg;md5;8a3dc5169479659aff3d1ed391fff549"
+  },
+  {
+   "key": "Biliychxxxxxxxx",
+   "name": "哔哩哔哩┃歌曲",
+   "type": 3,
+   "api": "csp_Bili",
+   "searchable": 1,
+   "quickSearch": 0,
+   "ext": "https://ysys.lic10.cn/ys/config/js/biliych.json",
+   "jar": "https://ysys.lic10.cn/ys/config/jar/jar/260831.jar",
+   "filterable": 1
   },
   {
    "key": "哔哩哔哩听书xxxxxx",
