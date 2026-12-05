@@ -2,7 +2,7 @@
  "name": "听书音频仓·200站",
  "sites": [
   {
-   "key": "Biliychxxxx",
+   "key": "Biliychxxx",
    "name": "Bili歌曲",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -76,7 +76,7 @@
    "filterable": 1
   },
   {
-   "key": "Yinyuetaix",
+   "key": "Yinyuetai",
    "name": "MV|音悦台[jar]",
    "type": 3,
    "api": "csp_Yinyuetai",
@@ -362,7 +362,7 @@
    "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar"
   },
   {
-   "key": "酷狗xx",
+   "key": "酷狗x",
    "name": "┃酷狗┃音乐",
    "type": 3,
    "api": "csp_Kugou",
@@ -380,7 +380,7 @@
    "filterable": 1
   },
   {
-   "key": "酷狗xxx",
+   "key": "酷狗xx",
    "name": "┃酷狗┃音乐c981",
    "type": 3,
    "api": "csp_Kugou",
@@ -398,7 +398,7 @@
    "filterable": 1
   },
   {
-   "key": "酷狗xxxx",
+   "key": "酷狗xxx",
    "name": "┃酷狗┃音乐f05a",
    "type": 3,
    "api": "csp_Kugou",
@@ -990,7 +990,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxx",
+   "key": "Biliychxxxx",
    "name": "哔哔┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -1001,7 +1001,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxx",
+   "key": "Biliychxxxxx",
    "name": "哔哔┃歌曲8eb2",
    "type": 3,
    "api": "csp_Bili",
@@ -1012,7 +1012,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxxx",
+   "key": "Biliychxxxxxx",
    "name": "哔哔┃歌曲a5f1",
    "type": 3,
    "api": "csp_Bili",
@@ -1246,7 +1246,7 @@
    "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a"
   },
   {
-   "key": "Biliychxxxxxxxx",
+   "key": "Biliychxxxxxxx",
    "name": "哔哩哔哩┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -1894,19 +1894,19 @@
    "key": "drpy_js_蜻蜓FMxxxxx",
    "name": "蜻蜓FM[js]",
    "type": 3,
-   "api": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/lib/drpy2.min.js",
+   "api": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/lib/drpy2.min.js",
    "quickSearch": 0,
-   "ext": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/js/%E8%9C%BB%E8%9C%93FM.js",
+   "ext": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/js/%E8%9C%BB%E8%9C%93FM.js",
    "searchable": 1,
    "filterable": 1
   },
   {
    "key": "drpy_js_蜻蜓FMxxxxxx",
-   "name": "蜻蜓FM[js]b81c",
+   "name": "蜻蜓FM[js]7333",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/lib/drpy2.min.js",
+   "api": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/lib/drpy2.min.js",
    "quickSearch": 0,
-   "ext": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/js/%E8%9C%BB%E8%9C%93FM.js",
+   "ext": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/js/%E8%9C%BB%E8%9C%93FM.js",
    "searchable": 1,
    "filterable": 1
   },
@@ -2053,7 +2053,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
-   "key": "Yinyuetaixx",
+   "key": "Yinyuetaix",
    "name": "音悦台┃音乐┃MV",
    "type": 3,
    "api": "csp_Yinyuetai",
@@ -2063,7 +2063,7 @@
    "filterable": 1
   },
   {
-   "key": "Yinyuetaixxx",
+   "key": "Yinyuetaixx",
    "name": "音悦台┃音乐┃MVb969",
    "type": 3,
    "api": "csp_Yinyuetai",
@@ -2113,7 +2113,7 @@
    "filterable": 1
   },
   {
-   "key": "酷狗xxxxx",
+   "key": "酷狗xxxx",
    "name": "音频|酷狗[jar]",
    "type": 3,
    "api": "csp_Kugou",
