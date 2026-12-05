@@ -1,15 +1,15 @@
 {
  "urls": [
   {
-   "name": "影视仓·3157站",
+   "name": "影视仓·3097站",
    "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-video.json"
   },
   {
-   "name": "直播仓·1326台/10116线路",
+   "name": "直播仓·1324台/10263线路",
    "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-live.json"
   },
   {
-   "name": "听书音频仓·208站",
+   "name": "听书音频仓·200站",
    "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-audio.json"
   }
  ]
