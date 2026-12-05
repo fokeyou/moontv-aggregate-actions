@@ -2,6 +2,8 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from collections import Counter
 from pathlib import Path
 from unittest import mock
@@ -9,6 +11,13 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import collect  # noqa: E402
+
+
+def set_fresh_live_headers(response):
+    now = datetime.now(timezone.utc)
+    collect.LIVE_SCAN_NOW = now
+    response.headers = {"Last-Modified": format_datetime(now - timedelta(days=1))}
+    return response
 
 
 class ClassificationTests(unittest.TestCase):
@@ -180,6 +189,7 @@ class ClassificationTests(unittest.TestCase):
         response.status = 200
         response.geturl.return_value = source_url
         response.read.return_value = b"#EXTM3U\n#EXTINF:-1,NSFW\nhttps://example.test/nsfw.m3u\n"
+        set_fresh_live_headers(response)
         with mock.patch.object(collect.urllib.request, "urlopen", return_value=response):
             self.assertEqual(collect.check_live(source_url), (False, []))
         self.assertIn(source_url, collect.LIVE_ADULT)
@@ -598,6 +608,18 @@ class OutputTests(unittest.TestCase):
         response.status = 200
         response.read.return_value = json.dumps({"class": [{"type_name": "伦理片"}],
                                                 "list": [{"vod_name": "普通片名"}]}).encode("utf-8")
+        def fake_check_live(url, *_args):
+            if "mixed" in url:
+                return True, ["NSFW"]
+            channel = {"name": "CCTV-1综合频道", "url": "https://stream.example.test/cctv1.m3u8",
+                       "group": "央视"}
+            collect.LIVE_PLAYLISTS[url] = {
+                "channels": [channel], "freshness": {"updated_at": collect.LIVE_SCAN_NOW.isoformat(),
+                                                       "evidence": "http-last-modified"},
+                "final_url": url, "parsed_addresses": 1,
+            }
+            return True, [channel["name"]]
+
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)
             cfg = out / "upstreams.json"
@@ -610,13 +632,13 @@ class OutputTests(unittest.TestCase):
                     mock.patch.object(collect, "check_jar", return_value=True), \
                     mock.patch.object(collect.urllib.request, "urlopen", return_value=response), \
                     mock.patch.object(collect, "rule_is_adult", side_effect=lambda u, *args: u.endswith("hidden.py")), \
-                    mock.patch.object(collect, "check_live", side_effect=lambda u, *args: (True, ["NSFW"] if "mixed" in u else ["CCTV-1"])):
+                    mock.patch.object(collect, "check_live", side_effect=fake_check_live):
                 collect.main()
             video = json.loads((out / "tvbox-video.json").read_text(encoding="utf-8"))
             live = json.loads((out / "tvbox-live.json").read_text(encoding="utf-8"))
             fallback = json.loads((out / "tvbox-all.json").read_text(encoding="utf-8"))
             self.assertEqual({s["key"] for s in video["sites"]}, {"ordinary"})
-            self.assertEqual([l["url"] for l in live.get("lives", [])], ["https://example.test/live.m3u"])
+            self.assertEqual([l["url"] for l in live.get("lives", [])], [collect.LIVE_M3U_URL])
             self.assertEqual({s["key"] for s in fallback["sites"]}, {"ordinary"})
             self.assertFalse(any(collect.is_adult_site(s) for s in fallback["sites"]))
             self.assertFalse((out / "tvbox-adult.json").exists())

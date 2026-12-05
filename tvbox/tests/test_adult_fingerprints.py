@@ -2,12 +2,29 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import collect  # noqa: E402
+
+
+def set_fresh_last_modified(response):
+    now = datetime.now(timezone.utc)
+    collect.LIVE_SCAN_NOW = now
+    response.headers = {"Last-Modified": format_datetime(now - timedelta(days=1))}
+    return response
+
+
+CHINESE_TEST_CHANNELS = (
+    "CCTV1", "CCTV-4国际中文", "CCTV5+体育赛事HD", "CCTV4K", "CCTV8K", "CETV-1",
+    "中国教育电视台一套", "CCTV风云足球", "北京新闻综合", "上海新闻综合", "湖南卫视",
+    "深圳卫视", "东方卫视", "金鹰卡通", "廣東珠江", "北京文艺", "江苏城市",
+    "鳳凰中文台", "凤凰资讯", "TVB翡翠台",
+)
 
 
 class AdultFingerprintTests(unittest.TestCase):
@@ -130,14 +147,25 @@ class AdultFingerprintTests(unittest.TestCase):
     def run_fixture(self, config, out, payload, fetch=None):
         args = ["collect.py", "--config", str(config), "--out", str(out), "--workers", "1",
                 "--min-sites", "1"]
-        names = [f"CCTV频道{i}" for i in range(20)]
+        names = ["CCTV-1综合频道"]
+
+        def checked_live(url, *_args, **_kwargs):
+            channel = {"name": names[0], "url": f"https://streams.example.test/{len(collect.LIVE_PLAYLISTS) + 1}.m3u8",
+                       "group": "央视"}
+            collect.LIVE_PLAYLISTS[url] = {
+                "channels": [channel], "freshness": {"updated_at": "2026-12-04T00:00:00+00:00",
+                                                       "evidence": "http-last-modified"},
+                "final_url": url, "parsed_addresses": 1,
+            }
+            return True, names
+
         with mock.patch.object(sys, "argv", args), \
                 mock.patch.object(collect, "fetch_with_mirrors", side_effect=fetch,
                                   return_value=(json.dumps(payload).encode("utf-8"), "https://example.test/root.json")), \
                 mock.patch.object(collect, "inspect_site_rules"), \
                 mock.patch.object(collect, "probe_http_site", return_value=(True, "ok")) as probe, \
                 mock.patch.object(collect, "check_jar", return_value=True) as jar, \
-                mock.patch.object(collect, "check_live", return_value=(True, names)) as live:
+                mock.patch.object(collect, "check_live", side_effect=checked_live) as live:
             collect.main()
         return probe, jar, live
 
@@ -165,7 +193,7 @@ class AdultFingerprintTests(unittest.TestCase):
                     self.assertEqual([call.args[0] for call in live.call_args_list], [safe_live["url"]])
                     exported = json.loads((out / "tvbox-all.json").read_text(encoding="utf-8"))
                     self.assertEqual([item["api"] for item in exported["sites"]], [safe["api"]])
-                    self.assertEqual([item["url"] for item in exported["lives"]], [safe_live["url"]])
+                    self.assertEqual([item["url"] for item in exported["lives"]], [collect.LIVE_M3U_URL])
                     self.assertFalse((out / "tvbox-adult.json").exists())
                     raw = (out / collect.DENYLIST_FILENAME).read_text(encoding="utf-8")
                     evidence = json.loads(raw)
@@ -213,7 +241,8 @@ class AdultFingerprintTests(unittest.TestCase):
                 self.assertEqual(path.read_bytes(), raw)
 
     def test_unicode_escaped_json_groups_and_stream_urls_reject_entire_playlist(self):
-        rows = [{"name": f"CCTV{i}", "url": f"https://example.test/{i}.m3u8"} for i in range(20)]
+        rows = [{"name": name, "url": f"https://example.test/{i}.m3u8"}
+                for i, name in enumerate(CHINESE_TEST_CHANNELS)]
         payloads = [
             [{**rows[0], "group": "成人频道"}] + rows[1:],
             [{**rows[0], "url": "https://example.test/成人/stream.m3u8"}] + rows[1:],
@@ -229,6 +258,7 @@ class AdultFingerprintTests(unittest.TestCase):
                 response.status = 200
                 response.geturl.return_value = url
                 response.read.return_value = raw
+                set_fresh_last_modified(response)
                 collect.LIVE_ADULT.clear()
                 with mock.patch.object(collect.urllib.request, "urlopen", return_value=response):
                     self.assertEqual(collect.check_live(url), (False, []))
@@ -236,13 +266,15 @@ class AdultFingerprintTests(unittest.TestCase):
                 response.read.assert_called_once_with(2_000_000)
 
     def test_ordinary_unicode_escaped_json_playlist_remains_accepted(self):
-        rows = [{"name": f"央视频道{i}", "url": f"https://example.test/{i}.m3u8"} for i in range(20)]
+        rows = [{"name": name, "url": f"https://example.test/{i}.m3u8"}
+                for i, name in enumerate(CHINESE_TEST_CHANNELS)]
         url = "https://example.test/channels.json"
         response = mock.MagicMock()
         response.__enter__.return_value = response
         response.status = 200
         response.geturl.return_value = url
         response.read.return_value = json.dumps({"list": rows, "group": "普通电影"}).encode("utf-8")
+        set_fresh_last_modified(response)
         collect.LIVE_ADULT.clear()
         with mock.patch.object(collect.urllib.request, "urlopen", return_value=response):
             self.assertEqual(collect.check_live(url), (True, [row["name"] for row in rows]))

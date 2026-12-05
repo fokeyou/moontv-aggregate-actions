@@ -1,25 +1,47 @@
 {
- "time": "2026-12-04T22:01:47",
+ "time": "2026-12-05T05:22:11",
  "entries": 131,
- "adult_sources_excluded": 2605,
+ "adult_sources_excluded": 2687,
  "adult_configs_blocked": 585,
- "adult_sites_blocked": 1167,
- "adult_lives_blocked": 69,
+ "adult_sites_blocked": 912,
+ "adult_lives_blocked": 25,
  "adult_fingerprints": {
-  "sites": 1060,
-  "lives": 69,
+  "sites": 1073,
+  "lives": 70,
   "configs": 815
  },
- "cloud_sources_excluded": 309,
- "cloud_sites_blocked": 285,
+ "cloud_sources_excluded": 308,
+ "cloud_sites_blocked": 330,
  "cloud_lives_blocked": 0,
- "sites": 3297,
+ "sites": 3365,
  "categories": {
-  "video": 2955,
-  "live": 142,
-  "audio": 200
+  "video": 3157,
+  "live": 0,
+  "audio": 208
  },
- "live_sources": 8,
+ "live_sources": 1,
+ "live_upstreams": 17,
+ "live_candidates": 277,
+ "live_channels": 1326,
+ "live_addresses": 10116,
+ "live_unique_addresses": 10116,
+ "live_merge_diagnostics": {
+  "ambiguous_urls": 93,
+  "ambiguous_routes": 193,
+  "empty_stations": 64
+ },
+ "live_cutoff": "2026-11-04T21:21:50.634557+00:00",
+ "live_rejections": {
+  "fetch-error": 141,
+  "invalid-update-time": 1,
+  "no-chinese-channels": 10,
+  "stale": 54,
+  "unknown-update-time": 51,
+  "unsupported-source-url": 3
+ },
+ "live_providers_skipped": 222,
+ "live_playlist": "iptv-cn.m3u",
+ "live_details": "iptv-cn.json",
  "multi_repo": "tvbox-multi-repo.json",
  "fallback": "tvbox-all.json"
 }

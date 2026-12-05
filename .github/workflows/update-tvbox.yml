@@ -34,12 +34,14 @@ jobs:
         run: python -m unittest discover -s tvbox/tests -v
       - name: Collect TVBox category catalogs
         working-directory: tvbox
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python collect.py --min-sites 10
       - name: Commit changed TVBox catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tvbox/tvbox-video.json tvbox/tvbox-live.json tvbox/tvbox-audio.json tvbox/tvbox-all.json tvbox/tvbox-multi-repo.json tvbox/excluded-adult-fingerprints.json tvbox/report.md tvbox/state.json
+          git add tvbox/tvbox-video.json tvbox/tvbox-live.json tvbox/tvbox-audio.json tvbox/tvbox-all.json tvbox/tvbox-multi-repo.json tvbox/iptv-cn.m3u tvbox/iptv-cn.json tvbox/excluded-adult-fingerprints.json tvbox/report.md tvbox/state.json
           git add -u -- tvbox
           if ! git diff --cached --quiet; then
             git commit -m "Update TVBox category catalogs"

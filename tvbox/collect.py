@@ -19,6 +19,15 @@ import urllib.parse
 import urllib.request
 import unicodedata
 from collections import Counter, OrderedDict
+from datetime import datetime, timezone
+
+import live_freshness
+from live_channels import decode_playlist, is_chinese_channel, merge_channels, parse_playlist, render_m3u
+
+LIVE_M3U_FILENAME = "iptv-cn.m3u"
+LIVE_JSON_FILENAME = "iptv-cn.json"
+LIVE_M3U_URL = "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/" + LIVE_M3U_FILENAME
+LIVE_GENERATOR = "moontv-aggregate-actions/chinese-iptv"
 
 UA = ("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/120.0.0.0 Mobile Safari/537.36")
@@ -366,62 +375,143 @@ def check_site(api, timeout=8):
     return False, "bad-json", []
 
 
+def is_generated_live_source(url):
+    """Never refresh our own old channels by reimporting a generated artifact."""
+    if canonical_resource_url(url) == LIVE_M3U_URL:
+        return True
+    location = live_freshness.github_file_identity(url)
+    return bool(location and location["owner"].casefold() == "fokeyou" and
+                location["repo"].casefold() == "moontv-aggregate-actions" and
+                location["path"].rsplit("/", 1)[-1] in (LIVE_M3U_FILENAME, LIVE_JSON_FILENAME))
+
+
+def live_playlist_urls(site, base_url=""):
+    """Extract readable list requests, preserving their actual protocol and query."""
+    def request_url(value):
+        raw = value.strip()
+        # The TVBox asset checksum suffix is not part of a path. A matching
+        # string inside a query value, however, remains ordinary URL data.
+        before_checksum, marker, _ = raw.partition(";md5;")
+        if marker and "?" not in before_checksum:
+            raw = before_checksum
+        try:
+            normalized = resolve_url_reference(raw, base_url)
+            if urllib.parse.urlsplit(normalized).scheme not in ("http", "https"):
+                return None
+            actual = urllib.parse.urljoin(base_url, raw)
+            parsed = urllib.parse.urlsplit(actual)
+            if (parsed.scheme not in ("http", "https") or
+                    parsed.netloc.casefold() != urllib.parse.urlsplit(normalized).netloc.casefold()):
+                # Preserve the existing unwrapping of recognized GitHub mirrors.
+                actual = normalized
+            suffix = urllib.parse.urlsplit(actual).path.casefold()
+            if re.search(r"\.(?:jar|js|py|png|jpe?g|gif|webp|ico)$", suffix):
+                return None
+            return enc_url(urllib.parse.urldefrag(actual)[0])
+        except (TypeError, ValueError):
+            return None
+
+    def walk(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from walk(item)
+        elif isinstance(value, str):
+            found = re.findall(r'https?://[^\s<>"\'|]+', value, re.IGNORECASE)
+            if not found and (value.strip().startswith(("/", "./", "../")) or
+                              re.search(r"\.(?:m3u8?|txt|json)(?:[?#;]|$)", value, re.IGNORECASE)):
+                found = [value]
+            for reference in found:
+                url = request_url(reference)
+                if url:
+                    yield url
+    values = list(walk(site.get("ext")))
+    api = str(site.get("api") or "")
+    if resolve_api_reference(api, base_url).startswith(("http://", "https://")):
+        url = request_url(api)
+        if url:
+            values.append(url)
+    return list(dict.fromkeys(values))
+
+
 def check_live(url, timeout=8):
-    """Read a playlist without executing it; reject the whole list on adult evidence."""
+    """Verify update evidence before reading, then keep Chinese television channels."""
+    LIVE_DIAGNOSTICS[url] = "unsupported-source-url"
     if not url.startswith(("http://", "https://")):
         return False, []
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-            if r.status != 200:
-                return False, []
-            final_url = r.geturl()
-            if is_adult_text(final_url):
-                LIVE_ADULT.add(url)
-                return False, []
-            raw = r.read(2_000_000)
-    except Exception:
-        return False, []
-    body = raw.decode("utf-8", "ignore")
-    # Check group labels and stream URLs as well as channel display names.
-    if is_adult_text(body):
+    if is_adult_text(url):
         LIVE_ADULT.add(url)
+        LIVE_DIAGNOSTICS[url] = "adult-content"
         return False, []
-    if b"404" in raw[:200] or b"Not Found" in raw[:200]:
+    if is_generated_live_source(url):
+        LIVE_DIAGNOSTICS[url] = "self-generated-playlist"
         return False, []
-    names = []
-    if "#EXTINF" in body:
-        for line in body.splitlines():
-            if not line.startswith("#EXTINF"):
-                continue
-            seg = line.split(",")
-            nm = seg[-1].strip() if len(seg) > 1 else ""
-            m = re.search(r'tvg-name="([^"]+)"', line)
-            if m and m.group(1):
-                nm = m.group(1)
-            if nm:
-                names.append(nm)
-    else:
-        obj = None
-        try:
-            obj = json.loads(strip_jsonc(body))
-        except Exception:
-            obj = None
-        # JSON escapes can hide group names and stream URLs from the raw-text
-        # scan; inspect the decoded object before extracting display names.
-        if is_adult_text(obj):
-            LIVE_ADULT.add(url)
-            return False, []
-        arr = obj if isinstance(obj, list) else (
-            obj.get("list") or obj.get("data") or obj.get("lives")
-            if isinstance(obj, dict) else [])
-        if isinstance(arr, list):
-            for it in arr:
-                if isinstance(it, dict):
-                    nm = str(it.get("name") or it.get("title") or "").strip()
-                    if nm:
-                        names.append(nm)
-    return (len(names) >= 20), names
+    final_url = url
+    try:
+        req = urllib.request.Request(enc_url(url), headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as response:
+            if response.status != 200:
+                LIVE_DIAGNOSTICS[url] = "http-status"
+                return False, []
+            # Preserve the actual scheme/path for relative stream references.
+            # Canonicalization is only for identity and rejection fingerprints.
+            final_url = response.geturl()
+            if is_adult_text(response.geturl()):
+                LIVE_ADULT.update((url, final_url))
+                LIVE_DIAGNOSTICS[url] = "adult-content"
+                return False, []
+            if is_generated_live_source(final_url):
+                LIVE_DIAGNOSTICS[url] = "self-generated-playlist"
+                return False, []
+            # Collection can take longer than the future-clock tolerance.
+            # Judge a response against the actual probe time, not scan start.
+            probed_at = datetime.now(timezone.utc)
+            freshness = live_freshness.assess_source_freshness(
+                url, final_url=final_url, headers=response.headers,
+                now=probed_at, timeout=timeout)
+            LIVE_DIAGNOSTICS[url] = freshness["reason"]
+            if not freshness["ok"]:
+                return False, []
+            raw = response.read(2_000_000)
+    except Exception:
+        LIVE_DIAGNOSTICS[url] = "fetch-error"
+        return False, []
+    try:
+        body = decode_playlist(raw)
+    except (UnicodeError, TypeError, ValueError):
+        LIVE_DIAGNOSTICS[url] = "invalid-playlist-encoding"
+        return False, []
+    obj = None
+    try:
+        obj = json.loads(strip_jsonc(body))
+    except (TypeError, ValueError):
+        pass
+    if is_adult_text(body) or is_adult_text(obj):
+        LIVE_ADULT.update((url, final_url))
+        LIVE_DIAGNOSTICS[url] = "adult-content"
+        return False, []
+    if len(raw) >= 2_000_000:
+        LIVE_DIAGNOSTICS[url] = "playlist-too-large"
+        return False, []
+    if LIVE_GENERATOR in body:
+        LIVE_DIAGNOSTICS[url] = "self-generated-playlist"
+        return False, []
+    entries = parse_playlist(json.dumps(obj, ensure_ascii=False) if obj is not None else body, final_url)
+    if is_adult_text(entries):
+        LIVE_ADULT.update((url, final_url))
+        LIVE_DIAGNOSTICS[url] = "adult-content"
+        return False, []
+    chinese = [entry for entry in entries if is_chinese_channel(entry)]
+    if not chinese:
+        LIVE_DIAGNOSTICS[url] = "no-chinese-channels"
+        return False, []
+    LIVE_PLAYLISTS[url] = {"channels": chinese, "freshness": freshness,
+                           "final_url": final_url, "parsed_addresses": len(entries),
+                           "checked_at": probed_at.isoformat()}
+    LIVE_DIAGNOSTICS[url] = "accepted"
+    return True, [entry["name"] for entry in chinese]
 
 
 def clean_live_fields(e):
@@ -447,6 +537,9 @@ def clean_live_fields(e):
 SITE_INFO = {}
 SITE_ADULT = set()
 LIVE_ADULT = set()
+LIVE_PLAYLISTS = {}
+LIVE_DIAGNOSTICS = {}
+LIVE_SCAN_NOW = None
 RULE_ADULT = {}
 RULE_LOCK = threading.Lock()
 
@@ -799,6 +892,9 @@ def add_site_record(sites, blocked_apis, site, jar="", source_context="", source
         return
     if identity in blocked_apis:
         return
+    # Capture literal live requests before generic asset identity normalization
+    # changes HTTP to HTTPS. Private metadata is never serialized to catalogs.
+    item["__live_urls"] = live_playlist_urls(site, source_url)
     # Classify the original URL first: #adult is evidence even though fragments
     # never change the resource requested by the client.
     if is_http:
@@ -824,6 +920,15 @@ def add_live_record(lives, blocked_urls, live, source_context="", source_url="",
         if isinstance(item.get(field), str):
             item[field] = resolve_url_reference(item[field], source_url)
     item["__source"] = source_context
+    # Keep a real request URL separate from the canonical rejection identity.
+    raw_request = urllib.parse.urljoin(source_url, str(live["url"]).strip())
+    normalized_host = urllib.parse.urlsplit(original_url).netloc.casefold()
+    if urllib.parse.urlsplit(raw_request).netloc.casefold() == normalized_host:
+        request_url = raw_request
+    else:
+        # Retain existing known GitHub proxy unwrapping and mirror handling.
+        request_url = original_url
+    item["__request_url"] = enc_url(urllib.parse.urldefrag(request_url)[0])
     digest = url_fingerprint(url, "live")
     adult = is_adult_live(item) or (adult_fingerprints is not None and digest in adult_fingerprints)
     if adult or is_cloud_live(item):
@@ -1030,6 +1135,11 @@ def main():
     ap.add_argument("--entries-limit", type=int, default=0, help="只处理前 N 个入口")
     ap.add_argument("--min-sites", type=int, default=10, help="防止异常抓取覆盖现有产物")
     args = ap.parse_args()
+    global LIVE_SCAN_NOW
+    LIVE_SCAN_NOW = datetime.now(timezone.utc)
+    LIVE_PLAYLISTS.clear()
+    LIVE_DIAGNOSTICS.clear()
+    live_freshness.clear_cache()
     SITE_INFO.clear()
     SITE_ADULT.clear()
     LIVE_ADULT.clear()
@@ -1249,6 +1359,22 @@ def main():
             blocked_apis.add(identity)
             blocked_adult_apis.add(identity)
             sites.pop(identity)
+    # Opaque live engines cannot enforce channel language or file freshness.
+    # Recover readable playlist links, then publish only the merged channel list.
+    live_provider_count = 0
+    for identity, site in list(sites.items()):
+        if classify(site) != "live":
+            continue
+        live_provider_count += 1
+        playlist_urls = site["__live_urls"] if "__live_urls" in site else live_playlist_urls(site)
+        for playlist_url in playlist_urls:
+            descriptor = {"name": site.get("name") or "中国直播候选", "url": playlist_url}
+            for field in ("ua", "header", "headers"):
+                if field in site:
+                    descriptor[field] = site[field]
+            add_live_record(lives, blocked_live_urls, descriptor,
+                            adult_fingerprints=denylist["lives"], adult_blocked=blocked_adult_live_urls)
+        sites.pop(identity)
     if args.limit:
         sites = dict(list(sites.items())[:args.limit])
     print(f"[collect] unique sites={len(sites)} lives={len(lives)}; "
@@ -1323,49 +1449,142 @@ def main():
     alive, dup_name, dup_content = deduplicate_site_candidates(alive, SITE_INFO)
     print(f"[collect] 去重后 alive={len(alive)} (名称重复 {dup_name} / 内容重复 {dup_content})", flush=True)
 
-    # ---- 3) 直播源探测 ----
-    live_alive = []
-    llist = list(lives.keys())
-    with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
-        futs = {ex.submit(check_live, u, args.timeout): u for u in llist}
-        cands = []
-        for fut in cf.as_completed(futs):
-            u = futs[fut]
+    # ---- 3) Fresh Chinese IPTV channels, merged across every accepted playlist ----
+    def live_priority(url):
+        chinese_path = re.search(r"(?:^|[/_.-])(?:cn|china|chinese|cctv)(?:[/_.-]|$)",
+                                 urllib.parse.unquote(url), re.I)
+        return (not bool(chinese_path), url)
+
+    llist = sorted(lives, key=live_priority)
+    accepted_live_urls = {}
+    with cf.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 8))) as ex:
+        futs = {ex.submit(check_live, lives[url].get("__request_url") or url, args.timeout): url
+                for url in llist}
+        for future in cf.as_completed(futs):
+            url = futs[future]
+            request_url = lives[url].get("__request_url") or url
             try:
-                ok, names = fut.result()
+                ok, names = future.result()
             except Exception:
                 ok, names = False, []
-            category = classify_live_channels(lives[u], names)
-            if u in LIVE_ADULT or category == "adult":
-                denylist["lives"].add(url_fingerprint(u, "live"))
-                blocked_live_urls.add(u)
-                blocked_adult_live_urls.add(u)
-                continue
-            if ok:
-                ent = clean_live_fields(lives[u])
-                if ent:
-                    ent["__source"] = lives[u].get("__source", "")
-                    ent["__raw_name"] = lives[u].get("name", "")
-                    ent["__category"] = category
-                    if not is_cloud_live({**ent, "url": lives[u].get("url", "")}):
-                        ent["_n"] = names
-                        cands.append(ent)
-    grouped_cands = {}
-    for ent in cands:
-        ent["_tv"] = sum(1 for n in ent.get("_n") or [] if re.search(
-            r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", n, re.I))
-        grouped_cands.setdefault(ent.get("__category") or "live", []).append(ent)
-    cands = []
-    for category in ("live", "audio", "video"):
-        candidates = grouped_cands.get(category, [])
-        candidates.sort(key=lambda x: -x.get("_tv", 0))
-        cands.extend(candidates[:15])
-    for ent in cands:
-        ent.pop("_tv", None)
-    live_alive, live_dup = deduplicate_live_candidates(cands)
-    for ent in live_alive:
-        ent.pop("_n", None)
-    print(f"[collect] lives alive={len(live_alive)} (候选 {len(cands)}，频道集合重复 {live_dup}) /{len(llist)}", flush=True)
+                LIVE_DIAGNOSTICS[request_url] = "probe-error"
+            if (url in LIVE_ADULT or request_url in LIVE_ADULT or
+                    classify_live_channels(lives[url], names) == "adult"):
+                LIVE_ADULT.add(url)
+                LIVE_DIAGNOSTICS[request_url] = "adult-content"
+            elif ok and request_url in LIVE_PLAYLISTS:
+                accepted_live_urls[url] = LIVE_PLAYLISTS[request_url]
+    denylist["lives"].update(url_fingerprint(url, "live") for url in LIVE_ADULT)
+    blocked_live_urls.update(LIVE_ADULT)
+    blocked_adult_live_urls.update(LIVE_ADULT)
+    live_checked_at = datetime.now(timezone.utc)
+    live_cutoff = live_freshness.month_cutoff(live_checked_at)
+    live_entries, live_source_records = [], []
+    entries_by_source = {}
+    for url in sorted(accepted_live_urls):
+        result = accepted_live_urls[url]
+        final_url = result["final_url"]
+        request_url = lives[url].get("__request_url") or url
+        if (url_fingerprint(url, "live") in denylist["lives"] or
+                url_fingerprint(final_url, "live") in denylist["lives"]):
+            LIVE_DIAGNOSTICS[request_url] = "adult-fingerprint"
+            continue
+        freshness = result["freshness"]
+        try:
+            updated_at = datetime.fromisoformat(str(freshness["updated_at"]).replace("Z", "+00:00"))
+            if updated_at.tzinfo is None:
+                raise ValueError("naive update time")
+        except (KeyError, TypeError, ValueError):
+            LIVE_DIAGNOSTICS[request_url] = "invalid-update-time"
+            continue
+        if updated_at < live_cutoff:
+            LIVE_DIAGNOSTICS[request_url] = "stale-at-publication"
+            continue
+        if updated_at > live_checked_at + live_freshness.CLOCK_SKEW:
+            LIVE_DIAGNOSTICS[request_url] = "future-update-time"
+            continue
+        inherited_headers = {}
+        for field in ("header", "headers"):
+            values = lives[url].get(field)
+            if isinstance(values, dict):
+                inherited_headers.update(values)
+        ua = lives[url].get("ua")
+        if isinstance(ua, str) and ua.strip():
+            inherited_headers.setdefault("User-Agent", ua.strip())
+        entries_for_source = []
+        for original_entry in result["channels"]:
+            entry = dict(original_entry)
+            headers = dict(entry.get("headers") or {})
+            existing_names = {str(key).casefold() for key in headers}
+            for key, value in inherited_headers.items():
+                if str(key).casefold() not in existing_names:
+                    headers[str(key)] = value
+                    existing_names.add(str(key).casefold())
+            if headers:
+                entry["headers"] = headers
+            entries_for_source.append(entry)
+        live_entries.extend(entries_for_source)
+        entries_by_source[request_url] = entries_for_source
+        live_source_records.append({"url": request_url, "final_url": final_url,
+                                    "checked_at": result.get("checked_at", live_checked_at.isoformat()),
+                                    "updated_at": freshness["updated_at"],
+                                    "evidence": freshness["evidence"],
+                                    "addresses": len(entries_for_source),
+                                    "parsed_addresses": result["parsed_addresses"]})
+    live_merge_diagnostics = {}
+    merged_channels = merge_channels(live_entries, diagnostics=live_merge_diagnostics)
+    output_urls = {url for channel in merged_channels for url in channel["urls"]}
+    contributing_sources = []
+    for record in live_source_records:
+        eligible_urls = {entry["url"] for entry in entries_by_source[record["url"]]}
+        used_urls = eligible_urls & output_urls
+        if not used_urls:
+            LIVE_DIAGNOSTICS[record["url"]] = "no-unambiguous-chinese-tv-routes"
+            continue
+        record["eligible_addresses"] = len(eligible_urls)
+        record["addresses"] = len(used_urls)
+        contributing_sources.append(record)
+    live_source_records = contributing_sources
+    for channel in merged_channels:
+        channel["country"] = channel.get("country") or "CN"
+        channel["language"] = channel.get("language") or "zh"
+    live_address_count = sum(len(channel["urls"]) for channel in merged_channels)
+    live_dup = len(live_entries) - live_address_count
+    contributing_urls = {record["url"] for record in live_source_records}
+    live_rejections = Counter()
+    for candidate in llist:
+        request_url = lives[candidate].get("__request_url") or candidate
+        if request_url not in contributing_urls:
+            reason = LIVE_DIAGNOSTICS.get(request_url, "probe-error")
+            live_rejections[reason if reason != "accepted" else "no-unambiguous-chinese-tv-routes"] += 1
+    live_manifest = {"generator": LIVE_GENERATOR,
+                     "started_at": LIVE_SCAN_NOW.isoformat(),
+                     "checked_at": live_checked_at.isoformat(),
+                     "cutoff": live_cutoff.isoformat(),
+                     "max_age": "one-calendar-month", "unknown_update_policy": "exclude",
+                     "channel_count": len(merged_channels), "address_count": live_address_count,
+                     "unique_address_count": len(output_urls),
+                     "merge_diagnostics": live_merge_diagnostics,
+                     "source_count": len(live_source_records), "sources": live_source_records,
+                     "rejections": dict(sorted(live_rejections.items())), "channels": merged_channels}
+    live_m3u = render_m3u(merged_channels)
+    assert live_m3u.startswith("#EXTM3U"), "invalid merged playlist header"
+    first_line, _, remainder = live_m3u.partition("\n")
+    live_m3u = first_line + "\n# Generated-By: " + LIVE_GENERATOR + "\n" + remainder
+    if (any(not is_chinese_channel(entry) for entry in live_entries) or
+            is_adult_text(merged_channels) or is_adult_text(live_source_records) or
+            is_adult_text(live_m3u)):
+        raise SystemExit("Refusing to publish unfiltered or adult IPTV channels")
+    roundtrip = merge_channels(parse_playlist(live_m3u, LIVE_M3U_URL))
+    expected_streams = {(channel["id"], url) for channel in merged_channels for url in channel["urls"]}
+    actual_streams = {(channel["id"], url) for channel in roundtrip for url in channel["urls"]}
+    if actual_streams != expected_streams:
+        raise SystemExit("Refusing to publish IPTV channels that do not round-trip")
+    live_alive = ([{"name": "中国中文电视台·合并多线路", "type": 0, "url": LIVE_M3U_URL,
+                    "__category": "live"}] if merged_channels else [])
+    print(f"[collect] fresh Chinese playlists={len(live_source_records)}/{len(llist)}; "
+          f"channels={len(merged_channels)} addresses={live_address_count}; "
+          f"rejected={dict(live_rejections)}", flush=True)
 
     # ---- 4) Emit only ordinary catalogs and validate the combined fallback too ----
     category_names = {"video": "影视仓", "live": "直播仓", "audio": "听书音频仓"}
@@ -1428,7 +1647,8 @@ def main():
             if jar:
                 jars[jar] += 1
             site_out.append(item)
-        data = {"name": f"{title}·{len(site_out)}站", "sites": site_out}
+        data = {"name": (f"{title}·{len(merged_channels)}台/{live_address_count}线路" if bucket == "live"
+                         else f"{title}·{len(site_out)}站"), "sites": site_out}
         if jars:
             data["spider"] = jars.most_common(1)[0][0]
         if live_buckets[bucket]:
@@ -1469,6 +1689,9 @@ def main():
                        + (f"/{counts[bucket][1]}直播源" if counts[bucket][1] else ""),
                        "url": f"https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/tvbox-{bucket}.json"}
                       for bucket in category_names]}
+    repo["urls"][list(category_names).index("live")]["name"] = (
+        f"直播仓·{len(merged_channels)}台/{live_address_count}线路")
+    pending_outputs[LIVE_JSON_FILENAME] = live_manifest
     pending_outputs["tvbox-all.json"] = fallback
     pending_outputs["tvbox-multi-repo.json"] = repo
     pending_outputs[DENYLIST_FILENAME] = {"version": 1, **{kind: sorted(values) for kind, values in denylist.items()}}
@@ -1476,6 +1699,10 @@ def main():
     # or deletion, including removal of the obsolete adult/yellow catalogs.
     for filename, data in pending_outputs.items():
         write_json_atomic(os.path.join(outdir, filename), data)
+    live_temp_path = os.path.join(outdir, LIVE_M3U_FILENAME + ".tmp")
+    with open(live_temp_path, "w", encoding="utf-8", newline="\n") as stream:
+        stream.write(live_m3u)
+    os.replace(live_temp_path, os.path.join(outdir, LIVE_M3U_FILENAME))
     for obsolete_name in ("tvbox-adult.json", "tvbox-yellow.json"):
         obsolete_path = os.path.join(outdir, obsolete_name)
         if os.path.isfile(obsolete_path):
@@ -1494,11 +1721,13 @@ def main():
         f.write(f"- 拒绝指纹累计：站点 {len(denylist['sites'])}、直播源 {len(denylist['lives'])}、配置 {len(denylist['configs'])}；仅保存 SHA-256，不保存资源地址\n")
         f.write(f"- 展开去重后站点：{len(sites)}；直播源：{len(lives)}\n")
         f.write(f"- 站点探测及去重后保留：{len(alive)}；其余候选：{len(api_list)-len(alive)}\n")
-        f.write(f"- 选用直播源：{len(live_alive)}/{len(llist)}（列表需含≥20个频道）\n")
+        f.write(f"- 合格直播上游：{len(live_source_records)}/{len(llist)}；中国中文电视台 {len(merged_channels)} 台、{live_address_count} 条台号+地址记录（全局唯一地址 {len(output_urls)} 个）\n")
+        f.write(f"- 更新时间截止：{live_manifest['cutoff']}；超过滚动一个月、未知或核验失败均不收录，不使用抓取时间代替更新时间\n")
+        f.write(f"- 直播拒绝原因：{dict(live_rejections)}；未直接发布的独立直播引擎 {live_provider_count} 个\n")
         f.write(f"- 缺少可用绝对 JAR、未写入的非 HTTP CSP 站点：{len(non_http_dropped)}\n")
         f.write("- 分类仓收录：" + " / ".join(f"{category_names[k]} {counts[k][0]}站" for k in category_names) + "\n")
         f.write(f"- 直播列表：{sum(v[1] for v in counts.values())} 条；三类普通仓与全量备选仓已生成\n")
-        f.write(f"- 站点去重：名称重复 {dup_name} / 内容重复 {dup_content}；直播源频道集合重复 {live_dup}\n")
+        f.write(f"- 站点去重：名称重复 {dup_name} / 内容重复 {dup_content}；直播地址记录合并或剔除 {live_dup}；路由审计 {live_merge_diagnostics}\n")
         f.write(f"- 探测未收录原因：{dict(dead_reason)}\n")
         f.write("- 说明：仅发布影视、直播、音频。成人/色情入口和子仓不展开；站点、接口分类或样本、规则、直播列表检出成人内容时整体排除，"
                 "不保留成人/黄色仓。检测涵盖原始及清理后的名称、元数据、上游上下文、已知混合接口、可读取规则、频道/分组/流地址。"
@@ -1520,7 +1749,13 @@ def main():
         "cloud_sources_excluded": source_exclusions["cloud"],
         "cloud_sites_blocked": cloud_sites, "cloud_lives_blocked": cloud_lives,
         "sites": serialized_total_sites, "categories": {k: counts[k][0] for k in category_names},
-        "live_sources": len(live_alive), "multi_repo": "tvbox-multi-repo.json", "fallback": "tvbox-all.json",
+        "live_sources": len(live_alive), "live_upstreams": len(live_source_records),
+        "live_candidates": len(llist), "live_channels": len(merged_channels), "live_addresses": live_address_count,
+        "live_unique_addresses": len(output_urls), "live_merge_diagnostics": live_merge_diagnostics,
+        "live_cutoff": live_manifest["cutoff"], "live_rejections": dict(sorted(live_rejections.items())),
+        "live_providers_skipped": live_provider_count,
+        "live_playlist": LIVE_M3U_FILENAME, "live_details": LIVE_JSON_FILENAME,
+        "multi_repo": "tvbox-multi-repo.json", "fallback": "tvbox-all.json",
     })
     print("[done] wrote ordinary category catalogs, tvbox-multi-repo.json, and tvbox-all.json")
 

@@ -1,8 +1,8 @@
 {
- "name": "听书音频仓·200站",
+ "name": "听书音频仓·208站",
  "sites": [
   {
-   "key": "Biliychxxx",
+   "key": "Biliychxxxx",
    "name": "Bili歌曲",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -28,6 +28,16 @@
   {
    "key": "MusicAiIKtv",
    "name": "KTV┃音乐",
+   "type": 3,
+   "api": "csp_MusicAiIKtvGuard",
+   "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "MusicAiIKtvx",
+   "name": "KTV┃音乐06c2",
    "type": 3,
    "api": "csp_MusicAiIKtvGuard",
    "searchable": 1,
@@ -76,7 +86,7 @@
    "filterable": 1
   },
   {
-   "key": "Yinyuetai",
+   "key": "Yinyuetaix",
    "name": "MV|音悦台[jar]",
    "type": 3,
    "api": "csp_Yinyuetai",
@@ -362,7 +372,7 @@
    "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar"
   },
   {
-   "key": "酷狗x",
+   "key": "酷狗xx",
    "name": "┃酷狗┃音乐",
    "type": 3,
    "api": "csp_Kugou",
@@ -380,7 +390,7 @@
    "filterable": 1
   },
   {
-   "key": "酷狗xx",
+   "key": "酷狗xxx",
    "name": "┃酷狗┃音乐c981",
    "type": 3,
    "api": "csp_Kugou",
@@ -398,7 +408,7 @@
    "filterable": 1
   },
   {
-   "key": "酷狗xxx",
+   "key": "酷狗xxxx",
    "name": "┃酷狗┃音乐f05a",
    "type": 3,
    "api": "csp_Kugou",
@@ -936,7 +946,7 @@
    "api": "csp_TingTingyou",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261203/jSVh/0X0/easy12.02.png;md5;c6b30559d6070466f8d4c34ae7ef46f7",
+   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261204/6Hv5/0X0/easy12.04-1.png;md5;7fe13e6e31e889c885651c7b4327fc89",
    "filterable": 1
   },
   {
@@ -990,7 +1000,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxx",
+   "key": "Biliychxxxxx",
    "name": "哔哔┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -1001,7 +1011,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxx",
+   "key": "Biliychxxxxxx",
    "name": "哔哔┃歌曲8eb2",
    "type": 3,
    "api": "csp_Bili",
@@ -1012,7 +1022,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxx",
+   "key": "Biliychxxxxxxx",
    "name": "哔哔┃歌曲a5f1",
    "type": 3,
    "api": "csp_Bili",
@@ -1023,7 +1033,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩听书x",
+   "key": "哔哩哔哩听书",
    "name": "哔哩•听书",
    "type": 3,
    "api": "csp_Bili",
@@ -1037,7 +1047,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩听书xx",
+   "key": "哔哩哔哩听书x",
    "name": "哔哩•听书615f",
    "type": 3,
    "api": "csp_Bili",
@@ -1051,7 +1061,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩听书xxx",
+   "key": "哔哩哔哩听书xx",
    "name": "哔哩•听书63ce",
    "type": 3,
    "api": "csp_Bili",
@@ -1065,7 +1075,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩听书xxxx",
+   "key": "哔哩哔哩听书xxx",
    "name": "哔哩•听书8ca8",
    "type": 3,
    "api": "csp_Bili",
@@ -1079,7 +1089,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩听书xxxxx",
+   "key": "哔哩哔哩听书xxxx",
    "name": "哔哩•听书a75e",
    "type": 3,
    "api": "csp_Bili",
@@ -1093,7 +1103,7 @@
    "jar": "https://java.keai.nyc.mn/https:/raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/%E6%BD%87%E6%B4%92/lib/spider.jar"
   },
   {
-   "key": "哔哩哔哩相声x",
+   "key": "哔哩哔哩相声",
    "name": "哔哩•相声",
    "type": 3,
    "api": "csp_Bili",
@@ -1107,7 +1117,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩相声xx",
+   "key": "哔哩哔哩相声x",
    "name": "哔哩•相声4080",
    "type": 3,
    "api": "csp_Bili",
@@ -1121,7 +1131,7 @@
    "jar": "https://java.keai.nyc.mn/https:/raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/%E6%BD%87%E6%B4%92/lib/spider.jar"
   },
   {
-   "key": "哔哩哔哩相声xxx",
+   "key": "哔哩哔哩相声xx",
    "name": "哔哩•相声7baf",
    "type": 3,
    "api": "csp_Bili",
@@ -1135,7 +1145,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩相声xxxx",
+   "key": "哔哩哔哩相声xxx",
    "name": "哔哩•相声c75f",
    "type": 3,
    "api": "csp_Bili",
@@ -1149,7 +1159,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩相声xxxxx",
+   "key": "哔哩哔哩相声xxxx",
    "name": "哔哩•相声e29c",
    "type": 3,
    "api": "csp_Bili",
@@ -1163,7 +1173,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩音乐x",
+   "key": "哔哩哔哩音乐",
    "name": "哔哩•音乐",
    "type": 3,
    "api": "csp_Bili",
@@ -1177,7 +1187,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩音乐xx",
+   "key": "哔哩哔哩音乐x",
    "name": "哔哩•音乐171e",
    "type": 3,
    "api": "csp_Bili",
@@ -1191,7 +1201,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩音乐xxx",
+   "key": "哔哩哔哩音乐xx",
    "name": "哔哩•音乐1cc7",
    "type": 3,
    "api": "csp_Bili",
@@ -1205,7 +1215,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩音乐xxxx",
+   "key": "哔哩哔哩音乐xxx",
    "name": "哔哩•音乐4a97",
    "type": 3,
    "api": "csp_Bili",
@@ -1219,7 +1229,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩音乐xxxxx",
+   "key": "哔哩哔哩音乐xxxx",
    "name": "哔哩•音乐dada",
    "type": 3,
    "api": "csp_Bili",
@@ -1243,10 +1253,23 @@
    "ext": {
     "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt"
    },
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a"
+  },
+  {
+   "key": "biliychx",
+   "name": "哔哩┃歌曲4858",
+   "type": 3,
+   "api": "csp_BiliGuard",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": {
+    "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt"
+   },
    "jar": "https://oss4liview.moji.com/thd_file/2026/12/03/7261b9feb04150d583764fcbcfa82438.jpg;md5;8a3dc5169479659aff3d1ed391fff549"
   },
   {
-   "key": "Biliychxxxxxxx",
+   "key": "Biliychxxxxxxxx",
    "name": "哔哩哔哩┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -1257,7 +1280,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩听书xxxxxx",
+   "key": "哔哩哔哩听书xxxxx",
    "name": "哔哩｜听书",
    "type": 3,
    "api": "csp_Bili",
@@ -1271,7 +1294,7 @@
    "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lrzy/jar/dongli-spider.jar"
   },
   {
-   "key": "哔哩哔哩听书xxxxxxx",
+   "key": "哔哩哔哩听书xxxxxx",
    "name": "哔哩｜听书8cf8",
    "type": 3,
    "api": "csp_Bili",
@@ -1285,7 +1308,7 @@
    "jar": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
   },
   {
-   "key": "哔哩哔哩听书xxxxxxxx",
+   "key": "哔哩哔哩听书xxxxxxx",
    "name": "哔哩｜听书合集",
    "type": 3,
    "api": "csp_Bili",
@@ -1299,7 +1322,7 @@
    "jar": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar"
   },
   {
-   "key": "哔哩哔哩相声xxxxxx",
+   "key": "哔哩哔哩相声xxxxx",
    "name": "哔哩｜相声",
    "type": 3,
    "api": "csp_Bili",
@@ -1313,7 +1336,7 @@
    "jar": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lrzy/jar/dongli-spider.jar"
   },
   {
-   "key": "哔哩哔哩相声xxxxxxx",
+   "key": "哔哩哔哩相声xxxxxx",
    "name": "哔哩｜相声3031",
    "type": 3,
    "api": "csp_Bili",
@@ -1327,7 +1350,7 @@
    "jar": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
   },
   {
-   "key": "哔哩哔哩相声xxxxxxxx",
+   "key": "哔哩哔哩相声xxxxxxx",
    "name": "哔哩｜相声8f18",
    "type": 3,
    "api": "csp_Bili",
@@ -1341,7 +1364,7 @@
    "jar": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/jar/1.jar"
   },
   {
-   "key": "哔哩哔哩相声xxxxxxxxx",
+   "key": "哔哩哔哩相声xxxxxxxx",
    "name": "哔哩｜相声合集",
    "type": 3,
    "api": "csp_Bili",
@@ -1458,7 +1481,7 @@
    "key": "世界听书xxxxxxx",
    "name": "寰宇|听书",
    "type": 3,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
    "searchable": 1,
    "quickSearch": 0,
    "filterable": 1
@@ -1466,6 +1489,16 @@
   {
    "key": "BookHongGuo",
    "name": "小红┃听书",
+   "type": 3,
+   "api": "csp_BookHongGuoGuard",
+   "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "BookHongGuox",
+   "name": "小红┃听书92fe",
    "type": 3,
    "api": "csp_BookHongGuoGuard",
    "searchable": 1,
@@ -1479,6 +1512,16 @@
    "type": 3,
    "api": "csp_MusicAiKuWoaGuard",
    "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "MusicAiKuWoax",
+   "name": "小酷┃音乐3d35",
+   "type": 3,
+   "api": "csp_MusicAiKuWoaGuard",
+   "searchable": 1,
    "jar": "https://oss4liview.moji.com/thd_file/2026/12/03/7261b9feb04150d583764fcbcfa82438.jpg;md5;8a3dc5169479659aff3d1ed391fff549",
    "quickSearch": 1,
    "filterable": 1
@@ -1486,6 +1529,16 @@
   {
    "key": "BookHeMa",
    "name": "小马┃听书",
+   "type": 3,
+   "api": "csp_BookHeMaGuard",
+   "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "BookHeMax",
+   "name": "小马┃听书0bd0",
    "type": 3,
    "api": "csp_BookHeMaGuard",
    "searchable": 1,
@@ -1560,7 +1613,7 @@
    "api": "csp_TingBokan",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261203/jSVh/0X0/easy12.02.png;md5;c6b30559d6070466f8d4c34ae7ef46f7",
+   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261204/6Hv5/0X0/easy12.04-1.png;md5;7fe13e6e31e889c885651c7b4327fc89",
    "filterable": 1
   },
   {
@@ -1600,6 +1653,17 @@
   {
    "key": "BookAiYueTing",
    "name": "悦庭┃听书",
+   "type": 3,
+   "api": "csp_BookAiYueTingGuard",
+   "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "timeout": 120,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "BookAiYueTingx",
+   "name": "悦庭┃听书626b",
    "type": 3,
    "api": "csp_BookAiYueTingGuard",
    "searchable": 1,
@@ -1653,6 +1717,16 @@
    "type": 3,
    "api": "csp_MusicAi163Guard",
    "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "MusicAi163x",
+   "name": "易听┃音乐4be7",
+   "type": 3,
+   "api": "csp_MusicAi163Guard",
+   "searchable": 1,
    "jar": "https://oss4liview.moji.com/thd_file/2026/12/03/7261b9feb04150d583764fcbcfa82438.jpg;md5;8a3dc5169479659aff3d1ed391fff549",
    "quickSearch": 1,
    "filterable": 1
@@ -1664,21 +1738,11 @@
    "api": "csp_YueTingGuard",
    "searchable": 0,
    "quickSearch": 0,
-   "jar": "https://ztha.top/TVBox/ztha.jar;md5;fa149671d3bfb3a718b98c77f47cef45",
-   "filterable": 1
-  },
-  {
-   "key": "有声小说x",
-   "name": "有声┃小说35ba",
-   "type": 3,
-   "api": "csp_YueTingGuard",
-   "searchable": 0,
-   "quickSearch": 0,
    "jar": "https://qist.wyfc.qzz.io/jar/fan.txt;md5;dfd864bebe16bc5a121ef1f008430bb2",
    "filterable": 1
   },
   {
-   "key": "有声小说xx",
+   "key": "有声小说x",
    "name": "有声小说",
    "type": 3,
    "api": "csp_XBPQ",
@@ -1695,7 +1759,7 @@
    "filterable": 1
   },
   {
-   "key": "有声小说xxx",
+   "key": "有声小说xx",
    "name": "有声小说83f2",
    "type": 3,
    "api": "csp_YueTingGuard",
@@ -1732,6 +1796,16 @@
   {
    "key": "BookAi23TingShu",
    "name": "爱上┃听书",
+   "type": 3,
+   "api": "csp_BookAi23TingShuGuard",
+   "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "BookAi23TingShux",
+   "name": "爱上┃听书4434",
    "type": 3,
    "api": "csp_BookAi23TingShuGuard",
    "searchable": 1,
@@ -1780,13 +1854,13 @@
    "ext": "https://bitbucket.org/xduo/libs/raw/master/drpy_js/%E7%A7%8D%E5%AD%90%E9%9F%B3%E4%B9%90%5B%E5%90%AC%5D.js"
   },
   {
-   "key": "275听书",
-   "name": "站点000d",
+   "key": "听书网",
+   "name": "站点048b",
    "type": 3,
-   "api": "https://gitee.com/kevin0973/lc/raw/master/lib/275%E5%90%AC%E4%B9%A6.py",
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wliqi495-create/jaychouqq/refs/heads/main/yingshi/py9/%E5%90%AC%E4%B9%A6%E7%BD%91456.py",
    "searchable": 1,
    "quickSearch": 0,
-   "filterable": 0
+   "filterable": 1
   },
   {
    "key": "酷奇MV",
@@ -1798,26 +1872,6 @@
    "filterable": 1
   },
   {
-   "key": "听书网",
-   "name": "站点1d9b",
-   "type": 3,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wliqi495-create/jaychouqq/refs/heads/main/yingshi/py9/%E5%90%AC%E4%B9%A6%E7%BD%91456.py",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1
-  },
-  {
-   "key": "csp_ts",
-   "name": "站点3a7d",
-   "type": 3,
-   "api": "csp_XBPQ",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1,
-   "ext": "https://jihulab.com/ymz1231/json/-/raw/main/230.json",
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261203/jSVh/0X0/easy12.02.png;md5;c6b30559d6070466f8d4c34ae7ef46f7"
-  },
-  {
    "key": "相声",
    "name": "站点70c0",
    "type": 3,
@@ -1827,6 +1881,26 @@
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/XBPQ/%E7%9B%B8%E5%A3%B0.json",
    "jar": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/XBPQ.jar;md5;4145467d49e0437dc43e8bbb79e3ff7d",
    "filterable": 1
+  },
+  {
+   "key": "275听书",
+   "name": "站点93f8",
+   "type": 3,
+   "api": "https://gitee.com/kevin0973/lc/raw/master/lib/275%E5%90%AC%E4%B9%A6.py",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "csp_ts",
+   "name": "站点a852",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 1,
+   "ext": "https://jihulab.com/ymz1231/json/-/raw/main/230.json",
+   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261204/6Hv5/0X0/easy12.04-1.png;md5;7fe13e6e31e889c885651c7b4327fc89"
   },
   {
    "key": "评书",
@@ -1847,17 +1921,17 @@
    "searchable": 1,
    "quickSearch": 0,
    "ext": "https://m.ting15.com",
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261203/jSVh/0X0/easy12.02.png;md5;c6b30559d6070466f8d4c34ae7ef46f7",
+   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261204/6Hv5/0X0/easy12.04-1.png;md5;7fe13e6e31e889c885651c7b4327fc89",
    "filterable": 1
   },
   {
-   "key": "蜻蜓FMx",
+   "key": "蜻蜓FM",
    "name": "红蜻|FM",
    "type": 3,
    "api": "csp_QingtingFM",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261203/jSVh/0X0/easy12.02.png;md5;c6b30559d6070466f8d4c34ae7ef46f7",
+   "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261204/6Hv5/0X0/easy12.04-1.png;md5;7fe13e6e31e889c885651c7b4327fc89",
    "filterable": 1
   },
   {
@@ -1911,7 +1985,7 @@
    "filterable": 1
   },
   {
-   "key": "蜻蜓FMxx",
+   "key": "蜻蜓FMx",
    "name": "蜻蜓•FM",
    "type": 3,
    "api": "csp_QingtingFM",
@@ -1921,7 +1995,7 @@
    "filterable": 1
   },
   {
-   "key": "蜻蜓FMxxx",
+   "key": "蜻蜓FMxx",
    "name": "蜻蜓•FM0efd",
    "type": 3,
    "api": "csp_QingtingFM",
@@ -1931,7 +2005,7 @@
    "filterable": 1
   },
   {
-   "key": "蜻蜓FMxxxx",
+   "key": "蜻蜓FMxxx",
    "name": "蜻蜓•FM456c",
    "type": 3,
    "api": "csp_QingtingFM",
@@ -1941,7 +2015,7 @@
    "filterable": 1
   },
   {
-   "key": "蜻蜓FMxxxxx",
+   "key": "蜻蜓FMxxxx",
    "name": "蜻蜓•FM9e59",
    "type": 3,
    "api": "csp_QingtingFM",
@@ -1951,7 +2025,7 @@
    "filterable": 1
   },
   {
-   "key": "蜻蜓FMxxxxxx",
+   "key": "蜻蜓FMxxxxx",
    "name": "蜻蜓•FMedfe",
    "type": 3,
    "api": "csp_QingtingFM",
@@ -1961,7 +2035,7 @@
    "filterable": 1
   },
   {
-   "key": "蜻蜓FMxxxxxxx",
+   "key": "蜻蜓FMxxxxxx",
    "name": "蜻蜓｜广播",
    "type": 3,
    "api": "csp_QingTing",
@@ -2004,6 +2078,16 @@
   {
    "key": "MusicAiKuWo",
    "name": "酷听┃音乐",
+   "type": 3,
+   "api": "csp_MusicAiKuWoGuard",
+   "searchable": 1,
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "MusicAiKuWox",
+   "name": "酷听┃音乐975b",
    "type": 3,
    "api": "csp_MusicAiKuWoGuard",
    "searchable": 1,
@@ -2053,7 +2137,7 @@
    "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
-   "key": "Yinyuetaix",
+   "key": "Yinyuetaixx",
    "name": "音悦台┃音乐┃MV",
    "type": 3,
    "api": "csp_Yinyuetai",
@@ -2063,7 +2147,7 @@
    "filterable": 1
   },
   {
-   "key": "Yinyuetaixx",
+   "key": "Yinyuetaixxx",
    "name": "音悦台┃音乐┃MVb969",
    "type": 3,
    "api": "csp_Yinyuetai",
@@ -2113,7 +2197,7 @@
    "filterable": 1
   },
   {
-   "key": "酷狗xxxx",
+   "key": "酷狗xxxxx",
    "name": "音频|酷狗[jar]",
    "type": 3,
    "api": "csp_Kugou",
@@ -2163,7 +2247,7 @@
    "filterable": 1
   },
   {
-   "key": "哔哩哔哩听书xxxxxxxxx",
+   "key": "哔哩哔哩听书xxxxxxxx",
    "name": "｜哔哩｜听书",
    "type": 3,
    "api": "csp_Bili",
@@ -2177,7 +2261,7 @@
    "jar": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
   },
   {
-   "key": "哔哩哔哩相声xxxxxxxxxx",
+   "key": "哔哩哔哩相声xxxxxxxxx",
    "name": "｜哔哩｜相声",
    "type": 3,
    "api": "csp_Bili",
@@ -2215,7 +2299,7 @@
    "quickSearch": 1
   },
   {
-   "key": "蜻蜓FMxxxxxxxx",
+   "key": "蜻蜓FMxxxxxxx",
    "name": "｜蜻蜓┃广播",
    "type": 3,
    "api": "csp_QingTing",

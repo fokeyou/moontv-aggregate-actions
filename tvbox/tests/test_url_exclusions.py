@@ -133,11 +133,22 @@ class ConfigAliasTests(unittest.TestCase):
                 body, final_url = configs[url]
                 return json.dumps(body).encode("utf-8"), final_url
 
+            def fake_live(url, *_args, **_kwargs):
+                channel = {"name": "CCTV-1综合频道", "url": "https://streams.example.test/cctv1.m3u8",
+                           "group": "央视"}
+                collect.LIVE_PLAYLISTS[url] = {
+                    "channels": [channel],
+                    "freshness": {"updated_at": collect.LIVE_SCAN_NOW.isoformat(),
+                                  "evidence": "http-last-modified"},
+                    "final_url": url, "parsed_addresses": 1,
+                }
+                return True, [channel["name"]]
+
             with mock.patch.object(sys, "argv", args), \
                     mock.patch.object(collect, "fetch_with_mirrors", side_effect=fake_fetch) as fetch, \
                     mock.patch.object(collect, "inspect_site_rules"), \
                     mock.patch.object(collect, "probe_http_site", return_value=(True, "ok")) as probe, \
-                    mock.patch.object(collect, "check_live", return_value=(True, [f"TV{i}" for i in range(20)])) as live, \
+                    mock.patch.object(collect, "check_live", side_effect=fake_live) as live, \
                     mock.patch.object(collect.urllib.request, "urlopen", side_effect=AssertionError("Unexpected network")), \
                     contextlib.redirect_stdout(io.StringIO()):
                 collect.main()
