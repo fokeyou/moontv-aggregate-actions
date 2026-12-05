@@ -39,8 +39,9 @@
   "unknown-update-time": 53,
   "unsupported-source-url": 3
  },
- "live_providers_skipped": 218,
- "live_playlist": "iptv-cn.m3u",
+ "live_providers_skipped": 222,
+ "live_playlist": "iptv-cn.txt",
+ "live_legacy_m3u": "iptv-cn.m3u",
  "live_details": "iptv-cn.json",
  "multi_repo": "tvbox-multi-repo.json",
  "fallback": "tvbox-all.json"

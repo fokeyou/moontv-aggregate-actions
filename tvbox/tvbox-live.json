@@ -3,9 +3,9 @@
  "sites": [],
  "lives": [
   {
-   "name": "中国中文电视台·合并多线路",
+   "name": "中国中文电视台·分组多线路",
    "type": 0,
-   "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/iptv-cn.m3u"
+   "url": "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/iptv-cn.txt"
   }
  ]
 }

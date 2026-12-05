@@ -638,7 +638,7 @@ class OutputTests(unittest.TestCase):
             live = json.loads((out / "tvbox-live.json").read_text(encoding="utf-8"))
             fallback = json.loads((out / "tvbox-all.json").read_text(encoding="utf-8"))
             self.assertEqual({s["key"] for s in video["sites"]}, {"ordinary"})
-            self.assertEqual([l["url"] for l in live.get("lives", [])], [collect.LIVE_M3U_URL])
+            self.assertEqual([l["url"] for l in live.get("lives", [])], [collect.LIVE_TXT_URL])
             self.assertEqual({s["key"] for s in fallback["sites"]}, {"ordinary"})
             self.assertFalse(any(collect.is_adult_site(s) for s in fallback["sites"]))
             self.assertFalse((out / "tvbox-adult.json").exists())

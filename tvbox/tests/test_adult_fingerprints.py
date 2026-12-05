@@ -193,7 +193,7 @@ class AdultFingerprintTests(unittest.TestCase):
                     self.assertEqual([call.args[0] for call in live.call_args_list], [safe_live["url"]])
                     exported = json.loads((out / "tvbox-all.json").read_text(encoding="utf-8"))
                     self.assertEqual([item["api"] for item in exported["sites"]], [safe["api"]])
-                    self.assertEqual([item["url"] for item in exported["lives"]], [collect.LIVE_M3U_URL])
+                    self.assertEqual([item["url"] for item in exported["lives"]], [collect.LIVE_TXT_URL])
                     self.assertFalse((out / "tvbox-adult.json").exists())
                     raw = (out / collect.DENYLIST_FILENAME).read_text(encoding="utf-8")
                     evidence = json.loads(raw)

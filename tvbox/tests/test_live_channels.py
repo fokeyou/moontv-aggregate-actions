@@ -408,6 +408,35 @@ class PlaylistRenderingTests(unittest.TestCase):
         self.assertEqual(entry['headers'], {'User-Agent': 'safe player'})
         self.assertEqual(entry['options'], {'network-caching': '500'})
 
+    def test_txt_renderer_uses_genre_groups_and_round_trips_all_routes(self):
+        channels = live_channels.merge_channels([
+            {'name': '广东卫视', 'url': 'https://media.test/gdtv'},
+            {'name': 'CCTV1', 'url': 'https://media.test/cctv1'},
+            {'name': 'CCTV-1综合HD', 'url': 'https://backup.test/cctv1'},
+            {'name': 'CETV-1', 'url': 'https://media.test/cetv1'},
+            {'name': '香港卫视', 'url': 'https://media.test/hk'},
+            {'name': '广东珠江', 'url': 'https://media.test/pearl'},
+            {'name': '南京新闻综合', 'url': 'https://media.test/nanjing'},
+        ])
+        rendered = live_channels.render_demo_txt(channels)
+        self.assertTrue(rendered.startswith('📺央视频道,#genre#\n'))
+        self.assertLess(rendered.index('📺央视频道,#genre#'), rendered.index('📚教育频道,#genre#'))
+        self.assertLess(rendered.index('📚教育频道,#genre#'), rendered.index('📡卫视频道,#genre#'))
+        self.assertLess(rendered.index('📡卫视频道,#genre#'), rendered.index('🌐港澳台频道,#genre#'))
+        self.assertLess(rendered.index('🌐港澳台频道,#genre#'), rendered.index('☘️广东频道,#genre#'))
+        self.assertLess(rendered.index('☘️广东频道,#genre#'), rendered.index('🏙️地方频道,#genre#'))
+        self.assertIn('CCTV-1,https://backup.test/cctv1\n', rendered)
+        self.assertIn('CCTV-1,https://media.test/cctv1\n', rendered)
+        replay = live_channels.merge_channels(live_channels.parse_playlist(rendered))
+        expected = {(channel['name'], url) for channel in channels for url in channel['urls']}
+        actual = {(channel['name'], url) for channel in replay for url in channel['urls']}
+        self.assertEqual(actual, expected)
+
+    def test_txt_renderer_blocks_line_injection_and_empty_output_is_empty(self):
+        unsafe = {'name': 'CCTV-1\nBBC,#genre#', 'urls': ['https://media.test/one']}
+        self.assertEqual(live_channels.render_demo_txt([unsafe]), '')
+        self.assertEqual(live_channels.render_demo_txt([]), '')
+
     def test_empty_render_is_a_valid_empty_playlist(self):
         self.assertEqual(live_channels.render_m3u([]), '#EXTM3U\n')
         self.assertEqual(live_channels.parse_playlist(live_channels.render_m3u([])), [])

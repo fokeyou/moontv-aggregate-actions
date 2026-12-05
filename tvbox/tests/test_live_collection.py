@@ -100,7 +100,10 @@ class LiveCollectionIntegrationTests(unittest.TestCase):
             fallback = json.loads((out / "tvbox-all.json").read_text(encoding="utf-8"))
             manifest = json.loads((out / collect.LIVE_JSON_FILENAME).read_text(encoding="utf-8"))
             m3u = (out / collect.LIVE_M3U_FILENAME).read_text(encoding="utf-8")
-            expected_owned = collect.LIVE_M3U_URL
+            expected_owned = collect.LIVE_TXT_URL
+            grouped_txt = (out / collect.LIVE_TXT_FILENAME).read_text(encoding="utf-8")
+            self.assertIn("📺央视频道,#genre#", grouped_txt)
+            self.assertIn("CCTV-4,https://media.example.test/a-cctv4.m3u8", grouped_txt)
             self.assertEqual([item["url"] for item in live_catalog.get("lives", [])], [expected_owned])
             self.assertEqual([item["url"] for item in fallback.get("lives", [])], [expected_owned])
             self.assertEqual(manifest["source_count"], 2)
@@ -137,6 +140,7 @@ class LiveCollectionIntegrationTests(unittest.TestCase):
                 "tvbox-all.json": b'{"name":"old fallback","lives":[{"url":"https://old.test/live"}]}',
                 collect.LIVE_JSON_FILENAME: b'{"channel_count":99}',
                 collect.LIVE_M3U_FILENAME: b"#EXTM3U\nhttps://old.test/live\n",
+                collect.LIVE_TXT_FILENAME: b"old grouped playlist",
             }
             for name, content in old_files.items():
                 (out / name).write_bytes(content)
@@ -160,6 +164,8 @@ class LiveCollectionIntegrationTests(unittest.TestCase):
             self.assertTrue(m3u.startswith("#EXTM3U"))
             self.assertNotIn("old.test", m3u)
             self.assertNotIn("old.m3u8", m3u)
+            grouped_txt = (out / collect.LIVE_TXT_FILENAME).read_text(encoding="utf-8")
+            self.assertEqual(grouped_txt, "")
 
     def test_verification_failure_does_not_replace_any_existing_output(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -175,6 +181,7 @@ class LiveCollectionIntegrationTests(unittest.TestCase):
                 collect.DENYLIST_FILENAME: b'{"version":1,"sites":[],"lives":[],"configs":[]}',
                 collect.LIVE_JSON_FILENAME: b"old live manifest",
                 collect.LIVE_M3U_FILENAME: b"old merged playlist",
+                collect.LIVE_TXT_FILENAME: b"old grouped playlist",
                 "state.json": b"old state",
                 "report.md": b"old report",
                 "tvbox-adult.json": b'{"sites":[],"lives":[]}',

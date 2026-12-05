@@ -22,11 +22,14 @@ from collections import Counter, OrderedDict
 from datetime import datetime, timezone
 
 import live_freshness
-from live_channels import decode_playlist, is_chinese_channel, merge_channels, parse_playlist, render_m3u
+from live_channels import (decode_playlist, is_chinese_channel, merge_channels, parse_playlist,
+                           render_demo_txt, render_m3u)
 
 LIVE_M3U_FILENAME = "iptv-cn.m3u"
+LIVE_TXT_FILENAME = "iptv-cn.txt"
 LIVE_JSON_FILENAME = "iptv-cn.json"
 LIVE_M3U_URL = "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/" + LIVE_M3U_FILENAME
+LIVE_TXT_URL = "https://cdn.jsdelivr.net/gh/fokeyou/moontv-aggregate-actions@main/tvbox/" + LIVE_TXT_FILENAME
 LIVE_GENERATOR = "moontv-aggregate-actions/chinese-iptv"
 
 UA = ("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -377,12 +380,13 @@ def check_site(api, timeout=8):
 
 def is_generated_live_source(url):
     """Never refresh our own old channels by reimporting a generated artifact."""
-    if canonical_resource_url(url) == LIVE_M3U_URL:
+    if canonical_resource_url(url) in (LIVE_M3U_URL, LIVE_TXT_URL):
         return True
     location = live_freshness.github_file_identity(url)
     return bool(location and location["owner"].casefold() == "fokeyou" and
                 location["repo"].casefold() == "moontv-aggregate-actions" and
-                location["path"].rsplit("/", 1)[-1] in (LIVE_M3U_FILENAME, LIVE_JSON_FILENAME))
+                location["path"].rsplit("/", 1)[-1] in
+                (LIVE_M3U_FILENAME, LIVE_TXT_FILENAME, LIVE_JSON_FILENAME))
 
 
 def live_playlist_urls(site, base_url=""):
@@ -1571,16 +1575,25 @@ def main():
     assert live_m3u.startswith("#EXTM3U"), "invalid merged playlist header"
     first_line, _, remainder = live_m3u.partition("\n")
     live_m3u = first_line + "\n# Generated-By: " + LIVE_GENERATOR + "\n" + remainder
+    live_txt = render_demo_txt(merged_channels)
     if (any(not is_chinese_channel(entry) for entry in live_entries) or
             is_adult_text(merged_channels) or is_adult_text(live_source_records) or
-            is_adult_text(live_m3u)):
+            is_adult_text(live_m3u) or is_adult_text(live_txt) or
+            contains_cloud_url(merged_channels)):
         raise SystemExit("Refusing to publish unfiltered or adult IPTV channels")
-    roundtrip = merge_channels(parse_playlist(live_m3u, LIVE_M3U_URL))
     expected_streams = {(channel["id"], url) for channel in merged_channels for url in channel["urls"]}
-    actual_streams = {(channel["id"], url) for channel in roundtrip for url in channel["urls"]}
+    m3u_roundtrip = merge_channels(parse_playlist(live_m3u, LIVE_M3U_URL))
+    actual_streams = {(channel["id"], url) for channel in m3u_roundtrip for url in channel["urls"]}
     if actual_streams != expected_streams:
         raise SystemExit("Refusing to publish IPTV channels that do not round-trip")
-    live_alive = ([{"name": "中国中文电视台·合并多线路", "type": 0, "url": LIVE_M3U_URL,
+    txt_roundtrip = merge_channels(parse_playlist(live_txt, LIVE_TXT_URL))
+    expected_rows = Counter((channel["name"], url)
+                            for channel in merged_channels for url in channel["urls"])
+    actual_rows = Counter((channel["name"], url)
+                          for channel in txt_roundtrip for url in channel["urls"])
+    if actual_rows != expected_rows:
+        raise SystemExit("Refusing to publish grouped IPTV rows that do not round-trip")
+    live_alive = ([{"name": "中国中文电视台·分组多线路", "type": 0, "url": LIVE_TXT_URL,
                     "__category": "live"}] if merged_channels else [])
     print(f"[collect] fresh Chinese playlists={len(live_source_records)}/{len(llist)}; "
           f"channels={len(merged_channels)} addresses={live_address_count}; "
@@ -1699,10 +1712,11 @@ def main():
     # or deletion, including removal of the obsolete adult/yellow catalogs.
     for filename, data in pending_outputs.items():
         write_json_atomic(os.path.join(outdir, filename), data)
-    live_temp_path = os.path.join(outdir, LIVE_M3U_FILENAME + ".tmp")
-    with open(live_temp_path, "w", encoding="utf-8", newline="\n") as stream:
-        stream.write(live_m3u)
-    os.replace(live_temp_path, os.path.join(outdir, LIVE_M3U_FILENAME))
+    for filename, content in ((LIVE_M3U_FILENAME, live_m3u), (LIVE_TXT_FILENAME, live_txt)):
+        live_temp_path = os.path.join(outdir, filename + ".tmp")
+        with open(live_temp_path, "w", encoding="utf-8", newline="\n") as stream:
+            stream.write(content)
+        os.replace(live_temp_path, os.path.join(outdir, filename))
     for obsolete_name in ("tvbox-adult.json", "tvbox-yellow.json"):
         obsolete_path = os.path.join(outdir, obsolete_name)
         if os.path.isfile(obsolete_path):
@@ -1754,7 +1768,8 @@ def main():
         "live_unique_addresses": len(output_urls), "live_merge_diagnostics": live_merge_diagnostics,
         "live_cutoff": live_manifest["cutoff"], "live_rejections": dict(sorted(live_rejections.items())),
         "live_providers_skipped": live_provider_count,
-        "live_playlist": LIVE_M3U_FILENAME, "live_details": LIVE_JSON_FILENAME,
+        "live_playlist": LIVE_TXT_FILENAME, "live_legacy_m3u": LIVE_M3U_FILENAME,
+        "live_details": LIVE_JSON_FILENAME,
         "multi_repo": "tvbox-multi-repo.json", "fallback": "tvbox-all.json",
     })
     print("[done] wrote ordinary category catalogs, tvbox-multi-repo.json, and tvbox-all.json")

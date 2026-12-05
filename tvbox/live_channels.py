@@ -20,7 +20,7 @@ from collections.abc import Iterable, Mapping
 from functools import lru_cache
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 
-__all__ = ["decode_playlist", "parse_playlist", "is_chinese_channel", "merge_channels", "render_m3u"]
+__all__ = ["decode_playlist", "parse_playlist", "is_chinese_channel", "merge_channels", "render_m3u", "render_demo_txt"]
 
 _SCHEMES = frozenset({"http", "https", "rtmp", "rtmps", "rtsp", "udp", "rtp"})
 # These are source/configuration/documents, not individual playable streams.
@@ -1054,6 +1054,67 @@ def merge_channels(entries: Iterable[dict], diagnostics: dict | None = None) -> 
         diagnostics.update(ambiguous_urls=len(ambiguous), ambiguous_routes=ambiguous_routes,
                            empty_stations=empty_stations)
     return sorted(result, key=_station_sort)
+
+
+def _demo_group(channel: Mapping) -> str:
+    """Choose a stable human-readable category for the Guovin #genre# format."""
+    name = _text(channel.get("name", ""))
+    folded = name.casefold()
+    if folded.startswith("cctv-") or folded.startswith("cctv"):
+        return "📺央视频道"
+    if folded.startswith("cetv"):
+        return "📚教育频道"
+    if any(token in name for token in ("香港", "澳门", "台湾", "港台", "凤凰中文台", "凤凰资讯台")):
+        return "🌐港澳台频道"
+    if "卫视" in name:
+        return "📡卫视频道"
+    if any(token in name for token in ("广东", "广州", "深圳", "珠海", "佛山", "东莞", "中山", "江门",
+                                        "惠州", "汕头", "湛江", "梅州", "潮州", "肇庆", "茂名", "韶关",
+                                        "清远", "揭阳", "汕尾", "阳江", "河源", "云浮")):
+        return "☘️广东频道"
+    return "🏙️地方频道"
+
+
+def render_demo_txt(channels: Iterable[dict]) -> str:
+    """Render grouped ``name,url`` rows using Guovin/iptv-api's #genre# syntax.
+
+    The companion M3U remains available for players that need its extended
+    per-route playback options. HTTP headers are carried in TXT's pipe syntax.
+    """
+    groups = {}
+    for channel in channels:
+        if not isinstance(channel, Mapping):
+            continue
+        name = _text(channel.get("name", "")).replace(",", "，")
+        if not name or _CONTROL.search(name):
+            continue
+        addresses = channel.get("urls", [])
+        if not isinstance(addresses, (list, tuple)):
+            continue
+        group = _demo_group(channel)
+        routes = groups.setdefault(group, [])
+        for raw_address in addresses:
+            address, inline_headers = _url_parts(raw_address)
+            if not address:
+                continue
+            per_url = channel.get("url_metadata", {})
+            metadata = per_url.get(address, {}) if isinstance(per_url, Mapping) else {}
+            if not isinstance(metadata, Mapping):
+                metadata = {}
+            headers = _safe_map(metadata.get("headers", channel.get("headers", {})), headers=True)
+            headers.update(inline_headers)
+            if headers:
+                address += "|" + urlencode(sorted(headers.items()))
+            routes.append((name, address))
+
+    lines = []
+    for group in ("📺央视频道", "📚教育频道", "📡卫视频道", "🌐港澳台频道", "☘️广东频道", "🏙️地方频道"):
+        routes = groups.get(group, [])
+        if not routes:
+            continue
+        lines.append(group + ",#genre#")
+        lines.extend(name + "," + address for name, address in routes)
+    return "\n".join(lines) + ("\n" if lines else "")
 
 
 def render_m3u(channels: Iterable[dict]) -> str:

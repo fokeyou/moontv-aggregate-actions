@@ -46,6 +46,7 @@ class LiveOutputCompatibilityTests(unittest.TestCase):
                 collect.main()
             manifest = json.loads((root / collect.LIVE_JSON_FILENAME).read_text(encoding='utf-8'))
             m3u = (root / collect.LIVE_M3U_FILENAME).read_text(encoding='utf-8')
+            self.last_txt = (root / collect.LIVE_TXT_FILENAME).read_text(encoding='utf-8')
             state = json.loads((root / 'state.json').read_text(encoding='utf-8'))
             return manifest, m3u, state, request
 
@@ -66,6 +67,12 @@ class LiveOutputCompatibilityTests(unittest.TestCase):
         replay = merge_channels(parse_playlist(m3u))
         replay_headers = {key.casefold(): value for key, value in replay[0]['url_metadata'][self.stream_url]['headers'].items()}
         self.assertEqual(replay_headers, headers)
+        self.assertTrue(self.last_txt.startswith('📺央视频道,#genre#\n'))
+        self.assertIn('CCTV-1,' + self.stream_url + '|', self.last_txt)
+        txt_replay = merge_channels(parse_playlist(self.last_txt, collect.LIVE_TXT_URL))
+        self.assertEqual(txt_replay[0]['urls'], [self.stream_url])
+        txt_headers = {key.casefold(): value for key, value in txt_replay[0]['url_metadata'][self.stream_url]['headers'].items()}
+        self.assertEqual(txt_headers, headers)
 
     def test_probe_uses_actual_time_after_long_scan(self):
         now = datetime.now(timezone.utc)
