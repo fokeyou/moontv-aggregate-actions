@@ -321,11 +321,6 @@
       "api": "https://api.1080zyku.com/inc/apijson.php",
       "detail": "https://api.1080zyku.com"
     },
-    "www_hongniuzy3_com_provide_vod": {
-      "name": "🎬红牛资源",
-      "api": "https://www.hongniuzy3.com/api.php/provide/vod",
-      "detail": "https://www.hongniuzy3.com"
-    },
     "lovedan_net_provide_vod": {
       "name": "🎬艾旦影视",
       "api": "https://lovedan.net/api.php/provide/vod",
@@ -350,11 +345,6 @@
       "name": "🎬OK资源",
       "api": "https://api.okzyw.net/api.php/provide/vod",
       "detail": "https://okzyw.cc/index.php/label/help.html"
-    },
-    "cjhwba_com_provide_vod": {
-      "name": "🎬华为吧资源",
-      "api": "https://cjhwba.com/api.php/provide/vod",
-      "detail": "https://cjhwba.com"
     },
     "cdn_dzzyapi_com_provide_vod": {
       "name": "🎬大众资源采集接口",
@@ -386,10 +376,10 @@
       "api": "https://maoyanzy.com/api.php/provide/vod",
       "detail": "https://maoyanzy.com"
     },
-    "subocj_com_provide_vod": {
-      "name": "🎬速播资源",
-      "api": "https://subocj.com/api.php/provide/vod",
-      "detail": "https://subocj.com"
+    "www_hongniuzy3_com_provide_vod": {
+      "name": "🎬红牛资源",
+      "api": "https://www.hongniuzy3.com/api.php/provide/vod",
+      "detail": "https://www.hongniuzy3.com"
     },
     "ffzy5_tv_provide_vod": {
       "name": "🎬非凡资源站",
@@ -405,6 +395,11 @@
       "name": "🎬🔅樱花资源ᴴ",
       "api": "https://yhzy.cc/api.php/provide/vod",
       "detail": "https://yhzy.cc"
+    },
+    "subocj_com": {
+      "name": "🎬速播资源",
+      "api": "https://subocj.com/api.php/provide/vod",
+      "detail": "https://subocj.com"
     },
     "api_wsyzy_net": {
       "name": "🎬无水印资源网采集接口",
