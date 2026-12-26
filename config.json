@@ -351,11 +351,6 @@
       "api": "https://api.okzyw.net/api.php/provide/vod",
       "detail": "https://okzyw.cc/index.php/label/help.html"
     },
-    "lehootv_com_provide_vod": {
-      "name": "🎬乐活影视",
-      "api": "https://lehootv.com/api.php/provide/vod",
-      "detail": "https://lehootv.com"
-    },
     "cdn_dzzyapi_com_provide_vod": {
       "name": "🎬大众资源采集接口",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
