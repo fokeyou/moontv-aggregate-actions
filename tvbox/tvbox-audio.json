@@ -1,8 +1,8 @@
 {
- "name": "听书音频仓·307站",
+ "name": "听书音频仓·324站",
  "sites": [
   {
-   "key": "Biliychxxxxx",
+   "key": "Biliychxxxx",
    "name": "Bili歌曲",
    "type": 3,
    "api": "csp_BiliGuard",
@@ -33,8 +33,8 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
-   "ext": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/DJ.json",
-   "jar": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/DJ.jar"
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/xiaolinshao/linshao/main/DJ.json",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/xiaolinshao/linshao/main/DJ.jar"
   },
   {
    "key": "DJ音乐[听]",
@@ -52,17 +52,7 @@
    "type": 3,
    "api": "csp_MusicAiIKtvGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "MusicIKtv",
-   "name": "KTV┃音乐6814",
-   "type": 3,
-   "api": "csp_MusicIKtvGuard",
-   "searchable": 1,
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/90-88s/tvbox-config/spider.jar",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -82,7 +72,7 @@
    "type": 3,
    "api": "csp_Iktv",
    "searchable": 1,
-   "jar": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/ktv.jar",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/xiaolinshao/linshao/main/ktv.jar",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -107,11 +97,31 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_爱车MVx",
+   "name": "MV|爱车MV[js]c4f0",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E7%88%B1%E8%BD%A6MV.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "drpy_js_酷奇MV",
    "name": "MV|酷奇[js]",
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E9%85%B7%E5%A5%87MV.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_酷奇MVx",
+   "name": "MV|酷奇[js]0b3b",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E9%85%B7%E5%A5%87MV.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -132,7 +142,7 @@
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_005.py",
    "searchable": 1,
-   "quickSearch": 1,
+   "quickSearch": 0,
    "filterable": 1
   },
   {
@@ -141,77 +151,14 @@
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_007.py",
    "searchable": 1,
-   "quickSearch": 1,
+   "quickSearch": 0,
    "filterable": 1
   },
   {
-   "key": "podcast_cn",
-   "name": "[小说]中文播客",
+   "key": "py_010",
+   "name": "[书]易听书网",
    "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/podcast_cn.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "bokan_tingshu",
-   "name": "[小说]博看听书",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/bokan_tingshu.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "bili_tingshu",
-   "name": "[小说]哔哩哔哩听书",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/bili_tingshu.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "bili_bedtime_story",
-   "name": "[小说]哔哩睡前故事",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/bili_bedtime_story.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "jinxia_tingshu",
-   "name": "[小说]堇夏听书",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/jinxia_tingshu.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "声阅[听]",
-   "name": "[小说]声阅[听]",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/%E5%A3%B0%E9%98%85%5B%E5%90%AC%5D.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "悦听",
-   "name": "[小说]悦听",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/%E6%82%A6%E5%90%AC.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "bili_xiangsheng",
-   "name": "[影视]哔哩哔哩相声",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/bili_xiangsheng.py",
+   "api": "https://cfg.m2027.icu/py/py_010.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -222,7 +169,7 @@
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_196.py",
    "searchable": 1,
-   "quickSearch": 1,
+   "quickSearch": 0,
    "filterable": 1
   },
   {
@@ -230,6 +177,15 @@
    "name": "[音]影子音乐·12-07",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_197.py",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 1
+  },
+  {
+   "key": "py_198",
+   "name": "[音]枫叶音乐",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_198.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -240,61 +196,7 @@
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_201.py",
    "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "ximalaya",
-   "name": "[音乐]ximalaya",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/ximalaya.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "bili_music",
-   "name": "[音乐]哔哩哔哩音乐",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/bili_music.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "bili_square_dance",
-   "name": "[音乐]哔哩广场舞",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/bili_square_dance.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "buguyy_music",
-   "name": "[音乐]布谷音乐",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/buguyy_music.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "wusun_music",
-   "name": "[音乐]无损音乐",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/wusun_music.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "qingting_fm",
-   "name": "[音乐]蜻蜓FM",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/tian881020/tvbox-config@main/py/qingting_fm.py",
-   "searchable": 1,
-   "quickSearch": 1,
+   "quickSearch": 0,
    "filterable": 1
   },
   {
@@ -346,7 +248,7 @@
    "api": "csp_TSaowuAmns",
    "searchable": 1,
    "quickSearch": 1,
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png;md5;3d645ecf0e8b21abf01c40f4f70d9df3",
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591",
    "filterable": 1
   },
   {
@@ -386,7 +288,7 @@
    "api": "csp_TStyAmns",
    "searchable": 1,
    "quickSearch": 1,
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png;md5;3d645ecf0e8b21abf01c40f4f70d9df3",
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591",
    "filterable": 1
   },
   {
@@ -396,7 +298,7 @@
    "api": "csp_TStzgAmns",
    "searchable": 1,
    "quickSearch": 1,
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png;md5;3d645ecf0e8b21abf01c40f4f70d9df3",
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591",
    "filterable": 1
   },
   {
@@ -408,7 +310,7 @@
     "json": "https://img2.gelonghui.com/library/2b4eb-8fb08a6b-f9f1-48d8-816a-1bc712a85fefnull",
     "cookie": ""
    },
-   "jar": "https://img2.gelonghui.com/library/e8e98-1943892b-5e65-47df-a8e0-5e11db6adde1.png;md5;e8e98bebfbddd850cf4e8cff101c3e58%E2%80%8E",
+   "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -459,7 +361,7 @@
    "api": "csp_CzyyAmns",
    "searchable": 1,
    "quickSearch": 1,
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png;md5;3d645ecf0e8b21abf01c40f4f70d9df3",
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591",
    "filterable": 1
   },
   {
@@ -473,7 +375,7 @@
     "json": "https://cdn.waimaimingtang.com/file/images/bwc/20260527100843-9aefe070b5.aowu",
     "cookie": ""
    },
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png;md5;3d645ecf0e8b21abf01c40f4f70d9df3",
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591",
    "filterable": 1
   },
   {
@@ -593,7 +495,7 @@
    "api": "csp_KuwoAmns",
    "searchable": 1,
    "quickSearch": 1,
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png;md5;3d645ecf0e8b21abf01c40f4f70d9df3",
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591",
    "filterable": 1
   },
   {
@@ -631,35 +533,7 @@
      }
     ]
    },
-   "jar": "https://img2.gelonghui.com/library/e8e98-1943892b-5e65-47df-a8e0-5e11db6adde1.png;md5;e8e98bebfbddd850cf4e8cff101c3e58%E2%80%8E",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "KuGou",
-   "name": "┃酷狗┃音乐0e93",
-   "type": 3,
-   "api": "csp_KuGouAmns",
-   "searchable": 1,
-   "quickSearch": 1,
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png;md5;3d645ecf0e8b21abf01c40f4f70d9df3",
-   "filterable": 1
-  },
-  {
-   "key": "Kugou",
-   "name": "┃酷狗┃音乐6598",
-   "type": 3,
-   "api": "csp_Kugou",
-   "ext": {
-    "classes": [
-     {
-      "type_name": "酷狗",
-      "type_id": "kugou"
-     }
-    ]
-   },
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/76-102s/tvbox-config/spider.jar",
+   "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -719,6 +593,16 @@
    "filterable": 1
   },
   {
+   "key": "KuGou",
+   "name": "┃酷狗┃音乐ff2a",
+   "type": 3,
+   "api": "csp_KuGouAmns",
+   "searchable": 1,
+   "quickSearch": 1,
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591",
+   "filterable": 1
+  },
+  {
    "key": "TingBook",
    "name": "┆六月┆有声",
    "type": 3,
@@ -731,12 +615,12 @@
   },
   {
    "key": "TingBookx",
-   "name": "┆六月┆有声3514",
+   "name": "┆六月┆有声44e7",
    "type": 3,
    "api": "csp_TingBook",
    "searchable": 1,
    "ext": "https://app.365ting.com",
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -752,13 +636,13 @@
   },
   {
    "key": "ChuXinx",
-   "name": "┆初心┆音乐851a",
+   "name": "┆初心┆音乐a3ba",
    "type": 3,
    "api": "csp_ChuXin",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1"
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
   },
   {
    "key": "TingYou",
@@ -772,11 +656,11 @@
   },
   {
    "key": "TingYoux",
-   "name": "┆听友┆有声175c",
+   "name": "┆听友┆有声2cf1",
    "type": 3,
    "api": "csp_TingYou",
    "searchable": 1,
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -803,13 +687,13 @@
   },
   {
    "key": "TingBookJinXiax",
-   "name": "┆堇夏┆有声7cbe",
+   "name": "┆堇夏┆有声493f",
    "type": 3,
    "api": "csp_TingBookJinXia",
    "searchable": 1,
    "filterable": 1,
    "ext": "https://m.ting15.com",
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8",
    "quickSearch": 1
   },
   {
@@ -824,12 +708,12 @@
   },
   {
    "key": "Buguyyx",
-   "name": "┆布谷┆音乐d173",
+   "name": "┆布谷┆音乐89cc",
    "type": 3,
    "api": "csp_Buguyy",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8",
    "quickSearch": 1
   },
   {
@@ -853,7 +737,7 @@
   },
   {
    "key": "Music24bitx",
-   "name": "┆无损┆音乐4af8",
+   "name": "┆无损┆音乐06f4",
    "type": 3,
    "api": "csp_Music24bit",
    "searchable": 1,
@@ -866,7 +750,7 @@
      "薛之谦"
     ]
    },
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -882,13 +766,13 @@
   },
   {
    "key": "aitingx",
-   "name": "┆爱听┆音乐ad53",
+   "name": "┆爱听┆音乐0d4a",
    "type": 3,
    "api": "csp_AiTingMusic",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1"
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
   },
   {
    "key": "BiliGequx",
@@ -905,7 +789,7 @@
   },
   {
    "key": "BiliGequxx",
-   "name": "┆笔璃┆歌曲f533",
+   "name": "┆笔璃┆歌曲873a",
    "type": 3,
    "api": "csp_Bili",
    "searchable": 0,
@@ -913,7 +797,7 @@
    "ext": {
     "json": "https://nos.netease.com/ysf/6496356286589c68f52c2f99c0c674c7.txt"
    },
-   "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
+   "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8",
    "filterable": 1
   },
   {
@@ -930,16 +814,16 @@
    "filterable": 1
   },
   {
-   "key": "世界听书x",
+   "key": "d5_世界听书",
    "name": "世界•听书",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
+   "api": "https://qist.wyfc.qzz.io/xiaosa/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
   },
   {
-   "key": "世界听书xx",
+   "key": "世界听书x",
    "name": "世界•听书328d",
    "type": 3,
    "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
@@ -948,7 +832,7 @@
    "filterable": 1
   },
   {
-   "key": "世界听书xxx",
+   "key": "世界听书xx",
    "name": "世界•听书39da",
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/xiaosa/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
@@ -957,7 +841,7 @@
    "filterable": 1
   },
   {
-   "key": "世界听书xxxx",
+   "key": "世界听书xxx",
    "name": "世界•听书7c72",
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
@@ -966,10 +850,38 @@
    "filterable": 1
   },
   {
-   "key": "世界听书xxxxx",
+   "key": "世界听书xxxx",
    "name": "世界•听书af4d",
    "type": 3,
    "api": "https://java.keai.nyc.mn/https:/raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/%E6%BD%87%E6%B4%92/api/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "世界听书xxxxx",
+   "name": "世界•听书fdbc",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "py_205",
+   "name": "世界听书",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_205.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "世界听书xxxxxx",
+   "name": "世界｜听书资源",
+   "type": 3,
+   "api": "csp_TingShijie",
+   "jar": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -981,7 +893,7 @@
    "api": "csp_Music",
    "quickSearch": 0,
    "ext": "https://www.yyugg.com|play",
-   "jar": "https://img2.gelonghui.com/library/e8e98-1943892b-5e65-47df-a8e0-5e11db6adde1.png;md5;e8e98bebfbddd850cf4e8cff101c3e58%E2%80%8E",
+   "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
    "searchable": 1,
    "filterable": 1
   },
@@ -1194,7 +1106,7 @@
    "api": "csp_TingBokan",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1224,7 +1136,7 @@
    "api": "csp_TingBokan",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1234,7 +1146,7 @@
    "api": "csp_TingBokan",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1244,7 +1156,7 @@
    "api": "csp_TingBokan",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1268,11 +1180,31 @@
    "filterable": 1
   },
   {
+   "key": "hipy_js_博看听书",
+   "name": "博看听书┃JS",
+   "type": 3,
+   "api": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/nzsm/mir/main/mirror/wen9180__ziyong/js/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/220-179s/mirror/wen9180__ziyong/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js"
+  },
+  {
    "key": "drpy_js_i275听书",
    "name": "听书|i275听书[js]",
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/i275%E5%90%AC%E4%B9%A6.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_i275听书x",
+   "name": "听书|i275听书[js]982e",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/i275%E5%90%AC%E4%B9%A6.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -1288,11 +1220,31 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_六月听书x",
+   "name": "听书|六月听书[js]0259",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E5%85%AD%E6%9C%88%E5%90%AC%E4%B9%A6.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "drpy_js_博看听书x",
    "name": "听书|博看听书[js]",
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_博看听书xx",
+   "name": "听书|博看听书[js]07a6",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -1328,11 +1280,31 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_海洋听书x",
+   "name": "听书|海洋听书[js]fde0",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E6%B5%B7%E6%B4%8B%E5%90%AC%E4%B9%A6.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "drpy_js_爱上你听书网",
    "name": "听书|爱上你听书[js]",
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E7%88%B1%E4%B8%8A%E4%BD%A0%E5%90%AC%E4%B9%A6%E7%BD%91.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_爱上你听书网x",
+   "name": "听书|爱上你听书[js]e9ea",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E7%88%B1%E4%B8%8A%E4%BD%A0%E5%90%AC%E4%B9%A6%E7%BD%91.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -1348,6 +1320,17 @@
    "filterable": 1
   },
   {
+   "key": "100听书",
+   "name": "听书|秒播",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://yqx.imgos.cn/yqx/tv/lib/100%E5%90%AC%E4%B9%A6.json",
+   "jar": "https://tc-new.z.wiki/autoupload/jLN4jzkamM_tezLMeEZDHtiO_OyvX7mIgxFBfDMDErs/20260703/fx9w/yqx.jar"
+  },
+  {
    "key": "drpy_js_评书随身听",
    "name": "听书|评书随身听",
    "type": 3,
@@ -1358,7 +1341,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_博看听书xx",
+   "key": "drpy_js_博看听书xxx",
    "name": "听书•博看听书",
    "type": 3,
    "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js",
@@ -1367,7 +1350,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_博看听书xxx",
+   "key": "drpy_js_博看听书xxxx",
    "name": "听书•博看听书c2de",
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js",
@@ -1376,7 +1359,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_i275听书x",
+   "key": "drpy_js_i275听书xx",
    "name": "听书┃i275听书[js]",
    "type": 3,
    "api": "https://tv.203511.xyz/lib/drpy2.min.js",
@@ -1386,7 +1369,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_博看听书xxxx",
+   "key": "drpy_js_博看听书xxxxx",
    "name": "听书┃博看听书[js]",
    "type": 3,
    "api": "https://tv.203511.xyz/lib/drpy2.min.js",
@@ -1396,7 +1379,7 @@
    "filterable": 1
   },
   {
-   "key": "100听书",
+   "key": "100听书x",
    "name": "听书┃听书",
    "type": 3,
    "api": "csp_XBPQ",
@@ -1414,14 +1397,23 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://xiuxiu-pro-new.meitudata.com/posters/5cca79f28bfb84549073644bfff7c1ef.png;md5;30a59632d4633515621d4f3f4ba8fd83"
+   "jar": "https://nim-nosdn.netease.im/NTE4NDEwOA%3D%3D/bmltYV8yMDg2MzU4NTY2MDJfMTc5ODQ0NTU0MTcyMl85ZDE4MWQyNi1kMzBmLTQ2NzQtODE3MC05NGE4ZmYxOGE0ZjI%3D;md5;72507a910e070bcb3c2fed5048b31549"
   },
   {
-   "key": "drpy_js_爱上你听书网x",
+   "key": "drpy_js_爱上你听书网xx",
    "name": "听书┃爱上你听书[js]",
    "type": 3,
    "api": "https://tv.203511.xyz/lib/drpy2.min.js",
    "ext": "https://tv.203511.xyz/js/%E7%88%B1%E4%B8%8A%E4%BD%A0%E5%90%AC%E4%B9%A6%E7%BD%91.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "275听书",
+   "name": "听书｜小说听书",
+   "type": 3,
+   "api": "https://wget.la/raw.githubusercontent.com/tushen6/Tomorrow/master/py/275%E5%90%AC%E4%B9%A6.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -1433,7 +1425,7 @@
    "api": "csp_TingTingyou",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/0s7l7/20261220/MQKG/0X0/easy12.20-2.png;md5;c67d65ecf00267ec4b574122d58806dc",
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.27-3.png;md5;190c5df743ed82ee27f5ed420a07baf9",
    "filterable": 1
   },
   {
@@ -1443,7 +1435,7 @@
    "api": "csp_TingTingyou",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1453,7 +1445,7 @@
    "api": "csp_TingTingyou",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1473,7 +1465,7 @@
    "api": "csp_TingTingyou",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1483,7 +1475,7 @@
    "api": "csp_TingTingyou",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1516,7 +1508,17 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxx",
+   "key": "呦呦DJxxxxxx",
+   "name": "呦呦｜DJ音乐",
+   "type": 3,
+   "api": "csp_Djuu",
+   "jar": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "Biliychxxxxx",
    "name": "哔哔┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -1527,7 +1529,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxxx",
+   "key": "Biliychxxxxxx",
    "name": "哔哔┃歌曲a5f1",
    "type": 3,
    "api": "csp_Bili",
@@ -1538,7 +1540,7 @@
    "filterable": 1
   },
   {
-   "key": "Biliychxxxxxxxx",
+   "key": "Biliychxxxxxxx",
    "name": "哔哔┃歌曲b2c6",
    "type": 3,
    "api": "csp_Bili",
@@ -1559,7 +1561,7 @@
     "n": "哔哩听书",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1573,7 +1575,7 @@
     "n": "哔哩听书",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1587,7 +1589,7 @@
     "n": "哔哩听书",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1615,7 +1617,7 @@
     "n": "哔哩听书",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1629,7 +1631,7 @@
     "n": "哔哩相声",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1643,7 +1645,7 @@
     "n": "哔哩相声",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1671,7 +1673,7 @@
     "n": "哔哩相声",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1685,7 +1687,7 @@
     "n": "哔哩相声",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1699,7 +1701,7 @@
     "n": "哔哩音乐",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1727,7 +1729,7 @@
     "n": "哔哩音乐",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1741,7 +1743,7 @@
     "n": "哔哩音乐",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1755,7 +1757,7 @@
     "n": "哔哩音乐",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1769,7 +1771,7 @@
    "ext": {
     "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt"
    },
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f"
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
   },
   {
    "key": "biliychx",
@@ -1799,19 +1801,21 @@
   },
   {
    "key": "bili_new_gq",
-   "name": "哔哩┃歌曲a9bb",
+   "name": "哔哩┃歌曲·内置",
    "type": 3,
-   "api": "https://cfg.m2027.icu/py/bili_py_1216n.py",
+   "api": "https://cfg.m2027.icu/py/bili_py_1216v.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
    "ext": {
-    "json": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/33-170s/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt",
-    "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
+    "json": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/41-161s/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt",
+    "cookie": "https://cfg.m2027.icu/bili/cookie?t=HY-UXMJ-Z3CD-C2A2",
+    "tk": "HY-UXMJ-Z3CD-C2A2",
+    "hevc": 1
    }
   },
   {
-   "key": "Biliychxxxxxxxxx",
+   "key": "Biliychxxxxxxxx",
    "name": "哔哩哔哩┃歌曲",
    "type": 3,
    "api": "csp_Bili",
@@ -1837,17 +1841,17 @@
   },
   {
    "key": "哔哩哔哩听书xxxxxx",
-   "name": "哔哩｜听书8cf8",
+   "name": "哔哩｜听书c851",
    "type": 3,
    "api": "csp_Bili",
    "searchable": 0,
    "quickSearch": 0,
    "filterable": 0,
    "ext": {
-    "json": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/Bilibili/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E5%90%AC%E4%B9%A6.json",
+    "json": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/Bilibili/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E5%90%AC%E4%B9%A6.json",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
   },
   {
    "key": "哔哩哔哩听书xxxxxxx",
@@ -1879,20 +1883,6 @@
   },
   {
    "key": "哔哩哔哩相声xxxxxx",
-   "name": "哔哩｜相声3031",
-   "type": 3,
-   "api": "csp_Bili",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "ext": {
-    "json": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/Bilibili/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E7%9B%B8%E5%A3%B0.json",
-    "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
-   },
-   "jar": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
-  },
-  {
-   "key": "哔哩哔哩相声xxxxxxx",
    "name": "哔哩｜相声8f18",
    "type": 3,
    "api": "csp_Bili",
@@ -1904,6 +1894,20 @@
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
    "jar": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/jar/1.jar"
+  },
+  {
+   "key": "哔哩哔哩相声xxxxxxx",
+   "name": "哔哩｜相声c258",
+   "type": 3,
+   "api": "csp_Bili",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": {
+    "json": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/Bilibili/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E7%9B%B8%E5%A3%B0.json",
+    "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
+   },
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
   },
   {
    "key": "哔哩哔哩相声xxxxxxxx",
@@ -1935,17 +1939,17 @@
   },
   {
    "key": "哔哩哔哩演唱会x",
-   "name": "哔哩｜音乐33fa",
+   "name": "哔哩｜音乐54eb",
    "type": 3,
    "api": "csp_Bili",
    "searchable": 0,
    "quickSearch": 0,
    "filterable": 0,
    "ext": {
-    "json": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/Bilibili/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E6%BC%94%E5%94%B1%E4%BC%9A.json",
+    "json": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/Bilibili/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E6%BC%94%E5%94%B1%E4%BC%9A.json",
     "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
    },
-   "jar": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/jar/spider.jar"
   },
   {
    "key": "哔哩哔哩演唱会xx",
@@ -1962,6 +1966,20 @@
    "jar": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/jar/1.jar"
   },
   {
+   "key": "哔哩哔哩演唱会xxx",
+   "name": "哔哩｜音乐合集",
+   "type": 3,
+   "api": "csp_Bili",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 0,
+   "ext": {
+    "json": "https://gitee.com/fuleishu/fulei/raw/master/json/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E6%BC%94%E5%94%B1%E4%BC%9A.json",
+    "cookie": "https://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
+   },
+   "jar": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar"
+  },
+  {
    "key": "喜马拉雅.js",
    "name": "喜马拉雅",
    "type": 3,
@@ -1969,6 +1987,16 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "hipy_js_喜马拉雅[听]1",
+   "name": "喜马拉雅[听]┃JS",
+   "type": 3,
+   "api": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/nzsm/mir/main/mirror/wen9180__ziyong/js/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/220-179s/mirror/wen9180__ziyong/js/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%5B%E5%90%AC%5D.js"
   },
   {
    "key": "TSaowux",
@@ -1988,7 +2016,7 @@
    "searchable": 1,
    "quickSearch": 0,
    "ext": "https://m.ting15.com",
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -1999,7 +2027,7 @@
    "searchable": 1,
    "quickSearch": 0,
    "ext": "https://m.ting15.com",
-   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -2021,7 +2049,7 @@
    "searchable": 1,
    "quickSearch": 0,
    "ext": "https://m.ting15.com",
-   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -2032,7 +2060,7 @@
    "searchable": 1,
    "quickSearch": 0,
    "ext": "https://m.ting15.com",
-   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -2057,7 +2085,7 @@
    "filterable": 1
   },
   {
-   "key": "世界听书xxxxxx",
+   "key": "世界听书xxxxxxx",
    "name": "寰宇|听书",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
@@ -2071,7 +2099,7 @@
    "type": 3,
    "api": "csp_BookYunTingGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2081,7 +2109,7 @@
    "type": 3,
    "api": "csp_BookHongGuoGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2101,7 +2129,7 @@
    "type": 3,
    "api": "csp_MusicAiKuWoaGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2121,7 +2149,7 @@
    "type": 3,
    "api": "csp_BookHeMaGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2141,6 +2169,16 @@
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E6%9C%89%E5%A3%B0%E7%BB%98%E6%9C%AC%E7%BD%91.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_有声绘本网x",
+   "name": "少儿|有声绘本[js]aaf0",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E6%9C%89%E5%A3%B0%E7%BB%98%E6%9C%AC%E7%BD%91.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -2177,6 +2215,16 @@
   },
   {
    "key": "drpy_js_蜻蜓FMxx",
+   "name": "广播|蜻蜓FM[js]6da9",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E8%9C%BB%E8%9C%93FM.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_蜻蜓FMxxx",
    "name": "广播•蜻蜓FM",
    "type": 3,
    "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/js/%E8%9C%BB%E8%9C%93FM.js",
@@ -2185,7 +2233,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_蜻蜓FMxxx",
+   "key": "drpy_js_蜻蜓FMxxxx",
    "name": "广播•蜻蜓FMb0dd",
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/js/%E8%9C%BB%E8%9C%93FM.js",
@@ -2194,7 +2242,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_蜻蜓FMxxxx",
+   "key": "drpy_js_蜻蜓FMxxxxx",
    "name": "广播┃蜻蜓FM[js]",
    "type": 3,
    "api": "https://tv.203511.xyz/lib/drpy2.min.js",
@@ -2210,7 +2258,7 @@
    "api": "csp_TingBokan",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/0s7l7/20261220/MQKG/0X0/easy12.20-2.png;md5;c67d65ecf00267ec4b574122d58806dc",
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.27-3.png;md5;190c5df743ed82ee27f5ed420a07baf9",
    "filterable": 1
   },
   {
@@ -2225,7 +2273,7 @@
     "danmu": true,
     "danmu_api": "https://dm.211.li/nonay"
    },
-   "jar": "https://xiuxiu-pro-new.meitudata.com/posters/5cca79f28bfb84549073644bfff7c1ef.png;md5;30a59632d4633515621d4f3f4ba8fd83"
+   "jar": "https://nim-nosdn.netease.im/NTE4NDEwOA%3D%3D/bmltYV8yMDg2MzU4NTY2MDJfMTc5ODQ0NTU0MTcyMl85ZDE4MWQyNi1kMzBmLTQ2NzQtODE3MC05NGE4ZmYxOGE0ZjI%3D;md5;72507a910e070bcb3c2fed5048b31549"
   },
   {
    "key": "drpy_js_cokemv[V2]",
@@ -2233,6 +2281,16 @@
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/cokemv%5BV2%5D.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_cokemv[V2]x",
+   "name": "影视|cokemv[V2]8395",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/cokemv%5BV2%5D.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -2248,12 +2306,22 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_cokemvx",
+   "name": "影视|cokemv[js]0cfa",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/cokemv.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "BookAiYueTing",
    "name": "悦庭┃听书",
    "type": 3,
    "api": "csp_BookAiYueTingGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "timeout": 120,
    "quickSearch": 1,
    "filterable": 1
@@ -2265,17 +2333,6 @@
    "api": "csp_BookAiYueTingGuard",
    "searchable": 1,
    "jar": "https://oss4liview.moji.com/thd_file/2026/10/26/837a77b77fc98aba6b97856944e94d7c.jpg;md5;722d5c1bdcb1b38fc62874941e060d6b",
-   "timeout": 120,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "BookYueTing",
-   "name": "悦庭┃听书d588",
-   "type": 3,
-   "api": "csp_BookYueTingGuard",
-   "searchable": 1,
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/76-102s/tvbox-config/spider.jar",
    "timeout": 120,
    "quickSearch": 1,
    "filterable": 1
@@ -2380,7 +2437,7 @@
    "ext": {
     "json": "https://nos.netease.com/ysf/5af5fbe12a88b7c45aa1c21e6551826c.txt"
    },
-   "jar": "https://qist.wyfc.qzz.io/jar/fan.txt;md5;59126ce800be5972d1d4864b024aaabb",
+   "jar": "https://qist.wyfc.qzz.io/jar/fan.txt;md5;9d27dfc2e257edd2f1a0f34a115be155",
    "filterable": 1
   },
   {
@@ -2415,7 +2472,7 @@
    "type": 3,
    "api": "csp_MusicAi163Guard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2426,16 +2483,6 @@
    "api": "csp_MusicAi163Guard",
    "searchable": 1,
    "jar": "https://oss4liview.moji.com/thd_file/2026/10/26/837a77b77fc98aba6b97856944e94d7c.jpg;md5;722d5c1bdcb1b38fc62874941e060d6b",
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "Music163",
-   "name": "易听┃音乐d5ec",
-   "type": 3,
-   "api": "csp_Music163Guard",
-   "searchable": 1,
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/90-88s/tvbox-config/spider.jar",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2456,7 +2503,7 @@
    "api": "csp_YueTingGuard",
    "searchable": 0,
    "quickSearch": 0,
-   "jar": "https://qist.wyfc.qzz.io/jar/fan.txt;md5;59126ce800be5972d1d4864b024aaabb",
+   "jar": "https://qist.wyfc.qzz.io/jar/fan.txt;md5;9d27dfc2e257edd2f1a0f34a115be155",
    "filterable": 1
   },
   {
@@ -2507,11 +2554,44 @@
    "filterable": 1
   },
   {
+   "key": "hipy_js_有声小说吧[听]",
+   "name": "有声小说吧[听]┃JS",
+   "type": 3,
+   "api": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/nzsm/mir/main/mirror/wen9180__ziyong/js/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/220-179s/mirror/wen9180__ziyong/js/%E6%9C%89%E5%A3%B0%E5%B0%8F%E8%AF%B4%E5%90%A7.js"
+  },
+  {
    "key": "有声绘本网[听].js",
    "name": "有声绘本网[听]",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wliqi495-create/jaychouqq/refs/heads/main/yingshi/js/drpy2.min.js",
    "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/7-698s/heads/main/yingshi/js/%E6%9C%89%E5%A3%B0%E7%BB%98%E6%9C%AC%E7%BD%91%5B%E5%90%AC%5D.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "hipy_js_有声绘本网[听]",
+   "name": "有声绘本网[听]┃JS",
+   "type": 3,
+   "api": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/nzsm/mir/main/mirror/wen9180__ziyong/js/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/220-179s/mirror/wen9180__ziyong/js/%E6%9C%89%E5%A3%B0%E7%BB%98%E6%9C%AC%E7%BD%91%5B%E5%90%AC%5D.js"
+  },
+  {
+   "key": "本地小说",
+   "name": "本地小说",
+   "type": 3,
+   "api": "csp_ProxySpider",
+   "ext": {
+    "class": "NovelBd"
+   },
+   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/171-37s/jar/pro.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -2523,16 +2603,6 @@
    "api": "csp_BookAiShiJieGuard",
    "searchable": 1,
    "jar": "https://oss4liview.moji.com/thd_file/2026/10/26/837a77b77fc98aba6b97856944e94d7c.jpg;md5;722d5c1bdcb1b38fc62874941e060d6b",
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "BookShiJie",
-   "name": "极品┃听书8496",
-   "type": 3,
-   "api": "csp_BookShiJieGuard",
-   "searchable": 1,
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/76-102s/tvbox-config/spider.jar",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2567,7 +2637,7 @@
     "danmu": true,
     "danmu_api": "https://dm.211.li/nonay"
    },
-   "jar": "https://xiuxiu-pro-new.meitudata.com/posters/5cca79f28bfb84549073644bfff7c1ef.png;md5;30a59632d4633515621d4f3f4ba8fd83"
+   "jar": "https://nim-nosdn.netease.im/NTE4NDEwOA%3D%3D/bmltYV8yMDg2MzU4NTY2MDJfMTc5ODQ0NTU0MTcyMl85ZDE4MWQyNi1kMzBmLTQ2NzQtODE3MC05NGE4ZmYxOGE0ZjI%3D;md5;72507a910e070bcb3c2fed5048b31549"
   },
   {
    "key": "tingchina",
@@ -2617,7 +2687,7 @@
    "type": 3,
    "api": "csp_BookAi23TingShuGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -2632,14 +2702,14 @@
    "filterable": 1
   },
   {
-   "key": "Book23TingShu",
-   "name": "爱上┃听书5195",
+   "key": "hipy_js_爱上你听书网",
+   "name": "爱上你听书网┃JS",
    "type": 3,
-   "api": "csp_Book23TingShuGuard",
+   "api": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/nzsm/mir/main/mirror/wen9180__ziyong/js/drpy2.min.js",
    "searchable": 1,
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/76-102s/tvbox-config/spider.jar",
    "quickSearch": 1,
-   "filterable": 1
+   "filterable": 1,
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/220-179s/mirror/wen9180__ziyong/js/%E7%88%B1%E4%B8%8A%E4%BD%A0%E5%90%AC%E4%B9%A6%E7%BD%91.js"
   },
   {
    "key": "aitingxx",
@@ -2682,6 +2752,16 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_相声随身听xx",
+   "name": "相声|相声随身听[js]4ea3",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E7%9B%B8%E5%A3%B0%E9%9A%8F%E8%BA%AB%E5%90%AC.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "相声随身听[听].js",
    "name": "相声随身听",
    "type": 3,
@@ -2699,8 +2779,8 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
-   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/12-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/COKEMV%E5%BD%B1%E9%99%A2.json",
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/12-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/XYQ.jar"
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/14-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/COKEMV%E5%BD%B1%E9%99%A2.json",
+   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/14-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/XYQ.jar"
   },
   {
    "key": "csp_XYQHiker_CokemvFun",
@@ -2710,8 +2790,8 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
-   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/12-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/CokemvFun.json",
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/12-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/XYQ.jar"
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/14-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/CokemvFun.json",
+   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/14-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/XYQ.jar"
   },
   {
    "key": "csp_XYQHiker_DJ呦呦音乐网",
@@ -2721,8 +2801,18 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
-   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/12-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/DJ%E5%91%A6%E5%91%A6%E9%9F%B3%E4%B9%90%E7%BD%91.json",
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/12-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/XYQ.jar"
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/14-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/DJ%E5%91%A6%E5%91%A6%E9%9F%B3%E4%B9%90%E7%BD%91.json",
+   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/14-427s/box/tm/sites/%E7%A0%81%E4%B8%8A%F0%9F%91%93%E9%A6%99/XYQ.jar"
+  },
+  {
+   "key": "xmvm",
+   "name": "神马影视.py(关梯)",
+   "type": 3,
+   "api": "https://lytvs.top/py/shenmayingshi.py",
+   "ext": "",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "hipy_js_种子音乐[听]",
@@ -2736,37 +2826,36 @@
   },
   {
    "key": "hipy_js_种子音乐[听]x",
-   "name": "种子音乐[听](drpy_t3)0cf8",
+   "name": "种子音乐[听](drpy_t3)b71c",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/drpy_libs/drpy2.min.js",
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/drpy_libs/drpy2.min.js",
    "searchable": 1,
    "quickSearch": 0,
    "filterable": 1,
    "ext": "https://bitbucket.org/xduo/libs/raw/master/drpy_js/%E7%A7%8D%E5%AD%90%E9%9F%B3%E4%B9%90%5B%E5%90%AC%5D.js"
   },
   {
-   "key": "酷奇MV",
-   "name": "站点1c18",
+   "key": "hipy_js_种子音乐[听]xx",
+   "name": "种子音乐[听]┃JS",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/%E7%8C%AB/kuqimv_open.js",
+   "api": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/nzsm/mir/main/mirror/wen9180__ziyong/js/drpy2.min.js",
    "searchable": 1,
    "quickSearch": 1,
-   "filterable": 1
+   "filterable": 1,
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/220-179s/mirror/wen9180__ziyong/js/%E7%A7%8D%E5%AD%90%E9%9F%B3%E4%B9%90%5B%E5%90%AC%5D.js"
   },
   {
-   "key": "相声",
-   "name": "站点70c0",
+   "key": "275听书x",
+   "name": "站点1dd6",
    "type": 3,
-   "api": "csp_XBPQ",
-   "searchable": 0,
+   "api": "https://gitee.com/kevin0973/lc/raw/master/lib/275%E5%90%AC%E4%B9%A6.py",
+   "searchable": 1,
    "quickSearch": 0,
-   "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/XBPQ/%E7%9B%B8%E5%A3%B0.json",
-   "jar": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/XBPQ.jar;md5;4145467d49e0437dc43e8bbb79e3ff7d",
-   "filterable": 1
+   "filterable": 0
   },
   {
    "key": "听书网",
-   "name": "站点9c34",
+   "name": "站点280c",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wliqi495-create/jaychouqq/refs/heads/main/yingshi/py9/%E5%90%AC%E4%B9%A6%E7%BD%91456.py",
    "searchable": 1,
@@ -2774,26 +2863,46 @@
    "filterable": 1
   },
   {
+   "key": "酷奇MV",
+   "name": "站点59df",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/xiaolinshao/linshao/main/%E7%8C%AB/kuqimv_open.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "评书",
-   "name": "站点cd95",
+   "name": "站点859a",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 0,
    "quickSearch": 0,
-   "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/XBPQ/%E8%AF%84%E4%B9%A6.json",
-   "jar": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/XBPQ.jar;md5;4145467d49e0437dc43e8bbb79e3ff7d",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/XBPQ/%E8%AF%84%E4%B9%A6.json",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/XBPQ.jar;md5;4145467d49e0437dc43e8bbb79e3ff7d",
    "filterable": 1
   },
   {
    "key": "csp_ts",
-   "name": "站点e703",
+   "name": "站点91b2",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
    "quickSearch": 0,
    "filterable": 1,
    "ext": "https://jihulab.com/ymz1231/json/-/raw/main/230.json",
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/0s7l7/20261220/MQKG/0X0/easy12.20-2.png;md5;c67d65ecf00267ec4b574122d58806dc"
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.27-3.png;md5;190c5df743ed82ee27f5ed420a07baf9"
+  },
+  {
+   "key": "相声",
+   "name": "站点ba8e",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 0,
+   "quickSearch": 0,
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/XBPQ/%E7%9B%B8%E5%A3%B0.json",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/XBPQ.jar;md5;4145467d49e0437dc43e8bbb79e3ff7d",
+   "filterable": 1
   },
   {
    "key": "275听书-带封面.py",
@@ -2812,7 +2921,7 @@
    "searchable": 1,
    "quickSearch": 0,
    "ext": "https://m.ting15.com",
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/0s7l7/20261220/MQKG/0X0/easy12.20-2.png;md5;c67d65ecf00267ec4b574122d58806dc",
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.27-3.png;md5;190c5df743ed82ee27f5ed420a07baf9",
    "filterable": 1
   },
   {
@@ -2822,7 +2931,7 @@
    "api": "csp_QingtingFM",
    "searchable": 1,
    "quickSearch": 0,
-   "jar": "https://s1.tuoguanyun.cn/autoupload/f/0s7l7/20261220/MQKG/0X0/easy12.20-2.png;md5;c67d65ecf00267ec4b574122d58806dc",
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.27-3.png;md5;190c5df743ed82ee27f5ed420a07baf9",
    "filterable": 1
   },
   {
@@ -2830,7 +2939,7 @@
    "name": "综合·cokemv",
    "type": 3,
    "api": "https://fastly.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js",
-   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/123-57s/gh/gaotianliuyun/gao@master/js/cokemv.js",
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/134-57s/gh/gaotianliuyun/gao@master/js/cokemv.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -2864,6 +2973,16 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_播客x",
+   "name": "聚合|播客[js]a607",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E6%92%AD%E5%AE%A2.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "聚合音乐.js",
    "name": "聚合音乐",
    "type": 3,
@@ -2873,7 +2992,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_蜻蜓FMxxxxx",
+   "key": "drpy_js_蜻蜓FMxxxxxx",
    "name": "蜻蜓FM[js]",
    "type": 3,
    "api": "https://raw.giteeusercontent.com/lsc800416/TV/raw/master/lib/drpy2.min.js",
@@ -2883,12 +3002,12 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_蜻蜓FMxxxxxx",
-   "name": "蜻蜓FM[js]b81c",
+   "key": "drpy_js_蜻蜓FMxxxxxxx",
+   "name": "蜻蜓FM[js]c07c",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/lib/drpy2.min.js",
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/lib/drpy2.min.js",
    "quickSearch": 0,
-   "ext": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/js/%E8%9C%BB%E8%9C%93FM.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/js/%E8%9C%BB%E8%9C%93FM.js",
    "searchable": 1,
    "filterable": 1
   },
@@ -2899,7 +3018,7 @@
    "api": "csp_QingtingFM",
    "searchable": 0,
    "quickSearch": 0,
-   "jar": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -2909,7 +3028,7 @@
    "api": "csp_QingtingFM",
    "searchable": 0,
    "quickSearch": 0,
-   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/xiaosa/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -2919,7 +3038,7 @@
    "api": "csp_QingtingFM",
    "searchable": 0,
    "quickSearch": 0,
-   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -2939,7 +3058,7 @@
    "api": "csp_QingtingFM",
    "searchable": 0,
    "quickSearch": 0,
-   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+   "jar": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar;md5;ac635ea1564b1ca2d5ab6b65b0c4c3b9",
    "filterable": 1
   },
   {
@@ -2975,6 +3094,16 @@
   },
   {
    "key": "drpy_js_评书随身听xx",
+   "name": "评书|评书随身听[js]aaae",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E8%AF%84%E4%B9%A6%E9%9A%8F%E8%BA%AB%E5%90%AC.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_评书随身听xxx",
    "name": "评书┃评书随身听[js]",
    "type": 3,
    "api": "https://tv.203511.xyz/lib/drpy2.min.js",
@@ -2989,6 +3118,16 @@
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wliqi495-create/jaychouqq/refs/heads/main/yingshi/js/drpy2.min.js",
    "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/7-698s/heads/main/yingshi/js/%E8%AF%84%E4%B9%A6%E9%9A%8F%E8%BA%AB%E5%90%AC.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "轮回DJ",
+   "name": "轮回｜DJ音乐",
+   "type": 3,
+   "api": "csp_Djlh",
+   "jar": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -3019,17 +3158,7 @@
    "type": 3,
    "api": "csp_MusicAiKuWoGuard",
    "searchable": 1,
-   "jar": "https://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "MusicKuWo",
-   "name": "酷听┃音乐5357",
-   "type": 3,
-   "api": "csp_MusicKuWoGuard",
-   "searchable": 1,
-   "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/90-88s/tvbox-config/spider.jar",
+   "jar": "https://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -3094,6 +3223,16 @@
    "filterable": 1
   },
   {
+   "key": "hipy_js_酷我听书[听]",
+   "name": "酷我听书[听]┃JS",
+   "type": 3,
+   "api": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/nzsm/mir/main/mirror/wen9180__ziyong/js/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/hebijunge/tvbox-config/main/deps/auto/220-179s/mirror/wen9180__ziyong/js/%E9%85%B7%E6%88%91%E5%90%AC%E4%B9%A6%5B%E5%90%AC%5D.js"
+  },
+  {
    "key": "kw444.py",
    "name": "酷我音乐11",
    "type": 3,
@@ -3121,8 +3260,8 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
-   "ext": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/json/%E9%97%AA%E9%97%AA%E9%9F%B3%E4%B9%90%E7%BD%91.json",
-   "jar": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/lege0001/TVbox/main/TV/json/%E9%97%AA%E9%97%AA%E9%9F%B3%E4%B9%90%E7%BD%91.json",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/lege0001/TVbox/main/TV/jar/xyqxbpq.jar"
   },
   {
    "key": "阅读助手",
@@ -3156,17 +3295,17 @@
    "type": 3,
    "api": "csp_Yinyuetai",
    "searchable": 1,
-   "jar": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/ktv.jar",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/xiaolinshao/linshao/main/ktv.jar",
    "quickSearch": 1,
    "filterable": 1
   },
   {
    "key": "Yinyuetaixxx",
-   "name": "音悦台┃音乐┃MVb969",
+   "name": "音悦台┃音乐┃MV60a5",
    "type": 3,
    "api": "csp_Yinyuetai",
    "searchable": 1,
-   "jar": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/0229.jar",
+   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/xiaolinshao/linshao/main/0229.jar",
    "quickSearch": 1,
    "filterable": 1
   },
@@ -3176,6 +3315,16 @@
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/A8%E9%9F%B3%E4%B9%90.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_A8音乐x",
+   "name": "音频|A8音乐[js]5af3",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/A8%E9%9F%B3%E4%B9%90.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -3191,11 +3340,31 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_DJ音乐x",
+   "name": "音频|DJ音乐[js]7d89",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/DJ%E9%9F%B3%E4%B9%90.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "drpy_js_啦啦DJ",
    "name": "音频|啦啦DJ[js]",
    "type": 3,
    "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E5%95%A6%E5%95%A6DJ.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "drpy_js_啦啦DJx",
+   "name": "音频|啦啦DJ[js]08ad",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E5%95%A6%E5%95%A6DJ.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -3211,6 +3380,16 @@
    "filterable": 1
   },
   {
+   "key": "drpy_js_清风DJx",
+   "name": "音频|清风DJ[js]33f6",
+   "type": 3,
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E6%B8%85%E9%A3%8EDJ.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "酷狗xxxxxx",
    "name": "音频|酷狗[jar]",
    "type": 3,
@@ -3221,7 +3400,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_A8音乐x",
+   "key": "drpy_js_A8音乐xx",
    "name": "音频•A8音乐",
    "type": 3,
    "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/js/A8%E9%9F%B3%E4%B9%90.js",
@@ -3230,7 +3409,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_A8音乐xx",
+   "key": "drpy_js_A8音乐xxx",
    "name": "音频•A8音乐b139",
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/js/A8%E9%9F%B3%E4%B9%90.js",
@@ -3239,7 +3418,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_DJ音乐x",
+   "key": "drpy_js_DJ音乐xx",
    "name": "音频•DJ音乐",
    "type": 3,
    "api": "https://gh.zrfme.com/https:/raw.githubusercontent.com/qist/tvbox/master/js/DJ%E9%9F%B3%E4%B9%90.js",
@@ -3248,7 +3427,7 @@
    "filterable": 1
   },
   {
-   "key": "drpy_js_DJ音乐xx",
+   "key": "drpy_js_DJ音乐xxx",
    "name": "音频•DJ音乐0654",
    "type": 3,
    "api": "https://qist.wyfc.qzz.io/js/DJ%E9%9F%B3%E4%B9%90.js",
@@ -3268,12 +3447,12 @@
   },
   {
    "key": "MV点播x",
-   "name": "顺MV欣赏3089",
+   "name": "顺MV欣赏35a9",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/mv/live2cms.js",
+   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/mv/live2cms.js",
    "searchable": 1,
    "quickSearch": 0,
-   "ext": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/mv/%E4%B8%87%E9%A6%96MV.json",
+   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/lishuncai8881/TVBox/main/mv/%E4%B8%87%E9%A6%96MV.json",
    "filterable": 1
   },
   {
@@ -3305,7 +3484,7 @@
    "jar": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
   },
   {
-   "key": "哔哩哔哩演唱会xxx",
+   "key": "哔哩哔哩演唱会xxxx",
    "name": "｜哔哩｜音乐",
    "type": 3,
    "api": "csp_Bili",

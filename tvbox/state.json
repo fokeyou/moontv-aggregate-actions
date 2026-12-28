@@ -1,45 +1,45 @@
 {
- "time": "2026-12-21T12:34:16",
+ "time": "2026-12-28T13:59:14",
  "entries": 131,
- "adult_sources_excluded": 2699,
- "adult_configs_blocked": 592,
- "adult_sites_blocked": 1387,
+ "adult_sources_excluded": 2711,
+ "adult_configs_blocked": 600,
+ "adult_sites_blocked": 1434,
  "adult_lives_blocked": 22,
  "adult_fingerprints": {
-  "sites": 2190,
+  "sites": 2640,
   "lives": 70,
-  "configs": 822
+  "configs": 830
  },
- "cloud_sources_excluded": 322,
- "cloud_sites_blocked": 327,
+ "cloud_sources_excluded": 333,
+ "cloud_sites_blocked": 371,
  "cloud_lives_blocked": 0,
- "sites": 4645,
+ "sites": 5028,
  "categories": {
-  "video": 4338,
+  "video": 4704,
   "live": 0,
-  "audio": 307
+  "audio": 324
  },
  "live_sources": 1,
  "live_upstreams": 19,
- "live_candidates": 297,
- "live_channels": 1139,
- "live_addresses": 16040,
- "live_unique_addresses": 16040,
+ "live_candidates": 308,
+ "live_channels": 1005,
+ "live_addresses": 13136,
+ "live_unique_addresses": 13136,
  "live_merge_diagnostics": {
-  "ambiguous_urls": 59,
-  "ambiguous_routes": 124,
-  "empty_stations": 49
+  "ambiguous_urls": 60,
+  "ambiguous_routes": 125,
+  "empty_stations": 52
  },
- "live_cutoff": "2026-11-21T12:33:36.833001+00:00",
+ "live_cutoff": "2026-11-28T13:58:09.519673+00:00",
  "live_rejections": {
-  "fetch-error": 149,
+  "fetch-error": 151,
   "invalid-update-time": 1,
   "no-chinese-channels": 7,
-  "stale": 57,
-  "unknown-update-time": 61,
+  "stale": 53,
+  "unknown-update-time": 74,
   "unsupported-source-url": 3
  },
- "live_providers_skipped": 334,
+ "live_providers_skipped": 329,
  "live_playlist": "iptv-cn.txt",
  "live_legacy_m3u": "iptv-cn.m3u",
  "live_details": "iptv-cn.json",
