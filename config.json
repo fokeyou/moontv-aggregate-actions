@@ -296,6 +296,11 @@
       "api": "https://caiji.kuaichezy.org/api.php/provide/vod",
       "detail": "https://kuaichezy.com"
     },
+    "zuidazy_me_provide_vod": {
+      "name": "🎬最大点播",
+      "api": "https://zuidazy.me/api.php/provide/vod",
+      "detail": "https://zuidazy.co"
+    },
     "xsd_sdzyapi_com_provide_vod": {
       "name": "🎬闪电资源",
       "api": "https://xsd.sdzyapi.com/api.php/provide/vod",
@@ -305,11 +310,6 @@
       "name": "🎬优质资源",
       "api": "https://api.yzzy-api.com/inc/apijson.php",
       "detail": "https://1080zyk4.com"
-    },
-    "zuidazy_me_provide_vod": {
-      "name": "🎬最大点播",
-      "api": "https://zuidazy.me/api.php/provide/vod",
-      "detail": "https://zuidazy.co"
     },
     "www_iqiyizyapi_com_provide_vod": {
       "name": "🎬iqiyi资源",
@@ -335,11 +335,6 @@
       "name": "🎬金鹰资源采集网",
       "api": "https://jyzyapi.com/provide/vod",
       "detail": "https://jyzyapi.com"
-    },
-    "ikunzyapi_com_from_ikm3u8": {
-      "name": "🎬IK",
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
-      "detail": "https://ikunzyapi.com"
     },
     "api_okzyw_net_provide_vod": {
       "name": "🎬OK资源",
@@ -371,11 +366,6 @@
       "api": "https://taopianapi.com/cjapi/mc10/vod/json.html",
       "detail": "https://www.taopianzy.com/help.html"
     },
-    "www_tencentcloud_com_product_vod": {
-      "name": "🎬腾讯云VOD",
-      "api": "https://www.tencentcloud.com/product/vod",
-      "detail": "https://www.tencentcloud.com/product/vod"
-    },
     "subocj_com_provide_vod": {
       "name": "🎬速播资源",
       "api": "https://subocj.com/api.php/provide/vod",
@@ -400,6 +390,11 @@
       "name": "🎬艾旦影视",
       "api": "https://lovedan.net/api.php/provide/vod",
       "detail": "https://lovedan.net"
+    },
+    "ikunzyapi_com": {
+      "name": "🎬IK",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "detail": "https://ikunzyapi.com"
     },
     "api_wsyzy_net": {
       "name": "🎬无水印资源网采集接口",
